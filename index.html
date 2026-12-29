@@ -588,6 +588,9 @@
     .portrait-frame {
       position: relative;
       aspect-ratio: 4 / 4.2;
+      width: 100%;
+      max-width: 70%;
+      margin: 0 auto;
       border-radius: var(--r-md);
       border: 1px solid var(--border-strong);
       overflow: hidden;
@@ -596,6 +599,11 @@
         radial-gradient(circle at 85% 78%, rgba(111, 60, 232, 0.28), transparent 56%),
         radial-gradient(circle at 60% 35%, rgba(32, 199, 186, 0.2), transparent 55%),
         #141916;
+    }
+    @media (max-width: 860px) {
+      .portrait-frame {
+        max-width: 100%;
+      }
     }
     .portrait-frame img {
       width: 100%;
@@ -1473,7 +1481,7 @@
             <div class="about-copy">
               <p data-i18n="about_p1">Estudio Ingeniería Aeroespacial en La Plata, Argentina, y dedico mi trabajo a resolver piezas y conjuntos mecánicos pensados desde el primer día para fabricarse sin sorpresas.</p>
               <p data-i18n="about_p2">Transformo ideas, croquis o modelos existentes en ensambles limpios de chapa metálica, carcasas funcionales para impresión 3D y planos bajo norma ISO claros para el taller.</p>
-              <p data-i18n="about_p3">Trabajo de forma remota con pymes, talleres y fabricantes de Argentina, México, España y el exterior que buscan documentación técnica confiable y directa.</p>
+              <p data-i18n="about_p3">Trabajo de forma remota con pymes, talleres y fabricantes que buscan documentación técnica confiable y directa.</p>
             </div>
             <div class="about-actions">
               <a href="#/contacto" class="btn btn-primary" data-i18n="about_btn_1">Trabajemos juntos</a>
@@ -1871,16 +1879,15 @@
       brand: 'NAUTA',
       owner: 'Tomás Ruiz',
       email: 'hola@nauta-cad.com',              // Reemplazá por tu correo real
-      whatsappNumber: '5492210000000',          // Código país + número (sin + ni espacios)
-      whatsappMessageES: 'Hola Tomás, te escribo desde NAUTA para consultar por un proyecto CAD / chapa metálica.',
-      whatsappMessageEN: 'Hi Tomás, reaching out via NAUTA to inquire about a CAD / sheet metal project.',
-      linkedinUrl: 'https://linkedin.com/in/',  // URL de tu perfil de LinkedIn
+      whatsappNumber: '5491138852115',          // Código país + número (sin + ni espacios)
+      whatsappMessageES: 'Hola Tomás, te escribo desde la web NAUTA para consultar por un proyecto CAD',
+      whatsappMessageEN: 'Hi Tomás, reaching out via NAUTA web to inquire about a CAD project',
+      linkedinUrl: 'https://www.linkedin.com/in/tomas-ruiz-/',  // URL de tu perfil de LinkedIn
       bookingUrl: 'https://cal.com/',           // Link de Cal.com o Calendly
-      githubUrl: 'https://github.com/nauta-obj',// URL de tu GitHub
-      makerworldUrl: 'https://makerworld.com/', // URL de tu perfil de MakerWorld
+      makerworldUrl: 'https://makerworld.com/es/@user_924848603/upload', // URL de tu perfil de MakerWorld
       heroVideo: 'assets/hero.mp4',             // Opcional: video corto para el fondo del Hero
       tomasPhoto: 'assets/tomas.jpg',           // Opcional: tu foto para la sección Sobre mí
-      configured: false                         // Cambiá a true cuando cargues tus links reales
+      configured: true                         // Cambiá a true cuando cargues tus links reales
     };
 
     /* =====================================================================
