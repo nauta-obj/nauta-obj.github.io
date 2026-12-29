@@ -502,9 +502,21 @@
       border-radius: var(--r-md);
       border: 1px solid var(--border);
       overflow: hidden;
-      background: var(--surface);
       margin-bottom: 14px;
-      transition: border-color 0.3s var(--ease), transform 0.35s var(--ease);
+      transition: border-color 0.25s ease, transform 0.3s var(--ease);
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 50%, rgba(11, 14, 12, 0.14) 0%, rgba(11, 14, 12, 0.56) 100%),
+        linear-gradient(180deg, rgba(13, 15, 13, 0.45) 0%, transparent 25%, transparent 72%, #0D0F0D 100%);
+    }
+    .hero-video {
+      opacity: 0.85;
+      filter: contrast(1.06) saturate(1.08);
     }
     .work-card:hover .work-thumb {
       border-color: rgba(156, 245, 82, 0.55);
@@ -1346,9 +1358,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#/" class="nav-link" data-scroll="ultimos-trabajos" data-i18n="nav_portfolio">Trabajos</a>
-        <a href="#/" class="nav-link" data-scroll="sobre-mi" data-i18n="nav_about">Sobre mí</a>
-        <a href="#/" class="nav-link" data-scroll="replica" data-i18n="nav_archives">Replica</a>
+        <a href="#/" class="nav-link" onclick="event.preventDefault(); navToSection('ultimos-trabajos');" data-i18n="nav_portfolio">Trabajos</a>
+        <a href="#/" class="nav-link" onclick="event.preventDefault(); navToSection('sobre-mi');" data-i18n="nav_about">Sobre mí</a>
         <button type="button" class="lang-switch" onclick="toggleLang()" aria-label="Cambiar idioma">
           <span class="lang-es is-active">ES</span>
           <span style="opacity:0.35">|</span>
@@ -1371,9 +1382,8 @@
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#/" onclick="navToSection('ultimos-trabajos')" data-i18n="nav_portfolio">Trabajos</a>
-    <a href="#/" onclick="navToSection('sobre-mi')" data-i18n="nav_about">Sobre mí</a>
-    <a href="#/" onclick="navToSection('replica')" data-i18n="nav_archives">Replica</a>
+    <a href="#/" onclick="event.preventDefault(); navToSection('ultimos-trabajos');" data-i18n="nav_portfolio">Trabajos</a>
+    <a href="#/" onclick="event.preventDefault(); navToSection('sobre-mi');" data-i18n="nav_about">Sobre mí</a>
     <a href="#/contacto" onclick="closeDrawer()" style="color: var(--lime);" data-i18n="nav_contact">Contacto</a>
   </div>
 
@@ -1384,11 +1394,8 @@
 
     <!-- 1. HERO FULL-VIEWPORT -->
     <section class="hero">
-      <!--
-        OPTIONAL REAL VIDEO SLOT (uncomment when you upload assets/hero-loop.mp4):
-        <video class="hero-video" src="assets/hero-loop.mp4" autoplay muted loop playsinline poster="assets/hero-poster.jpg"></video>
-      -->
-      <canvas id="hero-canvas"></canvas>
+      <video class="hero-video" id="heroVideo" src="assets/gab-001/despiece.mp4" autoplay muted loop playsinline preload="auto" poster="assets/gab-001/foto-1.png" onerror="this.style.display='none';"></video>
+      <canvas id="hero-canvas" style="opacity:0.45;"></canvas>
       <div class="hero-vignette"></div>
 
       <div class="hero-content">
@@ -1611,10 +1618,10 @@
       <div class="tab-panel" id="panel-video">
         <div class="video-wrap">
           <div class="video-box">
-            <video id="gabVideo" controls playsinline muted loop poster="assets/gab-001/poster.jpg" style="width:100%; height:100%; object-fit:cover; display:none;">
+            <video id="gabVideo" controls playsinline muted loop preload="metadata" poster="assets/gab-001/foto-1.png" style="width:100%; height:100%; object-fit:cover; display:block;" onloadeddata="document.getElementById('videoPlaceholder').style.display='none';" onerror="this.style.display='none'; document.getElementById('videoPlaceholder').style.display='block';">
               <source src="assets/gab-001/despiece.mp4" type="video/mp4" />
             </video>
-            <div id="videoPlaceholder">
+            <div id="videoPlaceholder" style="display:none;">
               <span class="eyebrow">ASSETS / GAB-001 / DESPIECE.MP4</span>
               <h3 class="display" style="font-size:24px; margin-bottom:10px;" data-i18n="vid_ph_title">Slot listo para tu render de despiece</h3>
               <p style="font-size:14px; color:var(--muted); max-width:46ch; margin:0 auto 22px;" data-i18n="vid_ph_desc">
@@ -1667,25 +1674,25 @@
           <div>
             <span class="eyebrow">PDF · ISO A3</span>
             <h3 class="display" style="font-size:19px; margin-bottom:6px;" data-i18n="dl_pdf">PDF completo (5 láminas)</h3>
-            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001-Planos-ISO.pdf</p>
+            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001-planos.PDF</p>
           </div>
-          <button type="button" class="btn btn-outline" onclick="downloadAsset('gab-001','pdf')" data-i18n="btn_download">Descargar</button>
+          <a href="assets/gab-001/GAB-001-planos.PDF" download class="btn btn-outline" data-i18n="btn_download">Descargar</a>
         </div>
         <div class="download-card">
           <div>
-            <span class="eyebrow">DXF · 1:1</span>
-            <h3 class="display" style="font-size:19px; margin-bottom:6px;" data-i18n="dl_dxf">DXF desplegados (corte láser)</h3>
-            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001-Desarrollos.dxf</p>
+            <span class="eyebrow">ZIP · 3 DXF</span>
+            <h3 class="display" style="font-size:19px; margin-bottom:6px;" data-i18n="dl_dxf">Pack DXF desplegados (3 piezas)</h3>
+            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001-desplegados.zip</p>
           </div>
-          <button type="button" class="btn btn-outline" onclick="downloadAsset('gab-001','dxf')" data-i18n="btn_download">Descargar</button>
+          <a href="assets/gab-001/GAB-001-desplegados.zip" download class="btn btn-outline" data-i18n="btn_download">Descargar</a>
         </div>
         <div class="download-card">
           <div>
-            <span class="eyebrow">STEP · AP214</span>
+            <span class="eyebrow">STEP · 3D</span>
             <h3 class="display" style="font-size:19px; margin-bottom:6px;" data-i18n="dl_step">STEP ensamble 3D</h3>
-            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001-Ensamble.step</p>
+            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001_ensamble.STEP</p>
           </div>
-          <button type="button" class="btn btn-outline" onclick="downloadAsset('gab-001','step')" data-i18n="btn_download">Descargar</button>
+          <a href="assets/gab-001/GAB-001_ensamble.STEP" download class="btn btn-outline" data-i18n="btn_download">Descargar</a>
         </div>
       </div>
 
@@ -1885,19 +1892,22 @@
         code: 'GAB-001',
         live: true,
         thumbClass: 'work-thumb-gab',
-        title_es: 'Gabinete Electrónico GAB-001',
-        title_en: 'Electronic Enclosure GAB-001',
+        cover: 'assets/gab-001/foto-1.png',
+        coverFallback: 'assets/gab-001/foto-2.png',
+        title_es: 'Gabinete Electrónico GAB&#8209;001',
+        title_en: 'Electronic Enclosure GAB&#8209;001',
         tag_es: 'CHAPA METÁLICA · CAD',
         tag_en: 'SHEET METAL · CAD',
         assets: {
-          pdf: 'assets/gab-001/GAB-001-planos.pdf',
+          pdf: 'assets/gab-001/GAB-001-planos.PDF',
           dxf: 'assets/gab-001/GAB-001-desplegados.zip',
-          step: 'assets/gab-001/GAB-001-ensamble.step'
+          step: 'assets/gab-001/GAB-001_ensamble.STEP'
         }
       },
       {
         id: 'ens-002',
         code: 'ENS-002',
+        slotLabel: 'SLOT · 02',
         live: false,
         thumbClass: 'work-thumb-petg',
         title_es: 'Ensamble mecánico',
@@ -1910,6 +1920,7 @@
       {
         id: 'ind-003',
         code: 'IND-003',
+        slotLabel: 'SLOT · 03',
         live: false,
         thumbClass: 'work-thumb-next',
         title_es: 'Diseño industrial CAD',
@@ -1987,45 +1998,45 @@
         about_p3: 'I work remotely with SMEs, workshops, and manufacturers across Argentina, Mexico, Spain, and worldwide who need reliable technical documentation.',
         about_btn_1: "Let's work together", about_btn_2: 'View GAB-001 enclosure',
         rep_title: 'Replicate my projects',
-        rep_sub: 'I will soon be uploading 3D-printable models here linked directly to MakerWorld.',
+        rep_sub: 'Soon I will upload 3D-printable models here linked directly to MakerWorld.',
         rep_note_eyebrow: 'COMING SOON',
-        rep_note_copy: 'As I recover and publish my models on MakerWorld, this section will fill up with direct links so you can download and print them.',
-        arc_petg_t: 'PETG electronic housing',
-        arc_petg_meta: 'EXAMPLE · 3D PRINTING · MAKERWORLD',
-        arc_petg_desc: 'Example slot reserved for 3D-printable models. Once I recreate and upload the files to MakerWorld, you will be able to open and replicate them here.',
+        rep_note_copy: 'As I recover and publish my models on MakerWorld, this section will fill with direct links so you can download and print them.',
+        arc_petg_t: 'PETG electronics enclosure',
+        arc_petg_meta: 'SAMPLE · 3D PRINTING · MAKERWORLD',
+        arc_petg_desc: 'Reserved sample slot for 3D-printed models. Once I regenerate and upload the files to MakerWorld, you will be able to open and replicate them here.',
         arc_petg_btn: 'Coming soon on MakerWorld ↗',
         call_eyebrow: 'CONTACT', call_title: 'Have a project in mind?',
-        call_copy: 'Let me know if you need a drawing converted to 3D, an assembly documented, or a sheet metal part designed. I will reply with a concrete proposal.',
+        call_copy: 'Tell me if you need to convert a drawing to 3D, document an assembly, or design a sheet metal part. I will reply with a concrete proposal.',
         call_btn: 'Go to contact',
         proj_back: 'Back to home',
-        gab_title: 'Sheet metal electronic enclosure',
-        gab_sub: 'Modular 4-part sheet metal enclosure designed for standard CNC laser cutting and bending. Includes parametric 3D model, interactive exploded view, and 5-sheet ISO documentation.',
-        spec_mat: 'Material', spec_mat_val: 'Steel / aluminum sheet 1.5 mm',
-        spec_proc: 'Process', spec_proc_val: 'Laser cutting + CNC bending',
+        gab_title: 'Sheet metal electronics enclosure',
+        gab_sub: 'Modular 4-part sheet metal enclosure designed for laser cutting and standard CNC bending. Includes parametric 3D model, interactive exploded view, and 5-sheet ISO technical documentation.',
+        spec_mat: 'Material', spec_mat_val: '1.5 mm steel / aluminum sheet',
+        spec_proc: 'Process', spec_proc_val: 'Laser cut + CNC bend',
         spec_std: 'Standard', spec_deliv: 'Deliverables',
-        tab_3d: 'Interactive 3D viewer', tab_video: 'Exploded video', tab_sheets: 'ISO Drawings (5)',
-        viewer_hint: 'Drag to orbit · Scroll / pinch to zoom',
+        tab_3d: 'Interactive 3D viewer', tab_video: 'Exploded view video', tab_sheets: 'ISO technical drawings (5)',
+        viewer_hint: 'Drag to rotate · Scroll / pinch to zoom',
         lbl_assembled: 'Assembled', lbl_explode: 'Exploded',
         btn_autorotate: 'Auto-rotate', btn_reset_cam: 'Reset view', part_all: 'All',
-        vid_ph_title: 'Slot ready for your exploded render',
-        vid_ph_desc: 'Export your optimized 16:9 H.264 video from Blender and save it as assets/gab-001/despiece.mp4 in the repo. It will play automatically here.',
+        vid_ph_title: 'Slot ready for your exploded-view render',
+        vid_ph_desc: 'Export your optimized H.264 16:9 video from Blender and save it as assets/gab-001/despiece.mp4 in the repository. It plays automatically here.',
         vid_ph_btn: '▸ Back to interactive 3D viewer',
         dec_title: 'Design decisions',
-        dec1_t: 'Material and thickness', dec1_d: '1.5 mm sheet chosen to balance structural stiffness, low weight, and standard laser-shop availability.',
-        dec2_t: '4-part bendable layout', dec2_d: 'Splitting U-base, top lid, and symmetrical sides simplifies CNC bending and avoids press-brake punch collisions.',
-        dec3_t: 'Fasteners and serviceability', dec3_d: 'Unified M3/M4 hardware and symmetrical hole patterns speed up assembly and internal electronics maintenance.',
-        dec4_t: 'Laser & bending criteria', dec4_d: 'Flanges and inner radii matched to standard tooling, First-Angle ISO drawings, and clean DXF flat patterns.',
+        dec1_t: 'Material & thickness', dec1_d: '1.5 mm sheet chosen to balance structural rigidity, reasonable weight, and standard availability at any laser-cutting shop.',
+        dec2_t: '4-part bendable layout', dec2_d: 'Splitting the U-base, top lid, and symmetrical sides simplifies CNC bending and avoids punch collisions on the press brake.',
+        dec3_t: 'Fasteners & accessibility', dec3_d: 'Unified M3/M4 hardware and symmetrical holes speed up assembly and make internal electronics maintenance easier.',
+        dec4_t: 'Laser cutting & bending criteria', dec4_d: 'Consistent flanges and bend radii for standard tooling, first-angle ISO drawings, and flat DXFs with no duplicate lines.',
         dl_title: 'Technical files & deliverables',
-        dl_pdf: 'ISO Technical Drawing (PDF — 5 sheets)', dl_dxf: 'Laser-cut flat patterns (DXF)', dl_step: 'Neutral 3D assembly (STEP)',
+        dl_pdf: 'ISO technical drawing (PDF — 5 sheets)', dl_dxf: 'Laser-cut flat patterns (DXF)', dl_step: 'Neutral 3D assembly (STEP)',
         btn_download: 'Download',
-        gab_cta_t: 'Need a similar enclosure, drawing, or CAD project?', gab_cta_s: 'Message me referencing GAB-001 and tell me about your part.',
+        gab_cta_t: 'Need a similar enclosure, drawing, or CAD development?', gab_cta_s: 'Message me referencing GAB-001 and tell me about your part.',
         ct_title: "LET'S TALK",
-        ct_copy: 'Have a sheet metal project, a 3D model to document, or an idea ready for manufacturing? Write to me with what you need and I will reply with the next steps.',
+        ct_copy: 'Have a sheet metal project, a 3D model to document, or an idea to take to manufacturing? Write to me and I will reply with the next steps.',
         ct_copy_btn: 'Copy email', ct_channels_t: 'Direct channels',
-        ct_channels_s: 'Pick whichever channel is easiest for you to share your project.',
-        ch_wa_sub: 'Fast reply', ch_meet_t: 'Book a call', ch_gh_sub: 'nauta-obj',
+        ct_channels_s: 'Pick whichever channel is easiest for you to tell me about your project.',
+        ch_wa_sub: 'Fast reply', ch_meet_t: 'Book a meeting', ch_gh_sub: 'nauta-obj',
         ch_mail_t: 'Direct email', ch_mail_sub: 'Attach drawings / 3D',
-        ct_config_note: 'Edit SITE_CONFIG at the top of <script> in VS Code with your real WhatsApp, email, and LinkedIn links and set configured: true.',
+        ct_config_note: 'Edit SITE_CONFIG at the top of the <script> in VS Code with your real WhatsApp, email, and LinkedIn and set configured: true.',
         pm_cta: 'Ask about something similar', btn_close: 'Close',
         email_copied: '✓ Copied'
       }
@@ -2144,7 +2155,7 @@
     /* =====================================================================
        RENDER GRIDS (Work, Archive, ISO Sheets)
        ===================================================================== */
-    function getWorkSVG(id) {
+    function getWorkSVG(id, slotLabel) {
       if (id === 'gab-001') {
         return `<svg viewBox="0 0 400 250" fill="none">
           <line x1="30" y1="210" x2="370" y2="210" stroke="rgba(220,240,215,0.08)"/>
@@ -2163,34 +2174,29 @@
           <text x="24" y="34" fill="#9CF552" font-family="JetBrains Mono" font-size="10">GAB-001 / REV 01</text>
         </svg>`;
       }
-      if (id === 'petg-002') {
-        return `<svg viewBox="0 0 400 250" fill="none">
-          <rect x="95" y="75" width="210" height="100" stroke="rgba(111,60,232,0.5)" stroke-width="1.2"/>
-          <rect x="115" y="92" width="170" height="66" stroke="rgba(32,199,186,0.45)" stroke-dasharray="4 3"/>
-          <circle cx="110" cy="90" r="3" stroke="#9CF552"/><circle cx="290" cy="90" r="3" stroke="#9CF552"/>
-          <circle cx="110" cy="160" r="3" stroke="#9CF552"/><circle cx="290" cy="160" r="3" stroke="#9CF552"/>
-          <text x="24" y="34" fill="#A3AA9E" font-family="JetBrains Mono" font-size="10">PETG · FDM · 50–60 U.</text>
-        </svg>`;
-      }
       return `<svg viewBox="0 0 400 250" fill="none">
         <polygon points="200,52 282,98 282,162 200,208 118,162 118,98" stroke="rgba(220,240,215,0.22)" stroke-width="1"/>
         <line x1="200" y1="52" x2="200" y2="208" stroke="rgba(156,245,82,0.22)" stroke-dasharray="4 4"/>
         <circle cx="200" cy="130" r="28" stroke="rgba(32,199,186,0.3)"/>
-        <text x="24" y="34" fill="#A3AA9E" font-family="JetBrains Mono" font-size="10">SLOT · 03</text>
+        <text x="24" y="34" fill="#A3AA9E" font-family="JetBrains Mono" font-size="10">${slotLabel || 'SLOT'}</text>
       </svg>`;
     }
 
     function renderWorkGrid() {
       const grid = document.getElementById('workGrid');
-      grid.innerHTML = PROJECTS_DATA.map(p => `
+      grid.innerHTML = PROJECTS_DATA.map(p => {
+        const media = p.cover
+          ? `<img src="${p.cover}" alt="${lang === 'es' ? p.title_es : p.title_en}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%;">${getWorkSVG(p.id, p.slotLabel)}</div>`
+          : getWorkSVG(p.id, p.slotLabel);
+        return `
         <article class="work-card" onclick="handleProjectClick('${p.id}')">
-          <div class="work-thumb ${p.thumbClass}">${getWorkSVG(p.id)}</div>
+          <div class="work-thumb ${p.thumbClass}">${media}</div>
           <div class="work-meta">
             <h3 class="work-title">${lang === 'es' ? p.title_es : p.title_en}</h3>
             <span class="work-tag ${p.live ? 'live' : ''}">${lang === 'es' ? p.tag_es : p.tag_en}</span>
           </div>
-        </article>
-      `).join('');
+        </article>`;
+      }).join('');
     }
 
     function handleProjectClick(id) {
