@@ -1487,7 +1487,33 @@
         scroll-behavior: auto !important;
       }
     }
-  </style>
+  
+/* ===== ESTILO SOBRIO — borrá este bloque para volver al diseño anterior ===== */
+:root{--lime:#B7D89A;--mint:#B7D89A;--chartreuse:#B7D89A;--teal:#8FB5AD;--plum:#2A2D2A;
+  --grad-banner:linear-gradient(#B7D89A,#B7D89A);--grad-accent:linear-gradient(#B7D89A,#B7D89A);}
+.mesh-section,.mesh-bg{background-image:none!important;background-color:var(--bg)!important}
+.mesh-section::before,.mesh-section::after,.mesh-bg,#callout-canvas,#contact-canvas{display:none!important}
+.eyebrow,.decisions-rail,.decision-top,.status-dot,.hero-scroll{display:none!important}
+.section{border-top:1px solid var(--border)}
+.section-title,.project-title,.about-headline{font-weight:500!important;letter-spacing:-.02em}
+.hero-wordmark{font-weight:700!important;letter-spacing:.02em;font-size:clamp(56px,10vw,140px)!important}
+.hero-discipline,.hero-slash{font-family:var(--font-body)!important;text-transform:none;letter-spacing:.01em;font-size:16px}
+.hero-slash{color:var(--muted-dark)!important}
+.work-tag,.spec-label,.download-format,.media-card-head,.sheet-info .mono,.carousel-counter,.hud-btn,.part-chip,.viewer-hint,.slider-wrap .mono{font-family:var(--font-body)!important;text-transform:none!important;letter-spacing:0!important}
+.work-tag,.spec-label,.download-format,.sheet-info .mono{font-size:13px!important;color:var(--muted)!important}
+.media-card-head,.hud-btn,.part-chip{font-size:13px!important}
+.decision-card{background:none!important;border:0!important;border-top:1px solid var(--border-strong)!important;border-radius:0!important;padding:24px 0 0!important;min-height:0!important}
+.decision-card::before,.decision-card::after{display:none!important}
+.decision-card h3{text-transform:none!important;letter-spacing:0!important}
+.work-card:only-child{grid-column:1/-1}
+.work-card:only-child .work-thumb{aspect-ratio:21/9;height:auto}
+.callout-card{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--border-strong);box-shadow:none!important;background-image:none!important}
+.callout-card *{color:var(--ink)!important}
+.callout-card .btn{background:var(--lime)!important;color:var(--ink-dark)!important}
+.callout-eyebrow{display:none!important}
+.archive-meta{font-family:var(--font-body)!important;text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important}
+@media (max-width:640px){.hero-slash{display:none!important}.work-card:only-child .work-thumb{aspect-ratio:4/3}}
+</style>
 </head>
 <body>
 
@@ -1558,7 +1584,7 @@
         </div>
         <div>
           <a href="#/proyecto/gab-001" class="btn btn-outline">
-            <span data-i18n="hero_cta">Ver último trabajo →</span>
+            <span data-i18n="hero_cta">Ver último trabajo</span>
           </a>
         </div>
       </div>
@@ -2117,7 +2143,7 @@
         hero_disc_1: 'DISEÑO PARA IMPRESIÓN 3D',
         hero_disc_2: 'CHAPA METÁLICA',
         hero_disc_3: 'PLANOS DE FABRICACIÓN',
-        hero_cta: 'Ver último trabajo →',
+        hero_cta: 'Ver último trabajo',
         work_title: 'Últimos trabajos',
         work_all: 'Ver GAB-001',
         about_eyebrow: 'SOBRE MÍ',
@@ -2201,7 +2227,7 @@
         hero_disc_1: 'DESIGN FOR 3D PRINTING',
         hero_disc_2: 'SHEET METAL',
         hero_disc_3: 'MANUFACTURING DRAWINGS',
-        hero_cta: 'View latest work →',
+        hero_cta: 'View latest work',
         work_title: 'Latest work',
         work_all: 'View GAB-001',
         about_eyebrow: 'ABOUT ME',
