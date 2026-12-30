@@ -2568,15 +2568,15 @@
       gRoot = new THREE.Group();
       gScene.add(gRoot);
 
-      // Materiales CAD limpios (reemplazan las texturas brillantes de Blender)
+      // Materiales CAD limpios (flatShading elimina las sombras estiradas en chapas planas)
       const cadMatBase = new THREE.MeshStandardMaterial({
-        color: 0x2a312e, metalness: 0.35, roughness: 0.68
+        color: 0x2a312e, metalness: 0.35, roughness: 0.68, flatShading: true
       });
       const cadMatCover = new THREE.MeshStandardMaterial({
-        color: 0x3a433f, metalness: 0.35, roughness: 0.65
+        color: 0x3a433f, metalness: 0.35, roughness: 0.65, flatShading: true
       });
       const cadMatSide = new THREE.MeshStandardMaterial({
-        color: 0x313a36, metalness: 0.32, roughness: 0.68
+        color: 0x313a36, metalness: 0.32, roughness: 0.68, flatShading: true
       });
       const cadMatScrew = new THREE.MeshStandardMaterial({
         color: 0xaab4af, metalness: 0.55, roughness: 0.45
