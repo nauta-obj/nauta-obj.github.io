@@ -126,7 +126,7 @@ function listaProyectos() {
     actual = { id, oculto: false, titulo: { es: n, en: '' }, etiqueta: { es: '', en: '' }, resumen: { es: '', en: '' }, portada: '', fotos: [], video: '', modelo: '', makerworld: '', ficha: [], planos: [], decisiones: [], descargas: [], piezas: [] };
     proyectos.unshift(actual); cambio(); pantalla(); } }),
   ...proyectos.map((p, i) => crear('div', { className: 'fila' }, crear('img', { src: p.portada ? ver(p.portada) : 'assets/logo.svg', alt: '' }),
-    crear('b', { textContent: (p.titulo.es || p.titulo) + (p.oculto ? ' (oculto)' : '') }),
+    crear('b', { textContent: (p.titulo.es || p.titulo) + (p.oculto ? ' (oculto)' : p.proximamente ? ' (en preparación)' : '') }),
     crear('button', { textContent: 'Editar', onclick: () => { actual = p; pantalla(); } }),
     crear('button', { textContent: 'Subir', disabled: !i, onclick: () => { proyectos.splice(i - 1, 0, proyectos.splice(i, 1)[0]); cambio(); pantalla(); } }),
     crear('button', { textContent: 'Eliminar', onclick: () => { if (confirm('¿Eliminar este proyecto de la web?')) { proyectos.splice(i, 1); cambio(); pantalla(); } } })))];
@@ -136,7 +136,7 @@ function fichaProyecto() {
   return [crear('button', { textContent: 'Volver a la lista', onclick: () => { actual = null; pantalla(); } }),
     crear('p', {}, 'Lo único obligatorio es el nombre y la foto de portada. Lo que dejes vacío no aparece.'),
     bilingue(p, 'titulo', 'Nombre'),
-    archivo(p, 'portada', 'Foto de portada', 'Mejor cuadrada (1:1). Se achica sola para que la web cargue rápido.', 'foto'),
+    archivo(p, 'portada', 'Foto de portada', 'Mejor cuadrada (1:1). También es la primera de las fotos. Se achica sola para que la web cargue rápido.', 'foto'),
     bilingue(p, 'etiqueta', 'Tipo de trabajo', 'Por ejemplo: Impresión 3D'),
     bilingue(p, 'resumen', 'Resumen', 'Dos frases: qué es y qué resuelve.', true),
     texto(p, 'makerworld', 'Enlace de MakerWorld', 'Si lo completás, el proyecto aparece también en "Replicá mis proyectos".'),
@@ -147,6 +147,7 @@ function fichaProyecto() {
     varios(p, 'ficha', 'Datos', 'Por ejemplo: Material, PETG.', 'Agregar dato', () => ({ nombre: { es: '', en: '' }, valor: { es: '', en: '' } }), x => [bilingue(x, 'nombre', 'Dato'), bilingue(x, 'valor', 'Valor')]),
     varios(p, 'decisiones', 'Por qué está diseñado así', '', 'Agregar motivo', () => ({ titulo: { es: '', en: '' }, texto: { es: '', en: '' } }), x => [bilingue(x, 'titulo', 'Título'), bilingue(x, 'texto', 'Explicación', '', true)]),
     varios(p, 'descargas', 'Archivos para descargar', 'PDF, STEP, STL, DXF o ZIP.', 'Agregar archivo', () => ({ nombre: { es: '', en: '' }, formato: '', archivo: '' }), x => [bilingue(x, 'nombre', 'Nombre'), texto(x, 'formato', 'Formato', 'Por ejemplo: PDF'), archivo(x, 'archivo', 'Archivo', '', 'cualquiera')]),
+    marco('En preparación', 'Se ve en la lista de trabajos, pero todavía no se puede abrir. No necesita foto.', crear('label', {}, crear('input', { type: 'checkbox', checked: !!p.proximamente, onchange: e => { p.proximamente = e.target.checked; cambio(); } }), ' Mostrar como próximo proyecto')),
     marco('Ocultar', '', crear('label', {}, oc, ' No mostrar este proyecto todavía'))];
 }
 const NOMBRES = { menu: 'Menú', hero: 'Portada', servicios: 'Servicios', trabajos: 'Últimos trabajos', pasos: 'Cómo trabajamos', sobre: 'Sobre mí', replica: 'Replicá mis proyectos', contacto: 'Contacto', mensaje: 'Mensaje que te llega', proyecto: 'Página de cada proyecto' };
@@ -173,7 +174,7 @@ function pantalla() {
 $('.tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; actual = null; pantalla(); } };
 
 // ---------- Vista previa y publicación ----------
-$('#ver').onclick = () => { window.BORRADOR = { contenido: clon(contenido), proyectos: clon(proyectos), archivos: { ...urls } }; window.open('index.html?borrador' + (actual && !actual.oculto ? '#/proyecto/' + actual.id : ''), 'vistaprevia'); };
+$('#ver').onclick = () => { window.BORRADOR = { contenido: clon(contenido), proyectos: clon(proyectos), archivos: { ...urls } }; window.open('index.html?borrador' + (actual && !actual.oculto && !actual.proximamente ? '#/proyecto/' + actual.id : ''), 'vistaprevia'); };
 const tablaCRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 const crc = d => { let c = ~0; for (const b of d) c = tablaCRC[(c ^ b) & 255] ^ (c >>> 8); return ~c >>> 0; };
 async function zip(archivos) { // ZIP sin comprimir
@@ -194,7 +195,7 @@ async function zip(archivos) { // ZIP sin comprimir
 }
 $('#publicar').onclick = async () => {
   if (!huboCambios) return alert('Todavía no cambiaste nada.');
-  const falta = proyectos.find(p => !p.oculto && (!p.portada || !(p.titulo.es || p.titulo)));
+  const falta = proyectos.find(p => !p.oculto && ((!p.portada && !p.proximamente) || !(p.titulo.es || p.titulo)));
   if (falta) { alert(`A "${falta.titulo.es || 'un proyecto'}" le falta el nombre o la foto de portada. Completalo o marcalo como oculto.`); tab = 'proyectos'; actual = falta; return pantalla(); }
   const mw = proyectos.find(p => p.makerworld && !/^https:\/\//.test(p.makerworld));
   if (mw) { alert('El enlace de MakerWorld tiene que empezar con https://'); tab = 'proyectos'; actual = mw; return pantalla(); }

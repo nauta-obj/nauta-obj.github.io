@@ -15,7 +15,7 @@
 
   let idioma = 'es';
   try { idioma = localStorage.getItem('nauta_lang') === 'en' ? 'en' : 'es'; } catch (_) {}
-  let abierto = null, desmontarVisor = null, opcion = -1, plano = 0;
+  let abierto = null, desmontarVisor = null, opcion = -1;
 
   const L = v => v == null ? '' : typeof v === 'string' ? v : (v[idioma] || v.es || '');
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -28,9 +28,18 @@
   const whatsapp = msj => `https://wa.me/${C.contacto.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(msj)}`;
   const mail = msj => `mailto:${C.contacto.email}?subject=${encodeURIComponent('NAUTA')}&body=${encodeURIComponent(msj)}`;
 
-  const tarjeta = p => `<a class="trabajo" href="#/proyecto/${esc(p.id)}">
-    <img src="${R(p.portada)}" alt="${T(p.titulo)}" width="600" height="600" loading="lazy">
-    <div><p class="tipo">${T(p.etiqueta)}</p><h3>${T(p.titulo)}</h3><p class="resumen">${T(p.resumen)}</p><span class="enlace">${esc(t('trabajos_ver'))}</span></div></a>`;
+  const tarjeta = p => {
+    const dentro = `<img src="${R(p.portada || 'assets/proximamente.svg')}" alt="" width="600" height="600" loading="lazy">
+      <p class="tipo">${T(p.etiqueta)}</p><h3>${T(p.titulo)}</h3><p class="resumen">${T(p.resumen)}</p>`;
+    return p.proximamente ? `<div class="trabajo">${dentro}<span class="pronto">${esc(t('trabajos_pronto'))}</span></div>`
+      : `<a class="trabajo" href="#/proyecto/${esc(p.id)}">${dentro}<span class="enlace">${esc(t('trabajos_ver'))}</span></a>`;
+  };
+
+  // Imágenes que se deslizan de a una, como una publicación de Instagram. Tocar una la amplía.
+  const carrusel = (imgs, clase) => `<div class="carrusel ${clase}"><div class="pista" tabindex="0">${imgs.map(x =>
+      `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="${T(x.titulo)}" draggable="false"></button>`).join('')}</div>
+    ${imgs.length > 1 ? `<div class="carrusel-pie"><button type="button" data-mover="-1" aria-label="←" disabled>←</button><span class="puntos">${imgs.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><button type="button" data-mover="1" aria-label="→">→</button></div>` : ''}
+    ${clase === 'hojas' ? `<p class="leyenda">${T(imgs[0].titulo)}</p>` : ''}</div>`;
 
   function pintar() {
     document.documentElement.lang = idioma;
@@ -39,11 +48,11 @@
     $('#idioma').setAttribute('aria-label', idioma === 'es' ? 'Switch to English' : 'Cambiar a español');
 
     $('#listaServicios').innerHTML = C.servicios.map((s, i) => `<a class="servicio" href="#contacto" data-servicio="${i}">
-      <h3>${T(s.tenes)}</h3><p><strong>${esc(t('servicios_recibis'))}: ${T(s.recibis)}</strong>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span></a>`).join('');
+      <h3>${T(s.tenes)}</h3><strong>${esc(t('servicios_recibis'))}: ${T(s.recibis)}</strong><p>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span></a>`).join('');
     $('#listaTrabajos').innerHTML = PROYECTOS.map(tarjeta).join('');
     $('#listaPasos').innerHTML = C.pasos.map(p => `<li><h3>${T(p.titulo)}</h3><p>${T(p.texto)}</p></li>`).join('');
 
-    const replicas = PROYECTOS.filter(p => p.makerworld);
+    const replicas = PROYECTOS.filter(p => p.makerworld && !p.proximamente);
     $('#replicaTexto').textContent = t(replicas.length ? 'replica_texto' : 'replica_vacio');
     $('#listaReplica').innerHTML = replicas.map(tarjeta).join('');
     $('#listaReplica').hidden = !replicas.length;
@@ -70,14 +79,18 @@
       <a class="enlace" href="#trabajos">${esc(t('proyecto_volver'))}</a>
       <h1>${T(p.titulo)}</h1>
       <p class="intro">${T(p.resumen)}</p>
-      ${p.video ? `<video class="principal" src="${R(p.video)}" poster="${R(p.videoPortada || p.portada)}" autoplay muted loop playsinline controls></video>`
-        : `<img class="principal" src="${R(p.portada)}" alt="${T(p.titulo)}">`}
-      ${lista(p.ficha).length ? `<dl class="ficha">${p.ficha.map(f => `<div><dt>${T(f.nombre)}</dt><dd>${T(f.valor)}</dd></div>`).join('')}</dl>` : ''}
-      ${seccion('', lista(p.fotos).length ? `<div class="fotos">${(p.video ? [p.portada, ...p.fotos] : p.fotos).map(f => `<img src="${R(f)}" alt="${T(p.titulo)}" loading="lazy">`).join('')}</div>` : '')}
-      ${seccion('proyecto_modelo', p.modelo ? `<p class="modelo-ayuda">${esc(t('proyecto_modelo_ayuda'))}</p><div class="lienzo" id="lienzo"></div>
-        <div class="barra" id="barra"><span>${esc(t('proyecto_armado'))}</span><input type="range" min="0" max="100" value="0" aria-label="${esc(t('proyecto_desarmado'))}"><span>${esc(t('proyecto_desarmado'))}</span></div>
-        ${piezas.length ? `<div class="opciones" id="piezas">${[null, ...piezas].map((z, i) => `<label><input type="radio" name="pieza" value="${i - 1}"${i ? '' : ' checked'}><span>${z ? T(z.nombre) : esc(t('proyecto_todas'))}</span></label>`).join('')}</div>` : ''}` : '')}
-      ${seccion('proyecto_planos', lista(p.planos).length ? `<div class="planos">${p.planos.map((x, i) => `<button type="button" data-abrir="${i}"><img src="${R(x.img)}" alt="" loading="lazy">${T(x.titulo)}</button>`).join('')}</div>` : '')}
+      <div class="arriba${p.video ? ' con-video' : ''}">
+        ${p.video ? `<video src="${R(p.video)}" poster="${R(p.videoPortada || p.portada)}" autoplay muted loop playsinline controls></video>` : ''}
+        ${lista(p.ficha).length ? `<dl class="ficha">${p.ficha.map(f => `<div><dt>${T(f.nombre)}</dt><dd>${T(f.valor)}</dd></div>`).join('')}</dl>` : ''}
+      </div>
+      <div class="duo">
+        ${seccion('proyecto_fotos', carrusel([p.portada, ...lista(p.fotos)].map(img => ({ img, titulo: p.titulo })), 'cuadrado'))}
+        ${seccion('proyecto_modelo', p.modelo ? `<div class="lienzo" id="lienzo"></div>
+          <div class="barra" id="barra"><span>${esc(t('proyecto_armado'))}</span><input type="range" min="0" max="100" value="0" aria-label="${esc(t('proyecto_desarmado'))}"><span>${esc(t('proyecto_desarmado'))}</span></div>
+          ${piezas.length ? `<div class="opciones" id="piezas">${[null, ...piezas].map((z, i) => `<label><input type="radio" name="pieza" value="${i - 1}"${i ? '' : ' checked'}><span>${z ? T(z.nombre) : esc(t('proyecto_todas'))}</span></label>`).join('')}</div>` : ''}
+          <p class="modelo-ayuda">${esc(t('proyecto_modelo_ayuda'))}</p>` : '')}
+      </div>
+      ${seccion('proyecto_planos', lista(p.planos).length ? carrusel(p.planos, 'hojas') : '')}
       ${seccion('proyecto_decisiones', lista(p.decisiones).length ? `<div class="decisiones">${p.decisiones.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '')}
       ${seccion('proyecto_descargas', lista(p.descargas).length || p.makerworld ? lista(p.descargas).map(d => `<a class="descarga" href="${R(d.archivo)}" download><span>${T(d.nombre)}<small>${esc(d.formato || '')}</small></span><b>${esc(t('proyecto_descargar'))}</b></a>`).join('')
         + (p.makerworld ? `<a class="boton mw" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '') : '')}
@@ -87,6 +100,7 @@
     const v = $('#proyecto video');
     if (v) { v.muted = true; v.play().catch(() => {}); }
     if (p.modelo) montarVisor(p);
+    document.querySelectorAll('#proyecto .pista').forEach(seguirPista);
   }
 
   const cargar = src => new Promise((ok, mal) => {
@@ -115,7 +129,7 @@
   function navegar() {
     const h = location.hash, id = h.startsWith('#/proyecto/') ? decodeURIComponent(h.slice(11)) : null;
     const antes = abierto;
-    abierto = id ? PROYECTOS.find(p => p.id === id) || null : null;
+    abierto = id ? PROYECTOS.find(p => p.id === id && !p.proximamente) || null : null;
     $('#inicio').hidden = !!abierto; $('#proyecto').hidden = !abierto;
     if (abierto) {
       $('#heroVideo').pause();
@@ -144,28 +158,71 @@
     return [t('mensaje_saludo'), s ? `${t('contacto_pregunta')}: ${L(s.tenes).toLowerCase()} (${L(s.recibis).toLowerCase()}).` : '', det].filter(Boolean).join('\n');
   }
 
-  function mostrarPlano(i) {
-    const ps = abierto.planos; plano = (i + ps.length) % ps.length;
-    $('#planoTitulo').textContent = L(ps[plano].titulo);
-    $('#planoImg').src = ruta(ps[plano].img); $('#planoImg').alt = L(ps[plano].titulo);
-    $('#planoImg').classList.remove('grande');
+  const hojaActual = pista => Math.round(pista.scrollLeft / (pista.clientWidth || 1));
+  function seguirPista(pista) {
+    const c = pista.parentElement;
+    pista.addEventListener('scroll', () => {
+      const i = hojaActual(pista), n = pista.children.length, ley = c.querySelector('.leyenda');
+      c.querySelectorAll('.puntos i').forEach((e, k) => e.classList.toggle('on', k === i));
+      c.querySelectorAll('[data-mover]').forEach(b => { b.disabled = +b.dataset.mover < 0 ? i <= 0 : i >= n - 1; });
+      if (ley) ley.textContent = pista.children[i]?.getAttribute('aria-label') || '';
+    }, { passive: true });
   }
 
+  /* Imagen ampliada a pantalla completa: dos dedos o la rueda hacen zoom, arrastrar la mueve, tocar la cierra. */
+  const caja = $('#ampliada'), foto = caja.querySelector('img');
+  let z = 1, x = 0, y = 0, movio = false;
+  const dedos = new Map();
+  const ubicar = () => { foto.style.transform = `translate(${x}px,${y}px) scale(${z})`; };
+  const acotar = () => {
+    const mx = Math.max(0, (foto.offsetWidth * z - innerWidth) / 2), my = Math.max(0, (foto.offsetHeight * z - innerHeight) / 2);
+    x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+  };
+  function zoom(f, cx, cy) { // agranda dejando quieto el punto que se está tocando
+    const n = Math.max(1, Math.min(8, z * f)), k = n / z, dx = cx - innerWidth / 2, dy = cy - innerHeight / 2;
+    x = dx - (dx - x) * k; y = dy - (dy - y) * k; z = n; acotar(); ubicar();
+  }
+  function ampliar(src, alt) {
+    z = 1; x = y = 0; dedos.clear(); foto.src = src; foto.alt = alt; ubicar(); caja.showModal();
+    history.pushState({ ampliada: 1 }, ''); // así el botón Atrás del celular cierra la imagen y no la página
+  }
+  const cerrar = () => { if (caja.open) { caja.close(); if (history.state?.ampliada) history.back(); } };
+  addEventListener('popstate', () => { if (caja.open) caja.close(); });
+  caja.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+  caja.addEventListener('pointerdown', e => {
+    if (!dedos.size) movio = false;
+    dedos.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+    if (dedos.size > 1) movio = true;
+    caja.setPointerCapture(e.pointerId);
+  });
+  caja.addEventListener('pointermove', e => {
+    const d = dedos.get(e.pointerId); if (!d) return;
+    const antes = [...dedos.values()].map(p => ({ ...p })), dx = e.clientX - d.x, dy = e.clientY - d.y;
+    d.x = e.clientX; d.y = e.clientY;
+    if (Math.hypot(d.x - d.x0, d.y - d.y0) > 8) movio = true;
+    if (dedos.size === 1) { if (movio) { x += dx; y += dy; acotar(); ubicar(); } return; }
+    const [a, b] = antes, [c, f] = [...dedos.values()], sep = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+    x += (c.x + f.x - a.x - b.x) / 2; y += (c.y + f.y - a.y - b.y) / 2;
+    zoom(sep(c, f) / (sep(a, b) || 1), (c.x + f.x) / 2, (c.y + f.y) / 2);
+  });
+  caja.addEventListener('pointerup', e => {
+    dedos.delete(e.pointerId);
+    // Justo después de un gesto el celular a veces no manda el click: se cierra igual, con un respiro para que el toque no pase a la página
+    if (!movio && !dedos.size) setTimeout(cerrar, 80);
+  });
+  caja.addEventListener('pointercancel', e => { dedos.delete(e.pointerId); movio = true; });
+  caja.addEventListener('click', e => { if (!movio || e.detail === 0) cerrar(); });
+  caja.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY); }, { passive: false });
+
   document.addEventListener('click', e => {
-    const serv = e.target.closest('[data-servicio]'), abrir = e.target.closest('[data-abrir]'), ctrl = e.target.closest('[data-plano]');
+    const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]');
     if (serv) { opcion = +serv.dataset.servicio; $(`#opciones input[value="${opcion}"]`).checked = true; }
-    if (abrir) { mostrarPlano(+abrir.dataset.abrir); $('#visorPlano').showModal(); }
-    if (ctrl) {
-      const a = ctrl.dataset.plano;
-      if (a === 'x') $('#visorPlano').close(); else if (a === 'zoom') $('#planoImg').classList.toggle('grande'); else mostrarPlano(plano + +a);
-    }
+    if (amp) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label'));
+    if (mover) { const p = mover.closest('.carrusel').querySelector('.pista'); p.scrollTo({ left: (hojaActual(p) + +mover.dataset.mover) * p.clientWidth, behavior: 'smooth' }); }
     // Volver a tocar un enlace a la sección en la que ya estás también tiene que llevarte
     const a = e.target.closest('a[href^="#"]');
     if (a && a.getAttribute('href') === location.hash) navegar();
   });
-  $('#visorPlano').addEventListener('click', e => { if (e.target.id === 'visorPlano') e.target.close(); });
-  $('#visorPlano').addEventListener('keydown', e => { if (e.key === 'ArrowRight') mostrarPlano(plano + 1); if (e.key === 'ArrowLeft') mostrarPlano(plano - 1); });
-  $('#planoImg').addEventListener('click', e => e.target.classList.toggle('grande'));
   $('#opciones').addEventListener('change', e => { opcion = +e.target.value; });
   $('#formulario').addEventListener('submit', e => e.preventDefault());
   $('#porWhatsapp').addEventListener('click', () => open(whatsapp(mensaje()), '_blank', 'noopener'));

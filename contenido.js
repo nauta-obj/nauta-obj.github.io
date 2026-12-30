@@ -135,11 +135,11 @@ window.CONTENIDO = {
       "en": "What do you have today?"
     },
     "servicios_texto": {
-      "es": "Con cualquiera de estas cosas alcanza para empezar.",
-      "en": "Any of these is enough to get started."
+      "es": "Elegí tu caso y escribime. Con eso alcanza para empezar.",
+      "en": "Pick your case and write to me. That is enough to get started."
     },
     "servicios_recibis": {
-      "es": "Recibís",
+      "es": "Te entrego",
       "en": "You get"
     },
     "servicios_boton": {
@@ -153,6 +153,10 @@ window.CONTENIDO = {
     "trabajos_ver": {
       "es": "Ver proyecto",
       "en": "View project"
+    },
+    "trabajos_pronto": {
+      "es": "En preparación",
+      "en": "Coming soon"
     },
     "pasos_titulo": {
       "es": "Cómo trabajamos",
@@ -230,9 +234,13 @@ window.CONTENIDO = {
       "es": "Volver",
       "en": "Back"
     },
+    "proyecto_fotos": {
+      "es": "Fotos",
+      "en": "Photos"
+    },
     "proyecto_modelo": {
-      "es": "Girá el modelo",
-      "en": "Turn the model"
+      "es": "Modelo 3D",
+      "en": "3D model"
     },
     "proyecto_modelo_ayuda": {
       "es": "Arrastrá para girar y mové la barra para desarmarlo.",
@@ -253,6 +261,10 @@ window.CONTENIDO = {
     "proyecto_planos": {
       "es": "Planos",
       "en": "Drawings"
+    },
+    "proyecto_zoom": {
+      "es": "Tocá para cerrar",
+      "en": "Tap to close"
     },
     "proyecto_decisiones": {
       "es": "Por qué está diseñado así",

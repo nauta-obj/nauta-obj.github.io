@@ -9,7 +9,7 @@ window.crearVisor = (el, { modelo, piezas, barra, selector }) => {
     const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); escena.add(l);
   });
 
-  let giroX = 0.42, giroY = -0.68, dist = 9.3, arrastrando = false, vivo = true, visible = true, mixer = null, dur = 0, acciones = [];
+  let giroX = 0.42, giroY = -0.68, dist = 8.2, arrastrando = false, vivo = true, visible = true, mixer = null, dur = 0, acciones = [];
   const mallas = [];
 
   new THREE.GLTFLoader().load(modelo, g => {
