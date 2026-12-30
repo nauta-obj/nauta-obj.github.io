@@ -13,6 +13,7 @@
 
   <!-- Three.js r128 (classic reliable CDN with safe fallback) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
   <style>
     /* =====================================================================
@@ -1481,7 +1482,7 @@
             <div class="about-copy">
               <p data-i18n="about_p1">Estudio Ingeniería Aeroespacial en La Plata, Argentina, y dedico mi trabajo a resolver piezas y conjuntos mecánicos pensados desde el primer día para fabricarse sin sorpresas.</p>
               <p data-i18n="about_p2">Transformo ideas, croquis o modelos existentes en ensambles limpios de chapa metálica, carcasas funcionales para impresión 3D y planos bajo norma ISO claros para el taller.</p>
-              <p data-i18n="about_p3">Trabajo de forma remota con pymes, talleres y fabricantes que buscan documentación técnica confiable y directa.</p>
+              <p data-i18n="about_p3">Trabajo de forma remota con pymes, talleres y fabricantes de Argentina, México, España y el exterior que buscan documentación técnica confiable y directa.</p>
             </div>
             <div class="about-actions">
               <a href="#/contacto" class="btn btn-primary" data-i18n="about_btn_1">Trabajemos juntos</a>
@@ -1733,7 +1734,7 @@
 
         <span class="eyebrow">EMAIL</span>
         <div class="email-row">
-          <span class="email-giant" id="contactEmailText">nauta.obj@gmail.com</span>
+          <span class="email-giant" id="contactEmailText">hola@nauta-cad.com</span>
           <button type="button" class="btn btn-outline" onclick="copyEmail()" data-i18n="ct_copy_btn">Copiar email</button>
         </div>
       </div>
@@ -1878,17 +1879,17 @@
     const SITE_CONFIG = {
       brand: 'NAUTA',
       owner: 'Tomás Ruiz',
-      email: 'nauta.obj@gmail.com',              // Reemplazá por tu correo real
-      whatsappNumber: '5491138852115',          // Código país + número (sin + ni espacios)
-      whatsappMessageES: 'Hola Tomás, te escribo desde la web NAUTA para consultar por un proyecto CAD',
-      whatsappMessageEN: 'Hi Tomás, reaching out via NAUTA web to inquire about a CAD project',
-      linkedinUrl: 'https://www.linkedin.com/in/tomas-ruiz-/',  // URL de tu perfil de LinkedIn
+      email: 'hola@nauta-cad.com',              // Reemplazá por tu correo real
+      whatsappNumber: '5492210000000',          // Código país + número (sin + ni espacios)
+      whatsappMessageES: 'Hola Tomás, te escribo desde NAUTA para consultar por un proyecto CAD / chapa metálica.',
+      whatsappMessageEN: 'Hi Tomás, reaching out via NAUTA to inquire about a CAD / sheet metal project.',
+      linkedinUrl: 'https://linkedin.com/in/',  // URL de tu perfil de LinkedIn
       bookingUrl: 'https://cal.com/',           // Link de Cal.com o Calendly
-      githubUrl: 'https://github.com/nauta-obj',
-      makerworldUrl: 'https://makerworld.com/es/@user_924848603/upload', // URL de tu perfil de MakerWorld
+      githubUrl: 'https://github.com/nauta-obj',// URL de tu GitHub
+      makerworldUrl: 'https://makerworld.com/', // URL de tu perfil de MakerWorld
       heroVideo: 'assets/hero.mp4',             // Opcional: video corto para el fondo del Hero
       tomasPhoto: 'assets/tomas.jpg',           // Opcional: tu foto para la sección Sobre mí
-      configured: true                         // Cambiá a true cuando cargues tus links reales
+      configured: false                         // Cambiá a true cuando cargues tus links reales
     };
 
     /* =====================================================================
@@ -2058,11 +2059,11 @@
     };
 
     const ISO_SHEETS = [
-      { id: '01', code: 'GAB-001-01', es: 'Carátula y especificaciones', en: 'Cover & specifications', view: 'cover' },
-      { id: '02', code: 'GAB-001-02', es: 'Vista explosionada + BOM', en: 'Exploded view + BOM', view: 'bom' },
-      { id: '03', code: 'GAB-001-03', es: 'Base desplegada y plegada', en: 'Base flat & folded', view: 'base' },
-      { id: '04', code: 'GAB-001-04', es: 'Tapa superior', en: 'Top cover', view: 'top' },
-      { id: '05', code: 'GAB-001-05', es: 'Panel lateral con ranuras', en: 'Side panel with vents', view: 'side' }
+      { id: '01', code: 'GAB-001-01', es: 'Carátula y especificaciones', en: 'Cover & specifications', view: 'cover', img: 'assets/gab-001/plano-01.jpg' },
+      { id: '02', code: 'GAB-001-02', es: 'Vista explosionada + BOM', en: 'Exploded view + BOM', view: 'bom', img: 'assets/gab-001/plano-02.jpg' },
+      { id: '03', code: 'GAB-001-03', es: 'Base desplegada y plegada', en: 'Base flat & folded', view: 'base', img: 'assets/gab-001/plano-03.jpg' },
+      { id: '04', code: 'GAB-001-04', es: 'Tapa superior', en: 'Top cover', view: 'top', img: 'assets/gab-001/plano-04.jpg' },
+      { id: '05', code: 'GAB-001-05', es: 'Panel lateral con ranuras', en: 'Side panel with vents', view: 'side', img: 'assets/gab-001/plano-05.jpg' }
     ];
 
     let lang = localStorage.getItem('nauta_lang') || 'es';
@@ -2310,7 +2311,10 @@
       if (!grid) return;
       grid.innerHTML = ISO_SHEETS.map((s, idx) => `
         <article class="sheet-card" onclick="openLightbox(${idx})">
-          <div class="sheet-preview">${buildBlueprintSVG(s)}</div>
+          <div class="sheet-preview">
+            <img src="${s.img}" alt="${s.code} — ${lang === 'es' ? s.es : s.en}" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;width:100%;height:100%;">${buildBlueprintSVG(s)}</div>
+          </div>
           <div class="sheet-info">
             <div>
               <div class="mono" style="font-size:10px; color:var(--lime);">${s.code}</div>
@@ -2336,7 +2340,7 @@
       const s = ISO_SHEETS[lbIndex];
       document.getElementById('lbTitle').textContent = `${s.code} — ${lang === 'es' ? s.es : s.en}`;
       const st = document.getElementById('lbStage');
-      st.innerHTML = buildBlueprintSVG(s);
+      st.innerHTML = `<img src="${s.img}" alt="${s.code}" style="width:100%;height:auto;max-height:76vh;object-fit:contain;display:block;margin:0 auto;" onerror="this.outerHTML = buildBlueprintSVG(ISO_SHEETS[${lbIndex}]);" />`;
       st.style.transform = `scale(${lbScale})`;
     }
     function lbPrev() { lbIndex = (lbIndex - 1 + ISO_SHEETS.length) % ISO_SHEETS.length; lbScale = 1; updateLightbox(); }
@@ -2521,9 +2525,12 @@
        INTERACTIVE THREE.JS GAB-001 VIEWER (Custom rock-solid orbit controls)
        ===================================================================== */
     let gabInit = false, gScene, gCam, gRenderer, gRoot;
-    let gGroups = { base: null, cover: null, sides: null, fasteners: null };
     let gRotX = 0.42, gRotY = -0.68, gDist = 6.2, gAutoRotate = true, gWire = false;
     let gMeshesByPart = { base: [], cover: [], sides: [], fasteners: [] };
+    let gMixer = null, gActions = [], gAnimDuration = 0;
+
+    // Nombre exacto de tu archivo exportado desde Blender:
+    const MODEL_URL = 'assets/gab-001/gab-001.glb';
 
     function initGabViewer() {
       if (gabInit) return;
@@ -2533,21 +2540,21 @@
 
       gScene = new THREE.Scene();
       const w = stage.clientWidth || 800, h = stage.clientHeight || 480;
-      gCam = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+      gCam = new THREE.PerspectiveCamera(38, w / h, 0.05, 200);
       gRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       gRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       gRenderer.setSize(w, h);
       stage.appendChild(gRenderer.domElement);
 
       // Lighting
-      gScene.add(new THREE.AmbientLight(0xdceadd, 0.55));
-      const key = new THREE.DirectionalLight(0xf3f5ef, 1.15);
+      gScene.add(new THREE.AmbientLight(0xdceadd, 0.75));
+      const key = new THREE.DirectionalLight(0xf3f5ef, 1.35);
       key.position.set(5, 8, 6);
       gScene.add(key);
-      const limeRim = new THREE.DirectionalLight(0x9cf552, 0.65);
+      const limeRim = new THREE.DirectionalLight(0x9cf552, 0.7);
       limeRim.position.set(-6, 3, -4);
       gScene.add(limeRim);
-      const tealFill = new THREE.DirectionalLight(0x20c7ba, 0.55);
+      const tealFill = new THREE.DirectionalLight(0x20c7ba, 0.6);
       tealFill.position.set(4, -2, -6);
       gScene.add(tealFill);
       const plumFill = new THREE.DirectionalLight(0x7c4dff, 0.35);
@@ -2555,67 +2562,78 @@
       gScene.add(plumFill);
 
       const grid = new THREE.GridHelper(12, 24, 0x28352c, 0x161d18);
-      grid.position.y = -0.95;
+      grid.position.y = -1.1;
       gScene.add(grid);
 
       gRoot = new THREE.Group();
       gScene.add(gRoot);
 
-      function makeMat(hex, rough = 0.34, metal = 0.72) {
-        return new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal });
-      }
-      function addMesh(group, key, geo, mat, x, y, z) {
-        const m = new THREE.Mesh(geo, mat);
-        m.position.set(x, y, z);
-        m.userData.baseColor = mat.color.getHex();
-        group.add(m);
-        gMeshesByPart[key].push(m);
-        return m;
-      }
+      // Carga de tu GLB / GLTF real con animación de Blender
+      const loader = new THREE.GLTFLoader();
+      loader.load(
+        MODEL_URL,
+        (gltf) => {
+          const model = gltf.scene;
 
-      // Base U (GAB-001-03)
-      gGroups.base = new THREE.Group();
-      addMesh(gGroups.base, 'base', new THREE.BoxGeometry(3.2, 0.09, 2.0), makeMat(0x3a4640), 0, -0.55, 0);
-      addMesh(gGroups.base, 'base', new THREE.BoxGeometry(3.2, 1.05, 0.09), makeMat(0x34403a), 0, -0.05, -0.955);
-      addMesh(gGroups.base, 'base', new THREE.BoxGeometry(3.2, 1.05, 0.09), makeMat(0x34403a), 0, -0.05, 0.955);
-      gRoot.add(gGroups.base);
+          // Centrar y escalar automáticamente al tamaño del visor
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 3.2 / maxDim;
+          model.scale.setScalar(scale);
+          model.position.sub(center.multiplyScalar(scale));
 
-      // Top Cover (GAB-001-04)
-      gGroups.cover = new THREE.Group();
-      addMesh(gGroups.cover, 'cover', new THREE.BoxGeometry(3.28, 0.09, 2.08), makeMat(0x52635b), 0, 0.52, 0);
-      addMesh(gGroups.cover, 'cover', new THREE.BoxGeometry(3.28, 0.16, 0.07), makeMat(0x495951), 0, 0.44, 1.005);
-      addMesh(gGroups.cover, 'cover', new THREE.BoxGeometry(3.28, 0.16, 0.07), makeMat(0x495951), 0, 0.44, -1.005);
-      gRoot.add(gGroups.cover);
+          // Clasificar tus piezas reales según los nombres de Blender
+          model.traverse((obj) => {
+            if (!obj.isMesh) return;
+            const n = (obj.name || '').toLowerCase();
+            if (n.includes('plane') || n.includes('light')) {
+              obj.visible = false;
+              return;
+            }
+            if (obj.material) {
+              obj.material = obj.material.clone();
+            }
+            if (n.includes('bottom')) gMeshesByPart.base.push(obj);
+            else if (n.includes('top')) gMeshesByPart.cover.push(obj);
+            else if (n.includes('side')) gMeshesByPart.sides.push(obj);
+            else if (n.includes('screw') || n.includes('gb-')) gMeshesByPart.fasteners.push(obj);
+          });
 
-      // Sides (GAB-001-05 left & right)
-      gGroups.sides = new THREE.Group();
-      const sideL = new THREE.Group();
-      addMesh(sideL, 'sides', new THREE.BoxGeometry(0.09, 1.02, 1.92), makeMat(0x273533), -1.62, -0.05, 0);
-      const sideR = new THREE.Group();
-      addMesh(sideR, 'sides', new THREE.BoxGeometry(0.09, 1.02, 1.92), makeMat(0x273533), 1.62, -0.05, 0);
-      gGroups.sides.add(sideL);
-      gGroups.sides.add(sideR);
-      gGroups.sides.userData = { sideL, sideR };
-      gRoot.add(gGroups.sides);
+          gRoot.add(model);
 
-      // Fasteners + Standoffs
-      gGroups.fasteners = new THREE.Group();
-      const sGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.09, 8);
-      const sMat = makeMat(0x9cf552, 0.25, 0.6);
-      [[-1.4,0.6,0.8],[1.4,0.6,0.8],[-1.4,0.6,-0.8],[1.4,0.6,-0.8]].forEach(([x,y,z]) => {
-        addMesh(gGroups.fasteners, 'fasteners', sGeo, sMat.clone(), x, y, z);
-      });
-      gRoot.add(gGroups.fasteners);
+          // Conectar la animación exportada de Blender al deslizador 0%-100%
+          if (gltf.animations && gltf.animations.length > 0) {
+            gMixer = new THREE.AnimationMixer(model);
+            gActions = gltf.animations.map((clip) => {
+              gAnimDuration = Math.max(gAnimDuration, clip.duration);
+              const action = gMixer.clipAction(clip);
+              action.play();
+              action.paused = true;
+              action.time = 0;
+              return action;
+            });
+            gMixer.update(0);
+          }
+        },
+        undefined,
+        (err) => {
+          console.error('No se pudo cargar el modelo 3D:', MODEL_URL, err);
+        }
+      );
 
-      // Slider
+      // Slider conectado a la línea de tiempo de tu animación de Blender
       document.getElementById('explodeSlider').addEventListener('input', e => {
         const v = Number(e.target.value);
         document.getElementById('explodeVal').textContent = v;
-        const f = v / 100;
-        gGroups.cover.position.y = f * 1.1;
-        gGroups.sides.userData.sideL.position.x = -f * 1.15;
-        gGroups.sides.userData.sideR.position.x = f * 1.15;
-        gGroups.fasteners.position.y = f * 1.75;
+        if (gMixer && gActions.length > 0 && gAnimDuration > 0) {
+          const targetTime = (v / 100) * gAnimDuration;
+          gActions.forEach(action => {
+            action.time = Math.min(targetTime, action.getClip().duration - 0.001);
+          });
+          gMixer.update(0);
+        }
       });
 
       // Custom drag orbit + scroll zoom
@@ -2630,7 +2648,7 @@
       });
       stage.addEventListener('wheel', e => {
         e.preventDefault();
-        gDist = Math.max(3.2, Math.min(11, gDist + e.deltaY * 0.004));
+        gDist = Math.max(2.5, Math.min(11, gDist + e.deltaY * 0.004));
       }, { passive: false });
       window.addEventListener('resize', resizeGabViewer);
 
@@ -2640,7 +2658,7 @@
         gCam.position.x = gDist * Math.sin(gRotY) * Math.cos(gRotX);
         gCam.position.y = gDist * Math.sin(gRotX);
         gCam.position.z = gDist * Math.cos(gRotY) * Math.cos(gRotX);
-        gCam.lookAt(0, 0.1, 0);
+        gCam.lookAt(0, 0, 0);
         gRenderer.render(gScene, gCam);
       }
       render();
