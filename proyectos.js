@@ -1,177 +1,148 @@
-// Para sumar un proyecto: copiá un bloque { ... } entero, cambiá textos y rutas.
+// PROYECTOS DE LA WEB. La forma fácil de editarlos es abrir editar.html (ver README.md).
+// El primero de la lista es el que aparece primero.
 window.PROYECTOS = [
   {
     "id": "gab-001",
     "code": "GAB-001",
-    "portada": "assets/gab-001/foto-1.png",
-    "video": "assets/gab-001/despiece.mp4",
-    "modelo": "assets/gab-001/gab-001.glb",
-    "tarjeta": {
-      "es": "Gabinete Electrónico GAB‑001",
-      "en": "Electronic Enclosure GAB‑001"
-    },
-    "etiqueta": {
-      "es": "CHAPA METÁLICA · CAD",
-      "en": "SHEET METAL · CAD"
-    },
+    "oculto": false,
     "titulo": {
-      "es": "Gabinete electrónico de chapa metálica",
+      "es": "Gabinete electrónico de chapa",
       "en": "Sheet metal electronics enclosure"
     },
-    "resumen": {
-      "es": "Envolvente modular en chapa metálica de 4 piezas principales diseñada para corte láser y plegado CNC estándar. Incluye modelo 3D paramétrico, despiece interactivo y documentación técnica ISO de 5 láminas.",
-      "en": "Modular 4-part sheet metal enclosure designed for laser cutting and standard CNC bending. Includes parametric 3D model, interactive exploded view, and 5-sheet ISO technical documentation."
+    "etiqueta": {
+      "es": "Chapa metálica",
+      "en": "Sheet metal"
     },
+    "resumen": {
+      "es": "Cuatro piezas de chapa de 1,5 mm que se cortan con láser, se pliegan y se arman con tornillos M4. Con planos, desplegados y modelo 3D listos para el taller.",
+      "en": "Four 1.5 mm sheet parts, laser cut, bent and assembled with M4 screws. Drawings, flat patterns and 3D model included, ready for the shop."
+    },
+    "portada": "assets/gab-001/foto-1.webp",
+    "fotos": [
+      "assets/gab-001/foto-2.webp"
+    ],
+    "video": "assets/gab-001/despiece.mp4",
+    "videoPortada": "assets/gab-001/despiece.webp",
+    "modelo": "assets/gab-001/gab-001.glb",
+    "makerworld": "",
     "ficha": [
       {
-        "es": "Acero laminado en frío 1,5 mm",
-        "en": "Cold-rolled steel 1.5 mm"
-      },
-      {
-        "es": "Corte láser + Plegado CNC",
-        "en": "Laser cut + CNC bend"
-      },
-      {
-        "es": "ISO, primer ángulo",
-        "en": "ISO, first angle"
-      },
-      {
-        "es": "PDF (5) · DXF · STEP · 3D",
-        "en": "PDF (5) · DXF · STEP · 3D"
-      }
-    ],
-    "piezas": [
-      {
-        "key": "base",
-        "nombre": "GAB-001-03 · Base",
-        "color": "#53605A",
-        "malla": [
-          "bottom"
-        ],
-        "nota": {
-          "es": "GAB-001-03 · Base en U con pestañas de fijación y perforaciones de fijación.",
-          "en": "GAB-001-03 · U-bent base with mounting flanges and fixing holes."
+        "nombre": {
+          "es": "Material",
+          "en": "Material"
+        },
+        "valor": {
+          "es": "Acero laminado en frío 1,5 mm",
+          "en": "Cold-rolled steel 1.5 mm"
         }
       },
       {
-        "key": "cover",
-        "nombre": "GAB-001-04 · Tapa",
-        "color": "#7A8A82",
-        "malla": [
-          "top"
-        ],
-        "nota": {
-          "es": "GAB-001-04 · Tapa superior con faldones perimetrales y acceso rápido.",
-          "en": "GAB-001-04 · Top lid with perimeter return flanges for quick service."
+        "nombre": {
+          "es": "Proceso",
+          "en": "Process"
+        },
+        "valor": {
+          "es": "Corte láser y plegado CNC",
+          "en": "Laser cutting and CNC bending"
         }
       },
       {
-        "key": "sides",
-        "nombre": "GAB-001-05 · Laterales (x2)",
-        "color": "#20C7BA",
-        "malla": [
-          "side"
-        ],
-        "nota": {
-          "es": "GAB-001-05 · Paneles laterales simétricos con ranuras de ventilación.",
-          "en": "GAB-001-05 · Symmetrical side panels with cooling louver slots."
+        "nombre": {
+          "es": "Norma",
+          "en": "Standard"
+        },
+        "valor": {
+          "es": "ISO, primer ángulo",
+          "en": "ISO, first angle"
         }
       },
       {
-        "key": "fasteners",
-        "nombre": "Tornillos M4×8 (x22)",
-        "color": "#9CF552",
-        "malla": [
-          "screw",
-          "gb-"
-        ],
-        "nota": {
-          "es": "22 tornillos ISO 7045 M4×8.",
-          "en": "22 ISO 7045 M4×8 screws."
+        "nombre": {
+          "es": "Entregables",
+          "en": "Deliverables"
+        },
+        "valor": {
+          "es": "PDF (5) · DXF · STEP · 3D",
+          "en": "PDF (5) · DXF · STEP · 3D"
         }
       }
     ],
     "planos": [
       {
-        "id": "01",
-        "code": "GAB-001-01",
-        "es": "Carátula y especificaciones",
-        "en": "Cover & specifications",
-        "view": "cover",
-        "img": "assets/gab-001/plano-01.jpg"
+        "titulo": {
+          "es": "Vistas generales",
+          "en": "General views"
+        },
+        "img": "assets/gab-001/plano-01.webp"
       },
       {
-        "id": "02",
-        "code": "GAB-001-02",
-        "es": "Vista explosionada + BOM",
-        "en": "Exploded view + BOM",
-        "view": "bom",
-        "img": "assets/gab-001/plano-02.jpg"
+        "titulo": {
+          "es": "Despiece y lista de materiales",
+          "en": "Exploded view and parts list"
+        },
+        "img": "assets/gab-001/plano-02.webp"
       },
       {
-        "id": "03",
-        "code": "GAB-001-03",
-        "es": "Base desplegada y plegada",
-        "en": "Base flat & folded",
-        "view": "base",
-        "img": "assets/gab-001/plano-03.jpg"
+        "titulo": {
+          "es": "Base desplegada y plegada",
+          "en": "Base, flat and folded"
+        },
+        "img": "assets/gab-001/plano-03.webp"
       },
       {
-        "id": "04",
-        "code": "GAB-001-04",
-        "es": "Tapa superior",
-        "en": "Top cover",
-        "view": "top",
-        "img": "assets/gab-001/plano-04.jpg"
+        "titulo": {
+          "es": "Tapa superior",
+          "en": "Top cover"
+        },
+        "img": "assets/gab-001/plano-04.webp"
       },
       {
-        "id": "05",
-        "code": "GAB-001-05",
-        "es": "Panel lateral con ranuras",
-        "en": "Side panel with vents",
-        "view": "side",
-        "img": "assets/gab-001/plano-05.jpg"
+        "titulo": {
+          "es": "Panel lateral con ranuras",
+          "en": "Side panel with vents"
+        },
+        "img": "assets/gab-001/plano-05.webp"
       }
     ],
     "decisiones": [
       {
         "titulo": {
           "es": "Material y espesor",
-          "en": "Material & thickness"
+          "en": "Material and thickness"
         },
         "texto": {
-          "es": "Chapa de 1.5 mm definida para equilibrar rigidez estructural, peso contenido y disponibilidad estándar en cualquier taller de corte láser.",
-          "en": "1.5 mm sheet chosen to balance structural rigidity, reasonable weight, and standard availability at any laser-cutting shop."
+          "es": "Chapa de 1,5 mm: rígida, liviana y fácil de conseguir en cualquier taller de corte láser.",
+          "en": "1.5 mm sheet: stiff, light and easy to source at any laser-cutting shop."
         }
       },
       {
         "titulo": {
-          "es": "Despiece en 4 piezas",
-          "en": "4-part bendable layout"
+          "es": "Cuatro piezas",
+          "en": "Four parts"
         },
         "texto": {
-          "es": "Separar base en U, tapa superior y laterales simétricos simplifica el plegado CNC y evita colisiones de punzón en la plegadora.",
-          "en": "Splitting the U-base, top lid, and symmetrical sides simplifies CNC bending and avoids punch collisions on the press brake."
+          "es": "Separar base, tapa y laterales simplifica el plegado y evita choques con el punzón.",
+          "en": "Splitting base, lid and sides simplifies bending and avoids punch collisions."
         }
       },
       {
         "titulo": {
-          "es": "Fijaciones M4",
-          "en": "M4 fasteners"
+          "es": "Un solo tornillo",
+          "en": "One screw size"
         },
         "texto": {
-          "es": "Tornillería unificada y perforaciones simétricas para acelerar el montaje y facilitar el mantenimiento de la electrónica interna.",
-          "en": "Unified hardware and symmetrical holes speed up assembly and make internal electronics maintenance easier."
+          "es": "Todo se arma con M4×8. Se monta más rápido y se abre fácil para llegar a la electrónica.",
+          "en": "Everything uses M4×8 screws. Faster to assemble and easy to open to reach the electronics."
         }
       },
       {
         "titulo": {
-          "es": "Corte láser y planos",
-          "en": "Laser cut & drawings"
+          "es": "Listo para el láser",
+          "en": "Laser ready"
         },
         "texto": {
-          "es": "Pestañas y radios interiores consistentes con herramental estándar, documentación ISO en primer ángulo y DXF desplegados sin líneas duplicadas.",
-          "en": "Consistent flanges and bend radii for standard tooling, first-angle ISO drawings, and flat DXFs with no duplicate lines."
+          "es": "Desplegados DXF sin líneas duplicadas y radios de plegado que admite el herramental estándar.",
+          "en": "DXF flat patterns with no duplicate lines and bend radii that suit standard tooling."
         }
       }
     ],
@@ -194,20 +165,59 @@ window.PROYECTOS = [
       },
       {
         "nombre": {
-          "es": "Ensamble 3D neutro",
-          "en": "Neutral 3D assembly"
+          "es": "Modelo 3D del ensamble",
+          "en": "3D assembly model"
         },
         "formato": "STEP",
         "archivo": "assets/gab-001/GAB-001_ensamble.STEP"
       }
     ],
-    "cta": {
-      "es": "¿Necesitás un gabinete, plano o desarrollo CAD similar?",
-      "en": "Need a similar enclosure, drawing, or CAD development?"
-    },
-    "ctaSub": {
-      "es": "Escribime referenciando GAB-001 y contame sobre tu pieza.",
-      "en": "Message me referencing GAB-001 and tell me about your part."
-    }
+    "piezas": [
+      {
+        "key": "base",
+        "nombre": {
+          "es": "Base",
+          "en": "Base"
+        },
+        "color": "#7C8882",
+        "malla": [
+          "bottom"
+        ]
+      },
+      {
+        "key": "cover",
+        "nombre": {
+          "es": "Tapa",
+          "en": "Lid"
+        },
+        "color": "#B4BDB6",
+        "malla": [
+          "top"
+        ]
+      },
+      {
+        "key": "sides",
+        "nombre": {
+          "es": "Laterales (x2)",
+          "en": "Side panels (x2)"
+        },
+        "color": "#7FA39B",
+        "malla": [
+          "side"
+        ]
+      },
+      {
+        "key": "fasteners",
+        "nombre": {
+          "es": "Tornillos M4×8 (x22)",
+          "en": "M4×8 screws (x22)"
+        },
+        "color": "#B7D89A",
+        "malla": [
+          "screw",
+          "gb-"
+        ]
+      }
+    ]
   }
 ];
