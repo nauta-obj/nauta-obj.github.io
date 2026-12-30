@@ -36,10 +36,10 @@
   };
 
   // Imágenes que se deslizan de a una, como una publicación de Instagram. Tocar una la amplía.
-  const carrusel = (imgs, clase) => `<div class="carrusel ${clase}"><div class="pista" tabindex="0">${imgs.map(x =>
+  const carrusel = (imgs, clase) => `<div class="carrusel ${clase}">${clase === 'hojas' ? `<div class="titulo"><h2>${esc(t('proyecto_planos'))}</h2><p class="leyenda">${T(imgs[0].titulo)}</p></div>` : ''}
+    <div class="pista" tabindex="0">${imgs.map(x =>
       `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="${T(x.titulo)}" draggable="false"></button>`).join('')}</div>
-    ${imgs.length > 1 ? `<div class="carrusel-pie"><button type="button" data-mover="-1" aria-label="←" disabled>←</button><span class="puntos">${imgs.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><button type="button" data-mover="1" aria-label="→">→</button></div>` : ''}
-    ${clase === 'hojas' ? `<p class="leyenda">${T(imgs[0].titulo)}</p>` : ''}</div>`;
+    ${imgs.length > 1 ? `<div class="carrusel-pie"><button type="button" data-mover="-1" aria-label="←" disabled>←</button><span class="puntos">${imgs.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><button type="button" data-mover="1" aria-label="→">→</button></div>` : ''}</div>`;
 
   function pintar() {
     document.documentElement.lang = idioma;
@@ -84,13 +84,13 @@
         ${lista(p.ficha).length ? `<dl class="ficha">${p.ficha.map(f => `<div><dt>${T(f.nombre)}</dt><dd>${T(f.valor)}</dd></div>`).join('')}</dl>` : ''}
       </div>
       <div class="duo">
-        ${seccion('proyecto_fotos', carrusel([p.portada, ...lista(p.fotos)].map(img => ({ img, titulo: p.titulo })), 'cuadrado'))}
-        ${seccion('proyecto_modelo', p.modelo ? `<div class="lienzo" id="lienzo"></div>
+        ${seccion('', `<div class="cab"><h2>${esc(t('proyecto_fotos'))}</h2></div>` + carrusel([p.portada, ...lista(p.fotos)].map(img => ({ img, titulo: p.titulo })), 'cuadrado'))}
+        ${seccion('', p.modelo ? `<div class="cab"><h2>${esc(t('proyecto_modelo'))}</h2>${piezas.length ? `<div class="opciones" id="piezas">${[null, ...piezas].map((z, i) => `<label><input type="radio" name="pieza" value="${i - 1}"${i ? '' : ' checked'}><span>${z ? T(z.nombre) : esc(t('proyecto_todas'))}</span></label>`).join('')}</div>` : ''}</div>
+          <div class="lienzo" id="lienzo"></div>
           <div class="barra" id="barra"><span>${esc(t('proyecto_armado'))}</span><input type="range" min="0" max="100" value="0" aria-label="${esc(t('proyecto_desarmado'))}"><span>${esc(t('proyecto_desarmado'))}</span></div>
-          ${piezas.length ? `<div class="opciones" id="piezas">${[null, ...piezas].map((z, i) => `<label><input type="radio" name="pieza" value="${i - 1}"${i ? '' : ' checked'}><span>${z ? T(z.nombre) : esc(t('proyecto_todas'))}</span></label>`).join('')}</div>` : ''}
           <p class="modelo-ayuda">${esc(t('proyecto_modelo_ayuda'))}</p>` : '')}
       </div>
-      ${seccion('proyecto_planos', lista(p.planos).length ? carrusel(p.planos, 'hojas') : '')}
+      ${seccion('', lista(p.planos).length ? carrusel(p.planos, 'hojas') : '')}
       ${seccion('proyecto_decisiones', lista(p.decisiones).length ? `<div class="decisiones">${p.decisiones.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '')}
       ${seccion('proyecto_descargas', lista(p.descargas).length || p.makerworld ? lista(p.descargas).map(d => `<a class="descarga" href="${R(d.archivo)}" download><span>${T(d.nombre)}<small>${esc(d.formato || '')}</small></span><b>${esc(t('proyecto_descargar'))}</b></a>`).join('')
         + (p.makerworld ? `<a class="boton mw" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '') : '')}
@@ -158,7 +158,9 @@
     return [t('mensaje_saludo'), s ? `${t('contacto_pregunta')}: ${L(s.tenes).toLowerCase()} (${L(s.recibis).toLowerCase()}).` : '', det].filter(Boolean).join('\n');
   }
 
-  const hojaActual = pista => Math.round(pista.scrollLeft / (pista.clientWidth || 1));
+  const paso = pista => pista.children.length > 1 ? pista.children[1].offsetLeft - pista.children[0].offsetLeft : 1;
+  const hojaActual = pista => Math.round(pista.scrollLeft / (paso(pista) || 1));
+  const irA = (pista, i) => pista.scrollTo({ left: i * paso(pista), behavior: 'smooth' });
   function seguirPista(pista) {
     const c = pista.parentElement;
     pista.addEventListener('scroll', () => {
@@ -217,8 +219,11 @@
   document.addEventListener('click', e => {
     const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]');
     if (serv) { opcion = +serv.dataset.servicio; $(`#opciones input[value="${opcion}"]`).checked = true; }
-    if (amp) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label'));
-    if (mover) { const p = mover.closest('.carrusel').querySelector('.pista'); p.scrollTo({ left: (hojaActual(p) + +mover.dataset.mover) * p.clientWidth, behavior: 'smooth' }); }
+    if (amp) { // tocar la lámina que asoma al costado la trae al centro; tocar la del centro la amplía
+      const p = amp.parentElement, i = [...p.children].indexOf(amp);
+      if (i === hojaActual(p)) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label')); else irA(p, i);
+    }
+    if (mover) { const p = mover.closest('.carrusel').querySelector('.pista'); irA(p, hojaActual(p) + +mover.dataset.mover); }
     // Volver a tocar un enlace a la sección en la que ya estás también tiene que llevarte
     const a = e.target.closest('a[href^="#"]');
     if (a && a.getAttribute('href') === location.hash) navegar();
