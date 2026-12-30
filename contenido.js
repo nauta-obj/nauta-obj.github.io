@@ -262,6 +262,10 @@ window.CONTENIDO = {
       "es": "Planos",
       "en": "Drawings"
     },
+    "proyecto_ampliar": {
+      "es": "Ampliar",
+      "en": "Enlarge"
+    },
     "proyecto_zoom": {
       "es": "Tocá para cerrar",
       "en": "Tap to close"

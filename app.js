@@ -43,6 +43,12 @@
       `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"${n > 1 && (!i || i > n) ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${R(x.img)}" alt="" draggable="false"></button>`).join('')}</div>
       ${n > 1 ? '<button type="button" class="flecha izq" data-mover="-1" aria-label="←"><span>←</span></button><button type="button" class="flecha der" data-mover="1" aria-label="→"><span>→</span></button>' : ''}</div>`;
   };
+  // Planos: el carrusel con número de lámina, botón de ampliar y miniaturas
+  const galeria = imgs => `<div class="galeria">
+    <h2>${esc(t('proyecto_planos'))}</h2><p class="leyenda" aria-live="polite"></p>
+    <div class="marco">${carrusel(imgs, 'hojas')}<span class="numero"></span>
+      <button type="button" class="agrandar" aria-label="${esc(t('proyecto_ampliar'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
+    ${imgs.length > 1 ? `<div class="minis">${imgs.map((x, i) => `<button type="button" data-mini="${i}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>`;
 
   function pintar() {
     document.documentElement.lang = idioma;
@@ -93,7 +99,7 @@
           <div class="barra" id="barra"><span>${esc(t('proyecto_armado'))}</span><input type="range" min="0" max="100" value="0" aria-label="${esc(t('proyecto_desarmado'))}"><span>${esc(t('proyecto_desarmado'))}</span></div>
           <p class="modelo-ayuda">${esc(t('proyecto_modelo_ayuda'))}</p>` : '')}
       </div>
-      ${seccion('', lista(p.planos).length ? `<div class="cab apilada"><h2>${esc(t('proyecto_planos'))}</h2><p class="leyenda" id="leyenda" aria-live="polite"></p></div>` + carrusel(p.planos, 'hojas') : '')}
+      ${seccion('', lista(p.planos).length ? galeria(p.planos) : '')}
       ${seccion('proyecto_decisiones', lista(p.decisiones).length ? `<div class="decisiones">${p.decisiones.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '')}
       ${seccion('proyecto_descargas', lista(p.descargas).length || p.makerworld ? lista(p.descargas).map(d => `<a class="descarga" href="${R(d.archivo)}" download><span>${T(d.nombre)}<small>${esc(d.formato || '')}</small></span><b>${esc(t('proyecto_descargar'))}</b></a>`).join('')
         + (p.makerworld ? `<a class="boton mw" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '') : '')}
@@ -104,7 +110,11 @@
     if (v) { v.muted = true; v.play().catch(() => {}); }
     if (p.modelo) montarVisor(p);
     document.querySelectorAll('#proyecto .pista').forEach(pista => seguirPista(pista, pista.closest('.hojas') ? i => {
-      $('#leyenda').textContent = L(p.planos[i].titulo) + (p.planos.length > 1 ? `, ${i + 1}/${p.planos.length}` : '');
+      const g = pista.closest('.galeria');
+      g.querySelector('.leyenda').textContent = L(p.planos[i].titulo);
+      g.querySelector('.numero').textContent = `${i + 1}/${p.planos.length}`;
+      g.querySelector('.agrandar').onclick = () => ampliar(ruta(p.planos[i].img), L(p.planos[i].titulo));
+      g.querySelectorAll('[data-mini]').forEach((b, k) => { b.classList.toggle('activa', k === i); b.setAttribute('aria-current', k === i); });
     } : () => {}));
   }
 
@@ -182,6 +192,7 @@
       destino += d; avisar(real(destino));
       pista.scrollTo({ left: destino * paso(pista), behavior: 'smooth' });
     };
+    pista.irA = i => { destino = i + 1; avisar(i); pista.scrollTo({ left: destino * paso(pista), behavior: 'smooth' }); };
     let ancho = 0;
     new ResizeObserver(() => { if (pista.clientWidth !== ancho) { ancho = pista.clientWidth; saltar(destino); } }).observe(pista);
     saltar(destino); avisar(0);
@@ -233,10 +244,11 @@
   caja.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY); }, { passive: false });
 
   document.addEventListener('click', e => {
-    const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]');
+    const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]'), mini = e.target.closest('[data-mini]');
     if (serv) { opcion = +serv.dataset.servicio; $(`#opciones input[value="${opcion}"]`).checked = true; }
     if (amp) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label'));
     if (mover) mover.closest('.carrusel').querySelector('.pista').mover(+mover.dataset.mover);
+    if (mini) mini.closest('.galeria').querySelector('.pista').irA(+mini.dataset.mini);
     // Volver a tocar un enlace a la sección en la que ya estás también tiene que llevarte
     const a = e.target.closest('a[href^="#"]');
     if (a && a.getAttribute('href') === location.hash) navegar();
