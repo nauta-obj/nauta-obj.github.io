@@ -2562,7 +2562,7 @@
       gScene.add(plumFill);
 
       const grid = new THREE.GridHelper(12, 24, 0x28352c, 0x161d18);
-      grid.position.y = -1.1;
+      grid.position.y = -1.85;
       gScene.add(grid);
 
       gRoot = new THREE.Group();
@@ -2597,6 +2597,10 @@
           const scale = 3.2 / maxDim;
           model.scale.setScalar(scale);
           model.position.sub(center.multiplyScalar(scale));
+
+          // Apoyar la grilla justo debajo de la base real del gabinete
+          const scaledBox = new THREE.Box3().setFromObject(model);
+          grid.position.y = scaledBox.min.y - 0.08;
 
           // Clasificar tus piezas reales según los nombres de Blender
           model.traverse((obj) => {
@@ -2676,7 +2680,7 @@
 
       function render() {
         requestAnimationFrame(render);
-        if (gAutoRotate && !dragging) gRotY += 0.0035;
+        if (gAutoRotate && !dragging) gRotY += 0.0017;
         gCam.position.x = gDist * Math.sin(gRotY) * Math.cos(gRotX);
         gCam.position.y = gDist * Math.sin(gRotX);
         gCam.position.z = gDist * Math.cos(gRotY) * Math.cos(gRotX);
