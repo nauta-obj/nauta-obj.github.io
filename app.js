@@ -43,9 +43,9 @@
       `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"${n > 1 && (!i || i > n) ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${R(x.img)}" alt="" draggable="false"></button>`).join('')}</div>
       ${n > 1 ? '<button type="button" class="flecha izq" data-mover="-1" aria-label="←"><span>←</span></button><button type="button" class="flecha der" data-mover="1" aria-label="→"><span>→</span></button>' : ''}</div>`;
   };
-  // Planos: el carrusel con número de lámina, botón de ampliar y miniaturas
-  const galeria = imgs => `<div class="galeria">
-    <h2>${esc(t('proyecto_planos'))}</h2><p class="leyenda" aria-live="polite"></p>
+  // Planos y pasos de armado: el carrusel con número, botón de ampliar y miniaturas. campo dice de qué lista del proyecto salen.
+  const galeria = (imgs, campo) => `<div class="galeria de-${campo}" data-campo="${campo}">
+    <h2>${esc(t(campo === 'pasos' ? 'proyecto_pasos' : 'proyecto_planos'))}</h2><p class="leyenda" aria-live="polite"></p>
     <div class="marco">${carrusel(imgs, 'hojas')}<span class="numero"></span>
       <button type="button" class="agrandar" aria-label="${esc(t('proyecto_ampliar'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
     ${imgs.length > 1 ? `<div class="minis">${imgs.map((x, i) => `<button type="button" data-mini="${i}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>`;
@@ -58,10 +58,10 @@
 
     $('#listaServicios').innerHTML = C.servicios.map((s, i) => `<a class="servicio" href="#contacto" data-servicio="${i}">
       <h3>${T(s.tenes)}</h3><strong>${esc(t('servicios_recibis'))}: ${T(s.recibis)}</strong><p>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span></a>`).join('');
-    $('#listaTrabajos').innerHTML = PROYECTOS.map(tarjeta).join('');
+    $('#listaTrabajos').innerHTML = PROYECTOS.filter(p => p.trabajos !== false).map(tarjeta).join('');
     $('#listaPasos').innerHTML = C.pasos.map(p => `<li><h3>${T(p.titulo)}</h3><p>${T(p.texto)}</p></li>`).join('');
 
-    const replicas = PROYECTOS.filter(p => p.makerworld && !p.proximamente);
+    const replicas = PROYECTOS.filter(p => p.replica && !p.proximamente);
     $('#replicaTexto').textContent = t(replicas.length ? 'replica_texto' : 'replica_vacio');
     $('#listaReplica').innerHTML = replicas.map(tarjeta).join('');
     $('#listaReplica').hidden = !replicas.length;
@@ -85,7 +85,7 @@
     if (desmontarVisor) { desmontarVisor(); desmontarVisor = null; }
     const piezas = lista(p.piezas), msj = `${t('mensaje_saludo')} ${t('proyecto_cta')} (${L(p.titulo)})`;
     $('#proyecto').innerHTML = `
-      <a class="enlace" href="#trabajos">${esc(t('proyecto_volver'))}</a>
+      <a class="enlace" href="${p.trabajos === false ? '#replica' : '#trabajos'}">${esc(t('proyecto_volver'))}</a>
       <h1>${T(p.titulo)}</h1>
       <p class="intro">${T(p.resumen)}</p>
       <div class="arriba${p.video ? ' con-video' : ''}">
@@ -99,7 +99,7 @@
           <div class="barra" id="barra"><span>${esc(t('proyecto_armado'))}</span><input type="range" min="0" max="100" value="0" aria-label="${esc(t('proyecto_desarmado'))}"><span>${esc(t('proyecto_desarmado'))}</span></div>
           <p class="modelo-ayuda">${esc(t('proyecto_modelo_ayuda'))}</p>` : '')}
       </div>
-      ${seccion('', lista(p.planos).length ? galeria(p.planos) : '')}
+      ${['pasos', 'planos'].map(c => seccion('', lista(p[c]).length ? galeria(p[c], c) : '')).join('')}
       ${seccion('proyecto_decisiones', lista(p.decisiones).length ? `<div class="decisiones">${p.decisiones.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '')}
       ${seccion('proyecto_descargas', lista(p.descargas).length || p.makerworld ? lista(p.descargas).map(d => `<a class="descarga" href="${R(d.archivo)}" download><span>${T(d.nombre)}<small>${esc(d.formato || '')}</small></span><b>${esc(t('proyecto_descargar'))}</b></a>`).join('')
         + (p.makerworld ? `<a class="boton mw" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '') : '')}
@@ -110,10 +110,10 @@
     if (v) { v.muted = true; v.play().catch(() => {}); }
     if (p.modelo) montarVisor(p);
     document.querySelectorAll('#proyecto .pista').forEach(pista => seguirPista(pista, pista.closest('.hojas') ? i => {
-      const g = pista.closest('.galeria');
-      g.querySelector('.leyenda').textContent = L(p.planos[i].titulo);
-      g.querySelector('.numero').textContent = `${i + 1}/${p.planos.length}`;
-      g.querySelector('.agrandar').onclick = () => ampliar(ruta(p.planos[i].img), L(p.planos[i].titulo));
+      const g = pista.closest('.galeria'), imgs = p[g.dataset.campo];
+      g.querySelector('.leyenda').textContent = L(imgs[i].titulo);
+      g.querySelector('.numero').textContent = `${i + 1}/${imgs.length}`;
+      g.querySelector('.agrandar').onclick = () => ampliar(ruta(imgs[i].img), L(imgs[i].titulo));
       g.querySelectorAll('[data-mini]').forEach((b, k) => { b.classList.toggle('activa', k === i); b.setAttribute('aria-current', k === i); });
     } : () => {}));
   }

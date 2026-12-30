@@ -258,6 +258,10 @@ window.CONTENIDO = {
       "es": "Todas",
       "en": "All"
     },
+    "proyecto_pasos": {
+      "es": "Armado paso a paso",
+      "en": "Step-by-step assembly"
+    },
     "proyecto_planos": {
       "es": "Planos",
       "en": "Drawings"
