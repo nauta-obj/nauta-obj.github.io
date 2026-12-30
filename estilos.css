@@ -115,7 +115,9 @@ textarea::placeholder{color:#8B9286}
 .pista button{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
 .pista button:focus-visible{outline-offset:-3px}
 .pista img{width:100%;aspect-ratio:1;object-fit:cover}
-.hojas{max-width:860px}
+/* Planos: centrados, y nunca más altos que la pantalla (título y flechas incluidos) */
+.hojas{width:min(100%,680px,max(280px,(100svh - 270px)*1.414));margin-inline:auto}
+@media (min-width:701px){#proyecto .duo+section h2{text-align:center}}
 .hojas .pista{background:#fff}
 .hojas .pista img{aspect-ratio:420/297;object-fit:contain}
 .carrusel-pie{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:6px}
