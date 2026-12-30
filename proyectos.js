@@ -219,5 +219,32 @@ window.PROYECTOS = [
         ]
       }
     ]
+  },
+  {
+    "id": "carcasa-arduino-uno",
+    "oculto": false,
+    "proximamente": true,
+    "titulo": {
+      "es": "Carcasa para Arduino Uno",
+      "en": "Arduino Uno enclosure"
+    },
+    "etiqueta": {
+      "es": "Impresión 3D",
+      "en": "3D printing"
+    },
+    "resumen": {
+      "es": "Carcasa imprimible, con plano de ensamble y archivos para descargar.",
+      "en": "Printable enclosure, with an assembly drawing and files to download."
+    },
+    "portada": "",
+    "fotos": [],
+    "video": "",
+    "modelo": "",
+    "makerworld": "",
+    "ficha": [],
+    "planos": [],
+    "decisiones": [],
+    "descargas": [],
+    "piezas": []
   }
 ];
