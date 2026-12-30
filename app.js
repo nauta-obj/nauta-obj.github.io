@@ -35,11 +35,20 @@
       : `<a class="trabajo" href="#/proyecto/${esc(p.id)}">${dentro}<span class="enlace">${esc(t('trabajos_ver'))}</span></a>`;
   };
 
-  // Imágenes que se deslizan de a una, como una publicación de Instagram. Tocar una la amplía.
-  const carrusel = (imgs, clase) => `<div class="carrusel ${clase}">${clase === 'hojas' ? `<div class="titulo"><h2>${esc(t('proyecto_planos'))}</h2><p class="leyenda">${T(imgs[0].titulo)}</p></div>` : ''}
-    <div class="pista" tabindex="0">${imgs.map(x =>
-      `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="${T(x.titulo)}" draggable="false"></button>`).join('')}</div>
-    ${imgs.length > 1 ? `<div class="carrusel-pie"><button type="button" data-mover="-1" aria-label="←" disabled>←</button><span class="puntos">${imgs.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span><button type="button" data-mover="1" aria-label="→">→</button></div>` : ''}</div>`;
+  /* Imágenes de a una. Flechas a los costados (o deslizar con el dedo) y vuelta completa: después de la última
+     viene la primera. Para eso hay una copia de la última al principio y una de la primera al final. */
+  const carrusel = (imgs, clase) => {
+    const n = imgs.length, vuelta = n > 1 ? [imgs[n - 1], ...imgs, imgs[0]] : imgs;
+    return `<div class="carrusel ${clase}"><div class="pista">${vuelta.map((x, i) =>
+      `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"${n > 1 && (!i || i > n) ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${R(x.img)}" alt="" draggable="false"></button>`).join('')}</div>
+      ${n > 1 ? '<button type="button" class="flecha izq" data-mover="-1" aria-label="←"><span>←</span></button><button type="button" class="flecha der" data-mover="1" aria-label="→"><span>→</span></button>' : ''}</div>`;
+  };
+  // Planos: el carrusel con número de lámina, botón de ampliar y miniaturas
+  const galeria = imgs => `<div class="galeria">
+    <h2>${esc(t('proyecto_planos'))}</h2><p class="leyenda" aria-live="polite"></p>
+    <div class="marco">${carrusel(imgs, 'hojas')}<span class="numero"></span>
+      <button type="button" class="agrandar" aria-label="${esc(t('proyecto_ampliar'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
+    ${imgs.length > 1 ? `<div class="minis">${imgs.map((x, i) => `<button type="button" data-mini="${i}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>`;
 
   function pintar() {
     document.documentElement.lang = idioma;
@@ -90,7 +99,7 @@
           <div class="barra" id="barra"><span>${esc(t('proyecto_armado'))}</span><input type="range" min="0" max="100" value="0" aria-label="${esc(t('proyecto_desarmado'))}"><span>${esc(t('proyecto_desarmado'))}</span></div>
           <p class="modelo-ayuda">${esc(t('proyecto_modelo_ayuda'))}</p>` : '')}
       </div>
-      ${seccion('', lista(p.planos).length ? carrusel(p.planos, 'hojas') : '')}
+      ${seccion('', lista(p.planos).length ? galeria(p.planos) : '')}
       ${seccion('proyecto_decisiones', lista(p.decisiones).length ? `<div class="decisiones">${p.decisiones.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '')}
       ${seccion('proyecto_descargas', lista(p.descargas).length || p.makerworld ? lista(p.descargas).map(d => `<a class="descarga" href="${R(d.archivo)}" download><span>${T(d.nombre)}<small>${esc(d.formato || '')}</small></span><b>${esc(t('proyecto_descargar'))}</b></a>`).join('')
         + (p.makerworld ? `<a class="boton mw" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '') : '')}
@@ -100,7 +109,13 @@
     const v = $('#proyecto video');
     if (v) { v.muted = true; v.play().catch(() => {}); }
     if (p.modelo) montarVisor(p);
-    document.querySelectorAll('#proyecto .pista').forEach(seguirPista);
+    document.querySelectorAll('#proyecto .pista').forEach(pista => seguirPista(pista, pista.closest('.hojas') ? i => {
+      const g = pista.closest('.galeria');
+      g.querySelector('.leyenda').textContent = L(p.planos[i].titulo);
+      g.querySelector('.numero').textContent = `${i + 1}/${p.planos.length}`;
+      g.querySelector('.agrandar').onclick = () => ampliar(ruta(p.planos[i].img), L(p.planos[i].titulo));
+      g.querySelectorAll('[data-mini]').forEach((b, k) => { b.classList.toggle('activa', k === i); b.setAttribute('aria-current', k === i); });
+    } : () => {}));
   }
 
   const cargar = src => new Promise((ok, mal) => {
@@ -158,17 +173,29 @@
     return [t('mensaje_saludo'), s ? `${t('contacto_pregunta')}: ${L(s.tenes).toLowerCase()} (${L(s.recibis).toLowerCase()}).` : '', det].filter(Boolean).join('\n');
   }
 
-  const paso = pista => pista.children.length > 1 ? pista.children[1].offsetLeft - pista.children[0].offsetLeft : 1;
-  const hojaActual = pista => Math.round(pista.scrollLeft / (paso(pista) || 1));
-  const irA = (pista, i) => pista.scrollTo({ left: i * paso(pista), behavior: 'smooth' });
-  function seguirPista(pista) {
-    const c = pista.parentElement;
-    pista.addEventListener('scroll', () => {
-      const i = hojaActual(pista), n = pista.children.length, ley = c.querySelector('.leyenda');
-      c.querySelectorAll('.puntos i').forEach((e, k) => e.classList.toggle('on', k === i));
-      c.querySelectorAll('[data-mover]').forEach(b => { b.disabled = +b.dataset.mover < 0 ? i <= 0 : i >= n - 1; });
-      if (ley) ley.textContent = pista.children[i]?.getAttribute('aria-label') || '';
-    }, { passive: true });
+  const paso = pista => pista.children.length > 1 ? pista.children[1].offsetLeft - pista.children[0].offsetLeft : pista.clientWidth || 1;
+  function seguirPista(pista, avisar) {
+    const total = pista.children.length, n = total > 1 ? total - 2 : 1;
+    let destino = total > 1 ? 1 : 0, reloj; // posición contando las copias: 1 es la primera de verdad
+    const saltar = i => { pista.scrollLeft = i * paso(pista); };
+    const real = i => (i - 1 + n) % n;
+    const asentar = () => { // si quedó en una copia, pasa a la original sin que se note
+      if (total === 1) return;
+      const i = Math.round(pista.scrollLeft / paso(pista));
+      destino = real(i) + 1;
+      if (destino !== i) saltar(destino);
+      avisar(destino - 1);
+    };
+    pista.addEventListener('scroll', () => { clearTimeout(reloj); reloj = setTimeout(asentar, 120); }, { passive: true });
+    pista.mover = d => {
+      if (destino + d < 0 || destino + d > n + 1) { pista.scrollLeft -= d * n * paso(pista); destino -= d * n; }
+      destino += d; avisar(real(destino));
+      pista.scrollTo({ left: destino * paso(pista), behavior: 'smooth' });
+    };
+    pista.irA = i => { destino = i + 1; avisar(i); pista.scrollTo({ left: destino * paso(pista), behavior: 'smooth' }); };
+    let ancho = 0;
+    new ResizeObserver(() => { if (pista.clientWidth !== ancho) { ancho = pista.clientWidth; saltar(destino); } }).observe(pista);
+    saltar(destino); avisar(0);
   }
 
   /* Imagen ampliada a pantalla completa: dos dedos o la rueda hacen zoom, arrastrar la mueve, tocar la cierra. */
@@ -217,13 +244,11 @@
   caja.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY); }, { passive: false });
 
   document.addEventListener('click', e => {
-    const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]');
+    const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]'), mini = e.target.closest('[data-mini]');
     if (serv) { opcion = +serv.dataset.servicio; $(`#opciones input[value="${opcion}"]`).checked = true; }
-    if (amp) { // tocar la lámina que asoma al costado la trae al centro; tocar la del centro la amplía
-      const p = amp.parentElement, i = [...p.children].indexOf(amp);
-      if (i === hojaActual(p)) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label')); else irA(p, i);
-    }
-    if (mover) { const p = mover.closest('.carrusel').querySelector('.pista'); irA(p, hojaActual(p) + +mover.dataset.mover); }
+    if (amp) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label'));
+    if (mover) mover.closest('.carrusel').querySelector('.pista').mover(+mover.dataset.mover);
+    if (mini) mini.closest('.galeria').querySelector('.pista').irA(+mini.dataset.mini);
     // Volver a tocar un enlace a la sección en la que ya estás también tiene que llevarte
     const a = e.target.closest('a[href^="#"]');
     if (a && a.getAttribute('href') === location.hash) navegar();

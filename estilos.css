@@ -99,7 +99,7 @@ textarea::placeholder{color:#8B9286}
 #proyecto{padding-top:calc(var(--alto-nav) + 20px);padding-bottom:80px}
 #proyecto h1{font-size:clamp(34px,5vw,60px);max-width:15em;margin:10px 0 16px}
 #proyecto h2{font-size:clamp(26px,3vw,36px)}
-#proyecto>section{margin-top:clamp(52px,7vw,88px)}
+#proyecto>section{margin-top:clamp(44px,5vw,64px)}
 #proyecto>section>h2{margin-bottom:24px}
 .intro{max-width:40em;font-size:19px}
 .arriba{margin-top:32px}
@@ -108,30 +108,37 @@ textarea::placeholder{color:#8B9286}
 .con-video{display:grid;grid-template-columns:minmax(0,640px) minmax(200px,1fr);gap:28px 48px;align-items:center}
 .con-video .ficha{grid-template-columns:1fr}
 .ficha dt{color:var(--suave);font-size:15px}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px;margin-top:clamp(44px,6vw,72px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px;margin-top:clamp(44px,5vw,64px)}
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;min-height:36px;margin-bottom:14px}
-#proyecto .cab h2,#proyecto .titulo h2{font-size:24px;white-space:nowrap}
-.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#proyecto .cab h2{font-size:24px;white-space:nowrap}
+.carrusel{position:relative}
+.pista{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .pista::-webkit-scrollbar{display:none}
-.pista button{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;cursor:zoom-in}
+.pista button{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
 .pista button:focus-visible{outline-offset:-3px}
 .pista img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;background:var(--fondo-2)}
-/* Planos: lámina grande al centro, las vecinas asoman a los costados y se desvanecen.
-   --hoja es el ancho de la lámina, según el alto de la pantalla; --lado, lo que queda a cada costado. */
-.hojas{container-type:inline-size}
-.hojas>*{--hoja:min(86cqw,clamp(620px,(100svh - 150px)*1.414,860px));--lado:calc((100cqw - var(--hoja))/2)}
-.titulo{padding-left:var(--lado);margin-bottom:16px}
-#proyecto .titulo p{margin-top:4px;color:var(--suave)}
-.hojas .pista{gap:20px;padding-inline:var(--lado);-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.45) var(--lado),#000 var(--lado),#000 calc(100% - var(--lado)),rgba(0,0,0,.45) calc(100% - var(--lado)),transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.45) var(--lado),#000 var(--lado),#000 calc(100% - var(--lado)),rgba(0,0,0,.45) calc(100% - var(--lado)),transparent)}
-.hojas .pista button{flex-basis:var(--hoja)}
-.hojas .pista img{aspect-ratio:420/297;object-fit:contain;background:#fff}
-.carrusel-pie{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:6px}
-.carrusel-pie button{width:44px;height:44px;font-size:20px}
-.carrusel-pie button:hover{color:var(--acento)}
-.carrusel-pie button:disabled{opacity:.3;cursor:default;color:inherit}
-.puntos{display:flex;gap:7px}
-.puntos i{width:7px;height:7px;border-radius:50%;background:#4A5149}
-.puntos .on{background:var(--acento)}
+.flecha{position:absolute;top:0;bottom:0;width:64px;display:grid;place-items:center}
+.flecha.izq{left:0}.flecha.der{right:0}
+.flecha span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(13,15,13,.78);color:var(--texto);font-size:20px;transition:background .2s,color .2s}
+.flecha:hover span{background:var(--acento);color:var(--sobre-acento)}
+.flecha:focus-visible{outline-offset:-3px}
+/* Planos: lámina grande con fondo blanco que llena el marco, controles adentro y miniaturas abajo.
+   El alto depende de la pantalla, para que entre todo junto. */
+.galeria{--alto:clamp(380px,100svh - 200px,621px);width:min(100%,var(--alto)*16/9);margin-inline:auto}
+#proyecto .galeria h2{font-size:24px}
+.leyenda{font-size:16px;margin:2px 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marco{position:relative;border-radius:8px;overflow:hidden}
+.hojas .pista img{aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:0}
+.numero,.agrandar{position:absolute;top:12px;border-radius:20px;background:rgba(13,15,13,.82);color:var(--texto)}
+.numero{left:12px;padding:5px 12px;font-size:14px;font-weight:700;line-height:1.4;pointer-events:none}
+.agrandar{right:12px;width:40px;height:40px;display:grid;place-items:center;transition:background .2s,color .2s}
+.agrandar:hover{background:var(--acento);color:var(--sobre-acento)}
+.minis{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.minis button{flex:0 0 88px;border:2px solid transparent;border-radius:5px;overflow:hidden;opacity:.6;transition:opacity .2s}
+.minis img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff}
+.minis button:hover{opacity:1}
+.minis .activa{border-color:var(--acento);opacity:1}
+.minis button:focus-visible{outline-offset:-2px}
 .lienzo{aspect-ratio:1;background:var(--fondo-2);border-radius:3px;cursor:grab;touch-action:pan-y;overflow:hidden}
 .lienzo:active{cursor:grabbing}
 .barra{display:flex;align-items:center;gap:14px;min-height:44px;margin:6px 0 10px;font-size:15px}
@@ -178,13 +185,17 @@ textarea::placeholder{color:#8B9286}
   .pasos p{margin-top:4px}
   .contacto-in{grid-template-columns:1fr}
 }
-@media (min-width:701px) and (max-width:1120px){.cab{min-height:78px;align-content:flex-start}}
+@media (min-width:701px) and (max-width:1120px){.duo .cab{min-height:78px;align-content:flex-start}}
 @media (max-width:700px){
   body{font-size:16px}
   .duo{grid-template-columns:1fr}
-  .hojas{margin-inline:calc(-1*clamp(20px,4vw,48px))}
-  .hojas>*{--hoja:calc(100cqw - 2*clamp(20px,4vw,48px))}
-  .hojas .pista{gap:8px}
+  .galeria{width:100%}
+  .hojas .pista img{aspect-ratio:420/297}
+  .hojas .flecha{width:48px}
+  .numero,.agrandar{top:8px}.numero{left:8px;padding:3px 9px;font-size:13px}
+  .agrandar{right:7px;width:34px;height:34px}
+  .minis{gap:6px}.minis button{flex:1 1 0;min-width:50px}
+  .flecha span{width:34px;height:34px;font-size:17px}
   h2{font-size:28px}
   .cabeza{margin-bottom:22px}.cabeza p{margin-top:8px}
   /* Servicios: una lista corta, cada fila entera se toca */
