@@ -198,8 +198,8 @@ window.PROYECTOS = [
       {
         "key": "sides",
         "nombre": {
-          "es": "Laterales (x2)",
-          "en": "Side panels (x2)"
+          "es": "Laterales",
+          "en": "Sides"
         },
         "color": "#7FA39B",
         "malla": [
@@ -209,8 +209,8 @@ window.PROYECTOS = [
       {
         "key": "fasteners",
         "nombre": {
-          "es": "Tornillos M4×8 (x22)",
-          "en": "M4×8 screws (x22)"
+          "es": "Tornillos",
+          "en": "Screws"
         },
         "color": "#B7D89A",
         "malla": [

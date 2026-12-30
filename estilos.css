@@ -109,17 +109,22 @@ textarea::placeholder{color:#8B9286}
 .con-video .ficha{grid-template-columns:1fr}
 .ficha dt{color:var(--suave);font-size:15px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px;margin-top:clamp(44px,6vw,72px)}
-#proyecto .duo h2,#proyecto .duo+section h2{font-size:24px;margin-bottom:16px}
-.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:3px;background:var(--fondo-2)}
+.cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;min-height:36px;margin-bottom:14px}
+#proyecto .cab h2,#proyecto .titulo h2{font-size:24px;white-space:nowrap}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pista::-webkit-scrollbar{display:none}
-.pista button{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
+.pista button{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;cursor:zoom-in}
 .pista button:focus-visible{outline-offset:-3px}
-.pista img{width:100%;aspect-ratio:1;object-fit:cover}
-/* Planos: centrados, y nunca más altos que la pantalla (título y flechas incluidos) */
-.hojas{width:min(100%,680px,max(280px,(100svh - 270px)*1.414));margin-inline:auto}
-@media (min-width:701px){#proyecto .duo+section h2{text-align:center}}
-.hojas .pista{background:#fff}
-.hojas .pista img{aspect-ratio:420/297;object-fit:contain}
+.pista img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;background:var(--fondo-2)}
+/* Planos: lámina grande al centro, las vecinas asoman a los costados y se desvanecen.
+   --hoja es el ancho de la lámina, según el alto de la pantalla; --lado, lo que queda a cada costado. */
+.hojas{container-type:inline-size}
+.hojas>*{--hoja:min(86cqw,clamp(620px,(100svh - 150px)*1.414,860px));--lado:calc((100cqw - var(--hoja))/2)}
+.titulo{padding-left:var(--lado);margin-bottom:16px}
+#proyecto .titulo p{margin-top:4px;color:var(--suave)}
+.hojas .pista{gap:20px;padding-inline:var(--lado);-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.45) var(--lado),#000 var(--lado),#000 calc(100% - var(--lado)),rgba(0,0,0,.45) calc(100% - var(--lado)),transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.45) var(--lado),#000 var(--lado),#000 calc(100% - var(--lado)),rgba(0,0,0,.45) calc(100% - var(--lado)),transparent)}
+.hojas .pista button{flex-basis:var(--hoja)}
+.hojas .pista img{aspect-ratio:420/297;object-fit:contain;background:#fff}
 .carrusel-pie{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:6px}
 .carrusel-pie button{width:44px;height:44px;font-size:20px}
 .carrusel-pie button:hover{color:var(--acento)}
@@ -127,12 +132,16 @@ textarea::placeholder{color:#8B9286}
 .puntos{display:flex;gap:7px}
 .puntos i{width:7px;height:7px;border-radius:50%;background:#4A5149}
 .puntos .on{background:var(--acento)}
-.leyenda{text-align:center;font-size:16px;color:var(--texto)}
 .lienzo{aspect-ratio:1;background:var(--fondo-2);border-radius:3px;cursor:grab;touch-action:pan-y;overflow:hidden}
 .lienzo:active{cursor:grabbing}
 .barra{display:flex;align-items:center;gap:14px;min-height:44px;margin:6px 0 10px;font-size:15px}
 .barra input{flex:1;min-width:0;accent-color:var(--acento);height:32px}
-#piezas{gap:8px}#piezas span{font-size:15px;padding:0 12px}
+/* Botones de piezas: siempre en una línea, al lado del título si hay lugar */
+#piezas{flex-wrap:nowrap;gap:5px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+#piezas::-webkit-scrollbar{display:none}
+#piezas span{font-size:13px;min-height:32px;padding:0 9px;white-space:nowrap}
+#piezas input:focus-visible+span{outline-offset:-3px}
+@media (pointer:coarse){#piezas span{min-height:40px}}
 .modelo-ayuda{margin-top:14px;font-size:15px}
 .decisiones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 36px}
 .decisiones p{margin-top:8px;font-size:16px}
@@ -169,9 +178,13 @@ textarea::placeholder{color:#8B9286}
   .pasos p{margin-top:4px}
   .contacto-in{grid-template-columns:1fr}
 }
+@media (min-width:701px) and (max-width:1120px){.cab{min-height:78px;align-content:flex-start}}
 @media (max-width:700px){
   body{font-size:16px}
   .duo{grid-template-columns:1fr}
+  .hojas{margin-inline:calc(-1*clamp(20px,4vw,48px))}
+  .hojas>*{--hoja:calc(100cqw - 2*clamp(20px,4vw,48px))}
+  .hojas .pista{gap:8px}
   h2{font-size:28px}
   .cabeza{margin-bottom:22px}.cabeza p{margin-top:8px}
   /* Servicios: una lista corta, cada fila entera se toca */

@@ -255,8 +255,8 @@ window.CONTENIDO = {
       "en": "Exploded"
     },
     "proyecto_todas": {
-      "es": "Todas las piezas",
-      "en": "All parts"
+      "es": "Todas",
+      "en": "All"
     },
     "proyecto_planos": {
       "es": "Planos",
