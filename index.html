@@ -2546,18 +2546,18 @@
       gRenderer.setSize(w, h);
       stage.appendChild(gRenderer.domElement);
 
-      // Lighting
-      gScene.add(new THREE.AmbientLight(0xdceadd, 0.75));
-      const key = new THREE.DirectionalLight(0xf3f5ef, 1.35);
+      // Lighting (suavizado para acabado CAD mate/satinado sin brillos quemados)
+      gScene.add(new THREE.AmbientLight(0xdceadd, 0.48));
+      const key = new THREE.DirectionalLight(0xf3f5ef, 0.85);
       key.position.set(5, 8, 6);
       gScene.add(key);
-      const limeRim = new THREE.DirectionalLight(0x9cf552, 0.7);
+      const limeRim = new THREE.DirectionalLight(0x9cf552, 0.35);
       limeRim.position.set(-6, 3, -4);
       gScene.add(limeRim);
-      const tealFill = new THREE.DirectionalLight(0x20c7ba, 0.6);
+      const tealFill = new THREE.DirectionalLight(0x20c7ba, 0.3);
       tealFill.position.set(4, -2, -6);
       gScene.add(tealFill);
-      const plumFill = new THREE.DirectionalLight(0x7c4dff, 0.35);
+      const plumFill = new THREE.DirectionalLight(0x7c4dff, 0.18);
       plumFill.position.set(-4, -3, 5);
       gScene.add(plumFill);
 
@@ -2567,6 +2567,20 @@
 
       gRoot = new THREE.Group();
       gScene.add(gRoot);
+
+      // Materiales CAD limpios (reemplazan las texturas brillantes de Blender)
+      const cadMatBase = new THREE.MeshStandardMaterial({
+        color: 0x2a312e, metalness: 0.35, roughness: 0.68
+      });
+      const cadMatCover = new THREE.MeshStandardMaterial({
+        color: 0x3a433f, metalness: 0.35, roughness: 0.65
+      });
+      const cadMatSide = new THREE.MeshStandardMaterial({
+        color: 0x313a36, metalness: 0.32, roughness: 0.68
+      });
+      const cadMatScrew = new THREE.MeshStandardMaterial({
+        color: 0xaab4af, metalness: 0.55, roughness: 0.45
+      });
 
       // Carga de tu GLB / GLTF real con animación de Blender
       const loader = new THREE.GLTFLoader();
@@ -2592,13 +2606,21 @@
               obj.visible = false;
               return;
             }
-            if (obj.material) {
-              obj.material = obj.material.clone();
+            if (n.includes('bottom')) {
+              obj.material = cadMatBase.clone();
+              gMeshesByPart.base.push(obj);
+            } else if (n.includes('top')) {
+              obj.material = cadMatCover.clone();
+              gMeshesByPart.cover.push(obj);
+            } else if (n.includes('side')) {
+              obj.material = cadMatSide.clone();
+              gMeshesByPart.sides.push(obj);
+            } else if (n.includes('screw') || n.includes('gb-')) {
+              obj.material = cadMatScrew.clone();
+              gMeshesByPart.fasteners.push(obj);
+            } else {
+              obj.material = cadMatBase.clone();
             }
-            if (n.includes('bottom')) gMeshesByPart.base.push(obj);
-            else if (n.includes('top')) gMeshesByPart.cover.push(obj);
-            else if (n.includes('side')) gMeshesByPart.sides.push(obj);
-            else if (n.includes('screw') || n.includes('gb-')) gMeshesByPart.fasteners.push(obj);
           });
 
           gRoot.add(model);
