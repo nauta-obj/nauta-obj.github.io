@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Editar la web | NAUTA</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<style>
+*{box-sizing:border-box;margin:0}body{font:16px/1.5 system-ui,sans-serif;color:#1b1f1a;background:#f4f5f2;padding-bottom:110px}
+main{max-width:860px;margin:auto;padding:32px 20px}h1{font-size:28px}h2{font-size:20px;margin:0 0 4px}
+p{color:#555c52;margin:6px 0 0}button,input,textarea{font:inherit}
+button,.b{cursor:pointer;border:1px solid #b9c0b4;background:#fff;border-radius:4px;padding:9px 16px;color:inherit;text-decoration:none;display:inline-block}
+button:hover,.b:hover{border-color:#3d6b22}.p{background:#3d6b22;color:#fff;border-color:#3d6b22}.p:hover{background:#2f5519}
+.tabs{display:flex;gap:8px;margin:24px 0}.tabs [aria-pressed=true]{background:#1b1f1a;color:#fff}
+.fila{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #dde1d9;border-radius:4px;padding:12px;margin-bottom:10px;flex-wrap:wrap}
+.fila img{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#ddd}.fila b{flex:1;min-width:160px}
+.campo{margin:24px 0}.campo>label,.campo>.l{font-weight:600;display:block}.ay{font-size:14px;color:#6a7166;margin-bottom:6px;display:block}
+input[type=text],textarea{width:100%;padding:9px 11px;border:1px solid #b9c0b4;border-radius:4px;background:#fff}textarea{min-height:76px;resize:vertical}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos small{color:#6a7166}@media(max-width:600px){.dos{grid-template-columns:1fr}}
+.item{border:1px solid #dde1d9;background:#fff;border-radius:4px;padding:14px;margin:10px 0}.item .campo{margin:0 0 12px}
+.arch{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.arch img{height:84px;border-radius:3px}.arch span{font-size:14px;color:#555c52;word-break:break-all}
+.pie{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #dde1d9;padding:14px 20px}.pie div{max-width:820px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pie span{flex:1;min-width:150px;color:#555c52;font-size:15px}dialog{border:0;border-radius:6px;padding:28px;max-width:540px;margin:auto}dialog::backdrop{background:#0008}dialog li{margin:10px 0}ol{padding-left:22px}
+.error{color:#a32a1d;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Editar la web</h1>
+  <p>Cambiá lo que quieras, mirá cómo queda y después publicalo. Nada se publica hasta que subas los archivos a GitHub.</p>
+  <div class="tabs"><button data-tab="proyectos">Proyectos</button><button data-tab="textos">Textos</button><button data-tab="contacto">Contacto</button></div>
+  <div id="panel"></div>
+</main>
+<div class="pie"><div><span id="estado">Sin cambios</span><button id="ver">Vista previa</button><button class="p" id="publicar">Publicar cambios</button></div></div>
+<dialog id="pasos">
+  <h2>Falta un paso para publicar</h2>
+  <ol>
+    <li>Se descargó <b>cambios-web.zip</b>. Hacé clic derecho y elegí <b>Extraer todo</b>.</li>
+    <li>Abrí <a href="https://github.com/nauta-obj/nauta-obj.github.io/upload/main" target="_blank" rel="noopener">la página de subida de GitHub</a> con tu cuenta.</li>
+    <li>Entrá a la carpeta extraída, seleccioná todo lo que hay adentro y arrastralo a esa página. Arrastrá el contenido, no la carpeta.</li>
+    <li>Tocá el botón verde <b>Commit changes</b>. En unos minutos se ve en la web.</li>
+  </ol>
+  <p style="margin:12px 0 18px">No cierres esta página hasta comprobar que quedó bien.</p>
+  <button class="p" onclick="this.closest('dialog').close()">Entendido</button>
+</dialog>
+<script>// Siempre la última versión publicada, nunca una copia guardada por el navegador
+['contenido', 'proyectos'].forEach(f => document.write(`<script src="${f}.js?v=${Date.now()}"><\/script>`));</script>
+<script>
+const $ = (s, e = document) => e.querySelector(s);
+const crear = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
+if (!window.CONTENIDO || !window.PROYECTOS) { $('#panel').innerHTML = '<p class="error">contenido.js o proyectos.js tiene un error de escritura. En GitHub, abrí ese archivo, tocá History y volvé a la versión anterior.</p>'; throw 0; }
+const clon = o => JSON.parse(JSON.stringify(o));
+const contenido = clon(CONTENIDO), proyectos = clon(PROYECTOS);
+const nuevos = {}, urls = {};          // archivos elegidos: ruta -> Blob, ruta -> URL para verlos
+let sucio = false, huboCambios = false, tab = 'proyectos', actual = null;
+const cambio = () => { sucio = huboCambios = true; $('#estado').textContent = 'Hay cambios sin publicar'; };
+addEventListener('beforeunload', e => { if (sucio) e.preventDefault(); });
+const ver = r => urls[r] || r;
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// ---------- Archivos ----------
+async function achicar(file, max) {
+  const b = await createImageBitmap(file), k = Math.min(1, max / Math.max(b.width, b.height));
+  const c = crear('canvas', { width: Math.round(b.width * k), height: Math.round(b.height * k) }), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/webp', 0.84));
+}
+async function guardar(file, tipo) {
+  let blob = file, nombre = file.name; const punto = nombre.lastIndexOf('.'), base = slug(punto > 0 ? nombre.slice(0, punto) : nombre) || 'archivo';
+  let ext = punto > 0 ? nombre.slice(punto + 1).toLowerCase() : 'bin';
+  if (tipo === 'foto' || tipo === 'plano') { blob = await achicar(file, tipo === 'plano' ? 2800 : 1600); ext = blob.type === 'image/webp' ? 'webp' : 'png'; }
+  if (blob.size > 24e6) { alert('Ese archivo pesa más de 24 MB y GitHub no lo acepta desde el navegador. Probá con una versión más liviana.'); return null; }
+  const usados = new Set([...JSON.stringify(proyectos).matchAll(/assets\/[^"]+/g)].map(m => m[0]).concat(Object.keys(nuevos)));
+  let ruta = `assets/${actual.id}/${base}.${ext}`;
+  for (let i = 2; usados.has(ruta); i++) ruta = `assets/${actual.id}/${base}-${i}.${ext}`;
+  nuevos[ruta] = blob; urls[ruta] = URL.createObjectURL(blob); cambio();
+  return ruta;
+}
+const TIPOS = { foto: 'image/*', plano: 'image/*', video: 'video/mp4', modelo: '.glb', cualquiera: '' };
+
+// ---------- Campos ----------
+const marco = (titulo, ayuda, ...h) => crear('div', { className: 'campo' }, crear('span', { className: 'l', textContent: titulo }), ...(ayuda ? [crear('span', { className: 'ay', textContent: ayuda })] : []), ...h);
+function texto(o, k, titulo, ayuda, largo) {
+  const i = crear(largo ? 'textarea' : 'input', { value: o[k] || '', oninput: e => { o[k] = e.target.value.trim(); cambio(); } });
+  if (!largo) i.type = 'text'; i.setAttribute('aria-label', titulo);
+  return marco(titulo, ayuda, i);
+}
+function bilingue(o, k, titulo, ayuda, largo) {
+  if (typeof o[k] === 'string' || !o[k]) o[k] = { es: o[k] || '', en: '' };
+  const uno = (l, n) => { const i = crear(largo ? 'textarea' : 'input', { value: o[k][l] || '', oninput: e => { o[k][l] = e.target.value.trim(); cambio(); } }); if (!largo) i.type = 'text'; i.setAttribute('aria-label', `${titulo}, ${n}`); return crear('div', {}, crear('small', { textContent: n }), i); };
+  return marco(titulo, ayuda, crear('div', { className: 'dos' }, uno('es', 'Español'), uno('en', 'Inglés (opcional)')));
+}
+function archivo(o, k, titulo, ayuda, tipo) {
+  const caja = crear('div', { className: 'arch' });
+  const pintar = () => {
+    const inp = crear('input', { type: 'file', accept: TIPOS[tipo], hidden: true, onchange: async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try { const r = await guardar(f, tipo); if (r) { o[k] = r; pintar(); } } catch (_) { alert('No pude leer ese archivo. Probá con otro formato.'); } } });
+    caja.replaceChildren(...(o[k] ? [tipo === 'foto' || tipo === 'plano' ? crear('img', { src: ver(o[k]), alt: '' }) : crear('span', { textContent: o[k].split('/').pop() })] : []),
+      crear('button', { type: 'button', textContent: o[k] ? 'Cambiar' : 'Elegir archivo', onclick: () => inp.click() }), inp,
+      ...(o[k] ? [crear('button', { type: 'button', textContent: 'Quitar', onclick: () => { o[k] = ''; cambio(); pintar(); } })] : []));
+  };
+  pintar(); return marco(titulo, ayuda, caja);
+}
+function varios(o, k, titulo, ayuda, agregar, nuevo, armar) {
+  o[k] = o[k] || []; const caja = crear('div');
+  const pintar = () => caja.replaceChildren(...o[k].map((x, i) => crear('div', { className: 'item' }, ...armar(x, i),
+    crear('button', { type: 'button', textContent: 'Quitar', onclick: () => { o[k].splice(i, 1); cambio(); pintar(); } }))),
+    crear('button', { type: 'button', textContent: agregar, onclick: () => { o[k].push(nuevo()); cambio(); pintar(); } }));
+  pintar(); return marco(titulo, ayuda, caja);
+}
+function fotos(o) {
+  o.fotos = o.fotos || []; const caja = crear('div', { className: 'arch' });
+  const inp = crear('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: async e => {
+    for (const f of [...e.target.files]) try { const r = await guardar(f, 'foto'); if (r) o.fotos.push(r); } catch (_) { alert(`No pude leer ${f.name}.`); }
+    inp.value = ''; pintar(); } });
+  const pintar = () => caja.replaceChildren(...o.fotos.map((f, i) => crear('div', {}, crear('img', { src: ver(f), alt: '' }), crear('button', { type: 'button', textContent: 'Quitar', onclick: () => { o.fotos.splice(i, 1); cambio(); pintar(); } }))),
+    crear('button', { type: 'button', textContent: 'Agregar fotos', onclick: () => inp.click() }), inp);
+  pintar(); return marco('Más fotos o renders', 'Se muestran cuadradas. Podés elegir varias a la vez.', caja);
+}
+
+// ---------- Pantallas ----------
+function listaProyectos() {
+  return [crear('button', { className: 'p', textContent: 'Agregar proyecto', style: 'margin-bottom:18px', onclick: () => {
+    const n = (prompt('¿Cómo se llama el proyecto?') || '').trim(); if (!n) return;
+    const base = slug(n) || 'proyecto'; let id = base; for (let i = 2; proyectos.some(p => p.id === id); i++) id = `${base}-${i}`;
+    actual = { id, oculto: false, titulo: { es: n, en: '' }, etiqueta: { es: '', en: '' }, resumen: { es: '', en: '' }, portada: '', fotos: [], video: '', modelo: '', makerworld: '', ficha: [], planos: [], decisiones: [], descargas: [], piezas: [] };
+    proyectos.unshift(actual); cambio(); pantalla(); } }),
+  ...proyectos.map((p, i) => crear('div', { className: 'fila' }, crear('img', { src: p.portada ? ver(p.portada) : 'assets/logo.svg', alt: '' }),
+    crear('b', { textContent: (p.titulo.es || p.titulo) + (p.oculto ? ' (oculto)' : '') }),
+    crear('button', { textContent: 'Editar', onclick: () => { actual = p; pantalla(); } }),
+    crear('button', { textContent: 'Subir', disabled: !i, onclick: () => { proyectos.splice(i - 1, 0, proyectos.splice(i, 1)[0]); cambio(); pantalla(); } }),
+    crear('button', { textContent: 'Eliminar', onclick: () => { if (confirm('¿Eliminar este proyecto de la web?')) { proyectos.splice(i, 1); cambio(); pantalla(); } } })))];
+}
+function fichaProyecto() {
+  const p = actual, oc = crear('input', { type: 'checkbox', checked: !!p.oculto, onchange: e => { p.oculto = e.target.checked; cambio(); } });
+  return [crear('button', { textContent: 'Volver a la lista', onclick: () => { actual = null; pantalla(); } }),
+    crear('p', {}, 'Lo único obligatorio es el nombre y la foto de portada. Lo que dejes vacío no aparece.'),
+    bilingue(p, 'titulo', 'Nombre'),
+    archivo(p, 'portada', 'Foto de portada', 'Mejor cuadrada (1:1). Se achica sola para que la web cargue rápido.', 'foto'),
+    bilingue(p, 'etiqueta', 'Tipo de trabajo', 'Por ejemplo: Impresión 3D'),
+    bilingue(p, 'resumen', 'Resumen', 'Dos frases: qué es y qué resuelve.', true),
+    texto(p, 'makerworld', 'Enlace de MakerWorld', 'Si lo completás, el proyecto aparece también en "Replicá mis proyectos".'),
+    fotos(p),
+    archivo(p, 'video', 'Video', 'MP4 de menos de 24 MB. Arranca solo, sin sonido.', 'video'),
+    archivo(p, 'modelo', 'Modelo 3D para girar', 'Archivo .glb, se exporta desde Blender.', 'modelo'),
+    varios(p, 'planos', 'Planos', 'Imágenes de cada hoja, por ejemplo el plano de ensamble.', 'Agregar plano', () => ({ titulo: { es: '', en: '' }, img: '' }), x => [bilingue(x, 'titulo', 'Título'), archivo(x, 'img', 'Imagen', '', 'plano')]),
+    varios(p, 'ficha', 'Datos', 'Por ejemplo: Material, PETG.', 'Agregar dato', () => ({ nombre: { es: '', en: '' }, valor: { es: '', en: '' } }), x => [bilingue(x, 'nombre', 'Dato'), bilingue(x, 'valor', 'Valor')]),
+    varios(p, 'decisiones', 'Por qué está diseñado así', '', 'Agregar motivo', () => ({ titulo: { es: '', en: '' }, texto: { es: '', en: '' } }), x => [bilingue(x, 'titulo', 'Título'), bilingue(x, 'texto', 'Explicación', '', true)]),
+    varios(p, 'descargas', 'Archivos para descargar', 'PDF, STEP, STL, DXF o ZIP.', 'Agregar archivo', () => ({ nombre: { es: '', en: '' }, formato: '', archivo: '' }), x => [bilingue(x, 'nombre', 'Nombre'), texto(x, 'formato', 'Formato', 'Por ejemplo: PDF'), archivo(x, 'archivo', 'Archivo', '', 'cualquiera')]),
+    marco('Ocultar', '', crear('label', {}, oc, ' No mostrar este proyecto todavía'))];
+}
+const NOMBRES = { menu: 'Menú', hero: 'Portada', servicios: 'Servicios', trabajos: 'Últimos trabajos', pasos: 'Cómo trabajamos', sobre: 'Sobre mí', replica: 'Replicá mis proyectos', contacto: 'Contacto', mensaje: 'Mensaje que te llega', proyecto: 'Página de cada proyecto' };
+function textos() {
+  const out = []; let g = '';
+  for (const k of Object.keys(contenido.textos)) {
+    const [s, ...r] = k.split('_');
+    if (s !== g) {
+      g = s; out.push(crear('h2', { textContent: NOMBRES[s] || s, style: 'margin-top:40px' }));
+      if (s === 'servicios') contenido.servicios.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'tenes', `Servicio ${i + 1}: qué tiene el cliente`), bilingue(x, 'recibis', 'Qué recibe'), bilingue(x, 'detalle', 'Detalle', '', true))));
+      if (s === 'pasos') contenido.pasos.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'titulo', `Paso ${i + 1}`), bilingue(x, 'texto', 'Explicación', '', true))));
+    }
+    const n = r.join(' ').replace('boton', 'botón').replace('titulo', 'título');
+    out.push(bilingue(contenido.textos, k, n[0].toUpperCase() + n.slice(1), '', (contenido.textos[k].es || '').length > 60));
+  }
+  return out;
+}
+const contacto = () => [texto(contenido.contacto, 'whatsapp', 'WhatsApp', 'Con código de país, solo números.'), texto(contenido.contacto, 'email', 'Email'), texto(contenido.contacto, 'linkedin', 'LinkedIn'), texto(contenido.contacto, 'makerworld', 'Perfil de MakerWorld')];
+function pantalla() {
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  $('#panel').replaceChildren(...(tab === 'textos' ? textos() : tab === 'contacto' ? contacto() : actual ? fichaProyecto() : listaProyectos()));
+  scrollTo(0, 0);
+}
+$('.tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; actual = null; pantalla(); } };
+
+// ---------- Vista previa y publicación ----------
+$('#ver').onclick = () => { window.BORRADOR = { contenido: clon(contenido), proyectos: clon(proyectos), archivos: { ...urls } }; window.open('index.html?borrador' + (actual && !actual.oculto ? '#/proyecto/' + actual.id : ''), 'vistaprevia'); };
+const tablaCRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc = d => { let c = ~0; for (const b of d) c = tablaCRC[(c ^ b) & 255] ^ (c >>> 8); return ~c >>> 0; };
+async function zip(archivos) { // ZIP sin comprimir
+  const partes = [], indice = []; let pos = 0; const te = new TextEncoder(), f = new Date();
+  const hora = f.getHours() << 11 | f.getMinutes() << 5 | f.getSeconds() >> 1, dia = f.getFullYear() - 1980 << 9 | f.getMonth() + 1 << 5 | f.getDate();
+  for (const [nombre, blob] of Object.entries(archivos)) {
+    const n = te.encode(nombre), d = new Uint8Array(await blob.arrayBuffer()), h = new DataView(new ArrayBuffer(26));
+    [[0, 20], [2, 0x800], [4, 0], [6, hora], [8, dia]].forEach(([o, v]) => h.setUint16(o, v, true));
+    [[10, crc(d)], [14, d.length], [18, d.length]].forEach(([o, v]) => h.setUint32(o, v, true)); h.setUint16(22, n.length, true);
+    const cab = new Uint8Array(h.buffer), fin = new DataView(new ArrayBuffer(14)); fin.setUint32(10, pos, true);
+    partes.push(new Uint8Array([80, 75, 3, 4]), cab, n, d);
+    indice.push(new Uint8Array([80, 75, 1, 2, 20, 0]), cab, new Uint8Array(fin.buffer), n);
+    pos += 30 + n.length + d.length;
+  }
+  const largo = indice.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22)), cant = Object.keys(archivos).length;
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, cant, true); e.setUint16(10, cant, true); e.setUint32(12, largo, true); e.setUint32(16, pos, true);
+  return new Blob([...partes, ...indice, e.buffer], { type: 'application/zip' });
+}
+$('#publicar').onclick = async () => {
+  if (!huboCambios) return alert('Todavía no cambiaste nada.');
+  const falta = proyectos.find(p => !p.oculto && (!p.portada || !(p.titulo.es || p.titulo)));
+  if (falta) { alert(`A "${falta.titulo.es || 'un proyecto'}" le falta el nombre o la foto de portada. Completalo o marcalo como oculto.`); tab = 'proyectos'; actual = falta; return pantalla(); }
+  const mw = proyectos.find(p => p.makerworld && !/^https:\/\//.test(p.makerworld));
+  if (mw) { alert('El enlace de MakerWorld tiene que empezar con https://'); tab = 'proyectos'; actual = mw; return pantalla(); }
+  const listos = clon(proyectos);
+  listos.forEach(p => { p.planos = (p.planos || []).filter(x => x.img); p.descargas = (p.descargas || []).filter(x => x.archivo); });
+  const js = (n, v, c) => new Blob([`// ${c} La forma fácil de editarlo es abrir editar.html (ver README.md).\nwindow.${n} = ${JSON.stringify(v, null, 2)};\n`]);
+  const todo = { 'proyectos.js': js('PROYECTOS', listos, 'Proyectos de la web.'), 'contenido.js': js('CONTENIDO', contenido, 'Textos y datos de contacto de la web.') };
+  const enUso = JSON.stringify(listos);
+  for (const [r, b] of Object.entries(nuevos)) if (enUso.includes(`"${r}"`)) todo[r] = b;
+  crear('a', { href: URL.createObjectURL(await zip(todo)), download: 'cambios-web.zip' }).click();
+  sucio = false; $('#estado').textContent = 'Archivo descargado, falta subirlo a GitHub'; $('#pasos').showModal();
+};
+pantalla();
+</script>
+</body>
+</html>
