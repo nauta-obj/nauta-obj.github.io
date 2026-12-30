@@ -1377,19 +1377,16 @@
 
     .decisions-k-head {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 24px;
-      flex-wrap: wrap;
     }
 
     .decisions-k-sub {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--muted);
-      max-width: 36ch;
-      padding-left: 16px;
-      border-left: 1px solid var(--border-strong);
+      max-width: none;
       line-height: 1.5;
     }
 
@@ -1441,7 +1438,7 @@
 
     .decision-k-card {
       position: relative;
-      padding: 24px 22px 22px;
+      padding: 24px 22px;
       border-radius: var(--r-md);
       background:
         radial-gradient(ellipse 90% 55% at 50% 0%, rgba(156, 245, 82, 0.08), transparent 72%),
@@ -1449,8 +1446,6 @@
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 276px;
       overflow: hidden;
       transition: border-color 0.25s ease, transform 0.25s var(--ease), background 0.25s ease;
     }
@@ -1520,63 +1515,42 @@
       color: var(--muted);
     }
 
-    .decision-k-foot {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(220, 240, 215, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--muted-dark);
-    }
-
-    .decision-k-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 12px;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .decision-k-card:hover .decision-k-circle {
-      border-color: var(--lime);
-      background: rgba(156, 245, 82, 0.12);
-      color: var(--lime);
-    }
-
     /* Downloads Strip */
     .downloads-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 56px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       .downloads-grid { grid-template-columns: 1fr; }
     }
 
     .download-card {
-      padding: 22px;
+      padding: 16px 20px;
       border: 1px solid var(--border);
       border-radius: var(--r-md);
       background: var(--surface);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .download-card:hover { border-color: var(--lime); }
+    .download-card:hover {
+      border-color: var(--lime);
+      background: #171D18;
+    }
+
+    .download-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
 
     .gab-cta-band {
       border: 1px solid var(--border-strong);
@@ -2068,7 +2042,6 @@
         <div class="gab-panel-card">
           <div class="gab-panel-head">
             <span><span class="dot-live"></span><span data-i18n="tab_video">Video de despiece</span></span>
-            <span>H.264 · 16:9</span>
           </div>
           <div class="gab-video-stage">
             <video id="gabVideo" controls playsinline muted loop autoplay preload="metadata" poster="assets/gab-001/foto-1.png" onloadeddata="document.getElementById('videoPlaceholder').style.display='none';" onerror="this.style.display='none'; document.getElementById('videoPlaceholder').style.display='block';">
@@ -2088,7 +2061,6 @@
         <div class="gab-panel-card">
           <div class="gab-panel-head">
             <span><span class="dot-live" style="background:var(--teal);"></span><span data-i18n="tab_3d">Visor 3D interactivo</span></span>
-            <span>GLB · THREE.JS</span>
           </div>
           <div class="viewer-stage" id="gabViewerStage">
             <div class="viewer-status" id="viewerStatus">Cargando modelo 3D…</div>
@@ -2141,7 +2113,7 @@
       <section class="ig-section" aria-label="Galería de planos técnicos ISO">
         <div class="ig-head">
           <div>
-            <span class="eyebrow" style="margin-bottom:6px;">DOCUMENTACIÓN · ISO A3</span>
+            <span class="eyebrow" style="margin-bottom:6px;" data-i18n="docs_eyebrow">DOCUMENTACIÓN</span>
             <h2 class="section-title" style="font-size:clamp(24px,3.2vw,36px);" data-i18n="tab_sheets">Planos técnicos ISO (5)</h2>
           </div>
           <div class="ig-nav-group">
@@ -2201,10 +2173,6 @@
               <h3 data-i18n="dec1_t">Material y espesor</h3>
               <p data-i18n="dec1_d">Chapa de 1.5 mm definida para equilibrar rigidez estructural, peso contenido y disponibilidad estándar en cualquier taller de corte láser.</p>
             </div>
-            <div class="decision-k-foot">
-              <span>1.5 MM · STD</span>
-              <span class="decision-k-circle">→</span>
-            </div>
           </article>
 
           <article class="decision-k-card">
@@ -2235,10 +2203,6 @@
               <h3 data-i18n="dec2_t">Despiece en 4 piezas</h3>
               <p data-i18n="dec2_d">Separar base en U, tapa superior y laterales simétricos simplifica el plegado CNC y evita colisiones de punzón en la plegadora.</p>
             </div>
-            <div class="decision-k-foot">
-              <span>CNC · BEND</span>
-              <span class="decision-k-circle">→</span>
-            </div>
           </article>
 
           <article class="decision-k-card">
@@ -2262,10 +2226,6 @@
               <h3 data-i18n="dec3_t">Fijaciones M3 / M4</h3>
               <p data-i18n="dec3_d">Tornillería unificada y perforaciones simétricas para acelerar el montaje y facilitar el mantenimiento de la electrónica interna.</p>
             </div>
-            <div class="decision-k-foot">
-              <span>ISO · FASTENERS</span>
-              <span class="decision-k-circle">→</span>
-            </div>
           </article>
 
           <article class="decision-k-card">
@@ -2285,10 +2245,6 @@
               <h3 data-i18n="dec4_t">Corte láser y planos</h3>
               <p data-i18n="dec4_d">Pestañas y radios interiores consistentes con herramental estándar, documentación ISO en primer ángulo y DXF desplegados sin líneas duplicadas.</p>
             </div>
-            <div class="decision-k-foot">
-              <span>DXF · PDF A3</span>
-              <span class="decision-k-circle">→</span>
-            </div>
           </article>
         </div>
       </section>
@@ -2299,28 +2255,16 @@
       </div>
       <div class="downloads-grid">
         <div class="download-card">
-          <div>
-            <span class="eyebrow">PDF · ISO A3</span>
-            <h3 class="display" style="font-size:19px; margin-bottom:6px;" data-i18n="dl_pdf">Plano técnico ISO (PDF — 5 láminas)</h3>
-            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001-planos.PDF</p>
-          </div>
-          <a href="assets/gab-001/GAB-001-planos.PDF" download class="btn btn-outline" data-i18n="btn_download">Descargar</a>
+          <span class="download-title" data-i18n="dl_pdf">Plano técnico ISO (PDF)</span>
+          <a href="assets/gab-001/GAB-001-planos.PDF" download class="btn btn-outline" style="padding:10px 16px; font-size:11px;" data-i18n="btn_download">Descargar</a>
         </div>
         <div class="download-card">
-          <div>
-            <span class="eyebrow">ZIP · 3 DXF</span>
-            <h3 class="display" style="font-size:19px; margin-bottom:6px;" data-i18n="dl_dxf">Desplegados para corte láser (DXF)</h3>
-            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001-desplegados.zip</p>
-          </div>
-          <a href="assets/gab-001/GAB-001-desplegados.zip" download class="btn btn-outline" data-i18n="btn_download">Descargar</a>
+          <span class="download-title" data-i18n="dl_dxf">Desplegados para corte láser (DXF)</span>
+          <a href="assets/gab-001/GAB-001-desplegados.zip" download class="btn btn-outline" style="padding:10px 16px; font-size:11px;" data-i18n="btn_download">Descargar</a>
         </div>
         <div class="download-card">
-          <div>
-            <span class="eyebrow">STEP · 3D</span>
-            <h3 class="display" style="font-size:19px; margin-bottom:6px;" data-i18n="dl_step">Ensamble 3D neutro (STEP)</h3>
-            <p style="font-size:13px; color:var(--muted);">assets/gab-001/GAB-001_ensamble.STEP</p>
-          </div>
-          <a href="assets/gab-001/GAB-001_ensamble.STEP" download class="btn btn-outline" data-i18n="btn_download">Descargar</a>
+          <span class="download-title" data-i18n="dl_step">Ensamble 3D neutro (STEP)</span>
+          <a href="assets/gab-001/GAB-001_ensamble.STEP" download class="btn btn-outline" style="padding:10px 16px; font-size:11px;" data-i18n="btn_download">Descargar</a>
         </div>
       </div>
 
@@ -2590,6 +2534,7 @@
         spec_mat: 'Material', spec_mat_val: 'Chapa acero / aluminio 1.5 mm',
         spec_proc: 'Proceso', spec_proc_val: 'Corte láser + Plegado CNC',
         spec_std: 'Norma', spec_deliv: 'Entregables',
+        docs_eyebrow: 'DOCUMENTACIÓN',
         tab_3d: 'Visor 3D interactivo', tab_video: 'Video de despiece', tab_sheets: 'Planos técnicos ISO (5)',
         ig_hint: 'Deslizá →', ig_zoom_lbl: 'Click para zoom +',
         viewer_hint: 'Arrastrar para rotar · Scroll / pellizco para zoom',
@@ -2604,7 +2549,7 @@
         dec3_t: 'Fijaciones M3 / M4', dec3_d: 'Tornillería unificada y perforaciones simétricas para acelerar el montaje y facilitar el mantenimiento de la electrónica interna.',
         dec4_t: 'Corte láser y planos', dec4_d: 'Pestañas y radios interiores consistentes con herramental estándar, documentación ISO en primer ángulo y DXF desplegados sin líneas duplicadas.',
         dl_title: 'Archivos técnicos y entregables',
-        dl_pdf: 'Plano técnico ISO (PDF — 5 láminas)', dl_dxf: 'Desplegados para corte láser (DXF)', dl_step: 'Ensamble 3D neutro (STEP)',
+        dl_pdf: 'Plano técnico ISO (PDF)', dl_dxf: 'Desplegados para corte láser (DXF)', dl_step: 'Ensamble 3D neutro (STEP)',
         btn_download: 'Descargar',
         gab_cta_t: '¿Necesitás un gabinete, plano o desarrollo CAD similar?', gab_cta_s: 'Escribime referenciando GAB-001 y contame sobre tu pieza.',
         ct_title: 'HABLEMOS',
@@ -2643,6 +2588,7 @@
         spec_mat: 'Material', spec_mat_val: '1.5 mm steel / aluminum sheet',
         spec_proc: 'Process', spec_proc_val: 'Laser cut + CNC bend',
         spec_std: 'Standard', spec_deliv: 'Deliverables',
+        docs_eyebrow: 'DOCUMENTATION',
         tab_3d: 'Interactive 3D viewer', tab_video: 'Exploded view video', tab_sheets: 'ISO technical drawings (5)',
         ig_hint: 'Swipe →', ig_zoom_lbl: 'Click to zoom +',
         viewer_hint: 'Drag to rotate · Scroll / pinch to zoom',
@@ -2657,7 +2603,7 @@
         dec3_t: 'M3 / M4 fasteners', dec3_d: 'Unified hardware and symmetrical holes speed up assembly and make internal electronics maintenance easier.',
         dec4_t: 'Laser & drawings', dec4_d: 'Consistent flanges and bend radii for standard tooling, first-angle ISO drawings, and flat DXFs with no duplicate lines.',
         dl_title: 'Technical files & deliverables',
-        dl_pdf: 'ISO technical drawing (PDF — 5 sheets)', dl_dxf: 'Laser-cut flat patterns (DXF)', dl_step: 'Neutral 3D assembly (STEP)',
+        dl_pdf: 'ISO technical drawing (PDF)', dl_dxf: 'Laser-cut flat patterns (DXF)', dl_step: 'Neutral 3D assembly (STEP)',
         btn_download: 'Download',
         gab_cta_t: 'Need a similar enclosure, drawing, or CAD development?', gab_cta_s: 'Message me referencing GAB-001 and tell me about your part.',
         ct_title: "LET'S TALK",
@@ -3238,7 +3184,7 @@
        INTERACTIVE THREE.JS GAB-001 VIEWER (GLB REAL + FLAT CAD MATS)
        ===================================================================== */
     let gabInit = false, gScene, gCam, gRenderer, gRoot;
-    let gRotX = 0.42, gRotY = -0.68, gDist = 6.2, gAutoRotate = true, gWire = false;
+    let gRotX = 0.42, gRotY = -0.68, gDist = 9.3, gAutoRotate = true, gWire = false;
     let gAllMeshes = [];
     let gMeshesByPart = { base: [], cover: [], sides: [], fasteners: [] };
     let gMixer = null, gActions = [], gAnimDuration = 0;
@@ -3457,21 +3403,21 @@
               e.touches[0].clientX - e.touches[1].clientX,
               e.touches[0].clientY - e.touches[1].clientY
             );
-            gDist = Math.max(2.5, Math.min(11, gDist - (d - pinchStart) * 0.015));
+            gDist = Math.max(2.5, Math.min(16, gDist - (d - pinchStart) * 0.015));
             pinchStart = d;
           }
         }, { passive: true });
 
         stage.addEventListener('wheel', e => {
           e.preventDefault();
-          gDist = Math.max(2.5, Math.min(11, gDist + e.deltaY * 0.004));
+          gDist = Math.max(2.5, Math.min(16, gDist + e.deltaY * 0.004));
         }, { passive: false });
 
         window.addEventListener('resize', resizeGabViewer);
 
         function render() {
           requestAnimationFrame(render);
-          if (gAutoRotate && !dragging) gRotY += 0.0017;
+          if (gAutoRotate && !dragging) gRotY += 0.00085;
           gCam.position.x = gDist * Math.sin(gRotY) * Math.cos(gRotX);
           gCam.position.y = gDist * Math.sin(gRotX);
           gCam.position.z = gDist * Math.cos(gRotY) * Math.cos(gRotX);
@@ -3512,7 +3458,7 @@
     function resetViewerCam() {
       gRotX = 0.42;
       gRotY = -0.68;
-      gDist = 6.2;
+      gDist = 9.3;
     }
 
     function selectPart(key) {
