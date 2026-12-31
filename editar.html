@@ -160,7 +160,7 @@ function textos() {
       if (s === 'servicios') contenido.servicios.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'tenes', `Servicio ${i + 1}: qué tiene el cliente`), bilingue(x, 'recibis', 'Qué recibe'), bilingue(x, 'detalle', 'Detalle', '', true))));
       if (s === 'pasos') contenido.pasos.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'titulo', `Paso ${i + 1}`), bilingue(x, 'texto', 'Explicación', '', true))));
     }
-    const n = r.join(' ').replace('boton', 'botón').replace('titulo', 'título');
+    const n = r.join(' ').replace('boton', 'botón').replace('titulo', 'título').replace('dia', 'modo día').replace('noche', 'modo noche').replace('pestana', 'título de la pestaña');
     out.push(bilingue(contenido.textos, k, n[0].toUpperCase() + n.slice(1), '', (contenido.textos[k].es || '').length > 60));
   }
   return out;

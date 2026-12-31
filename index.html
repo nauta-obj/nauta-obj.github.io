@@ -13,11 +13,14 @@
   <meta property="og:image" content="https://nauta-obj.github.io/assets/redes.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0D0F0D">
+  <script>// Modo día o noche: se aplica antes de dibujar la página para que no parpadee
+    try { if (localStorage.getItem('nauta_modo') === 'noche') document.documentElement.dataset.modo = 'noche'; } catch (_) {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=7">
+  <link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
   <header class="nav">
@@ -27,6 +30,10 @@
         <a class="solo-pc" href="#servicios" data-t="menu_servicios"></a>
         <a class="solo-pc" href="#trabajos" data-t="menu_trabajos"></a>
         <a class="solo-pc" href="#sobre-mi" data-t="menu_sobre"></a>
+        <button type="button" class="modo" id="modo">
+          <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+          <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <span class="solo-pc"></span></button>
         <button type="button" class="idioma" id="idioma"></button>
         <a class="boton chico" href="#contacto" data-t="menu_boton"></a>
       </nav>
@@ -104,8 +111,8 @@
   <dialog id="ampliada"><img alt="" draggable="false"><button type="button" data-t="proyecto_zoom"></button></dialog>
 
   <noscript><p class="aviso">Escribime a <a href="mailto:nauta.obj@gmail.com">nauta.obj@gmail.com</a>.</p></noscript>
-  <script src="contenido.js?v=7"></script>
+  <script src="contenido.js?v=10"></script>
   <script src="proyectos.js?v=8"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

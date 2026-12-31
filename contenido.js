@@ -114,6 +114,18 @@ window.CONTENIDO = {
       "es": "Pedir propuesta",
       "en": "Get a proposal"
     },
+    "menu_dia": {
+      "es": "Modo día",
+      "en": "Day mode"
+    },
+    "menu_noche": {
+      "es": "Modo noche",
+      "en": "Night mode"
+    },
+    "menu_pestana": {
+      "es": "NAUTA | Diseño 3D y planos para chapa metálica e impresión 3D",
+      "en": "NAUTA | 3D design and drawings for sheet metal and 3D printing"
+    },
     "hero_titulo": {
       "es": "Tu pieza, lista para fabricar.",
       "en": "Your part, ready to make."
