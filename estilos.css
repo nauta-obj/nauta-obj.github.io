@@ -1,8 +1,8 @@
 /* Modo día: es el que se ve al entrar por primera vez */
 :root{
   color-scheme:light;
-  --fondo:#F7F8F4; --fondo-2:#E9ECE4; --linea:rgba(24,36,20,.18); --nav:rgba(247,248,244,.95);
-  --texto:#161B15; --suave:#50584C; --acento:#3D6B22; --acento-2:#2F5519; --sobre-acento:#fff;
+  --fondo:#FBF9F5; --fondo-2:#F2EFE8; --linea:rgba(40,34,20,.17); --nav:rgba(251,249,245,.95);
+  --texto:#1A1A16; --suave:#56554D; --acento:#3D6B22; --acento-2:#2F5519; --sobre-acento:#fff;
   /* Controles que van encima de fotos y planos: iguales en los dos modos */
   --velo:rgba(13,15,13,.82); --sobre-velo:#F3F5EF;
   --titulos:'Bricolage Grotesque',system-ui,sans-serif; --cuerpo:'DM Sans',system-ui,sans-serif;
@@ -56,8 +56,9 @@ p{color:var(--suave);text-wrap:pretty}
 .hero-media{position:absolute;inset:0;left:37%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
 .hero-media video{width:100%;height:100%;object-fit:cover}
 .hero .ancho{position:relative}
-/* De día el video va en un recuadro: fundir su fondo oscuro con el claro se ve sucio */
-:root:not([data-modo=noche]) .hero-media{inset:calc(var(--alto-nav) + 20px) max(clamp(20px,4vw,48px),(100% - 1200px)/2 + 48px) 28px 50%;border-radius:8px;overflow:hidden;-webkit-mask:none;mask:none}
+/* De día es el mismo video, con el degradado desde el blanco. Los pasos intermedios lo suavizan, porque sobre claro se nota más el corte.
+   Empieza debajo del menú: las letras oscuras del menú no se leen encima del video */
+:root:not([data-modo=noche]) .hero-media{top:var(--alto-nav);-webkit-mask-image:linear-gradient(90deg,transparent 5%,#0003 17%,#0009 28%,#000 44%),linear-gradient(transparent,#0008 7%,#000 15%,#000 66%,#0008 86%,transparent);mask-image:linear-gradient(90deg,transparent 5%,#0003 17%,#0009 28%,#000 44%),linear-gradient(transparent,#0008 7%,#000 15%,#000 66%,#0008 86%,transparent)}
 .hero-texto{max-width:min(500px,44vw);padding-block:calc(var(--alto-nav) + 24px) 48px}
 .hero-texto p{font-size:19px;margin:26px 0 36px;max-width:33em}
 
@@ -195,7 +196,7 @@ textarea::placeholder{color:var(--suave);opacity:.85}
   .hero-texto{max-width:none;padding-block:calc(var(--alto-nav) + 28px) 20px}
   .hero-texto p{font-size:18px;margin:20px 0 28px}
   .hero-media{position:relative;left:0;aspect-ratio:4/3;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-over;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
-  :root:not([data-modo=noche]) .hero-media{inset:auto;width:calc(100% - 40px);margin-bottom:8px;aspect-ratio:16/10}
+  :root:not([data-modo=noche]) .hero-media{top:0;-webkit-mask-image:linear-gradient(transparent,#0003 8%,#0009 17%,#000 28%,#000 72%,#0009 83%,#0003 92%,transparent);mask-image:linear-gradient(transparent,#0003 8%,#0009 17%,#000 28%,#000 72%,#0009 83%,#0003 92%,transparent)}
   .hero{display:flex;flex-direction:column-reverse}
   .con-video{grid-template-columns:1fr}
   .con-video .ficha{grid-template-columns:1fr 1fr}
@@ -239,4 +240,3 @@ textarea::placeholder{color:var(--suave);opacity:.85}
 }
 @media (max-width:380px){.nav nav{gap:9px}.boton.chico{padding:0 13px;font-size:14px}.marca{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (min-width:861px) and (max-width:1120px){:root:not([data-modo=noche]) .hero-media{margin-block:auto;height:auto;aspect-ratio:4/5;max-height:calc(100% - var(--alto-nav) - 48px)}}

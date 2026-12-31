@@ -57,7 +57,7 @@
   function pintarModo() { // el botón nombra el modo al que se pasa
     const nombre = t(esNoche() ? 'menu_dia' : 'menu_noche');
     $('#modo span').textContent = nombre; $('#modo').title = nombre; $('#modo').setAttribute('aria-label', nombre);
-    $('meta[name=theme-color]').content = esNoche() ? '#0D0F0D' : '#F7F8F4';
+    $('meta[name=theme-color]').content = esNoche() ? '#0D0F0D' : '#FBF9F5';
   }
 
   function pintar() {
