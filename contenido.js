@@ -198,6 +198,10 @@ window.CONTENIDO = {
       "es": "Estoy preparando las primeras carcasas para imprimir en 3D. Las voy a publicar acá y en MakerWorld.",
       "en": "I am preparing the first 3D-printable enclosures. I will publish them here and on MakerWorld."
     },
+    "replica_ver": {
+      "es": "Ver cómo hacerla",
+      "en": "See how to make it"
+    },
     "replica_boton": {
       "es": "Ver mi MakerWorld",
       "en": "See my MakerWorld"
@@ -293,6 +297,42 @@ window.CONTENIDO = {
     "proyecto_descargar": {
       "es": "Descargar",
       "en": "Download"
+    },
+    "proyecto_pronto": {
+      "es": "En preparación",
+      "en": "Coming soon"
+    },
+    "proyecto_video": {
+      "es": "Video del armado",
+      "en": "Assembly video"
+    },
+    "proyecto_usos": {
+      "es": "Para qué sirve",
+      "en": "What it is for"
+    },
+    "proyecto_instrucciones": {
+      "es": "Cómo usarla",
+      "en": "How to use it"
+    },
+    "proyecto_pasos": {
+      "es": "Armado paso a paso",
+      "en": "Step-by-step assembly"
+    },
+    "proyecto_plano_ensamble": {
+      "es": "Plano de ensamble",
+      "en": "Assembly drawing"
+    },
+    "proyecto_ir_replica": {
+      "es": "¿Querés imprimirla? Mirá cómo hacerla",
+      "en": "Want to print it? See how to make it"
+    },
+    "proyecto_ir_trabajo": {
+      "es": "Ver el diseño y el modelo 3D",
+      "en": "See the design and the 3D model"
+    },
+    "proyecto_makerworld_pronto": {
+      "es": "Muy pronto en MakerWorld",
+      "en": "Coming soon to MakerWorld"
     },
     "proyecto_makerworld": {
       "es": "Imprimir desde MakerWorld",
