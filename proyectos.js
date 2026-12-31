@@ -17,9 +17,9 @@ window.PROYECTOS = [
       "es": "Cuatro piezas de chapa de 1,5 mm que se cortan con láser, se pliegan y se arman con tornillos M4. Con planos, desplegados y modelo 3D listos para el taller.",
       "en": "Four 1.5 mm sheet parts, laser cut, bent and assembled with M4 screws. Drawings, flat patterns and 3D model included, ready for the shop."
     },
-    "portada": "assets/gab-001/foto-1.webp",
+    "portada": "assets/gab-001/foto-2.webp",
     "fotos": [
-      "assets/gab-001/foto-2.webp"
+      "assets/gab-001/foto-1.webp"
     ],
     "video": "assets/gab-001/despiece.mp4",
     "videoPortada": "assets/gab-001/despiece.webp",
