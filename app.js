@@ -244,7 +244,7 @@
     const saltar = i => { pista.scrollLeft = i * paso(pista); };
     const real = i => (i - 1 + n) % n;
     const asentar = () => { // si quedó en una copia, pasa a la original sin que se note
-      if (total === 1) return;
+      if (total === 1 || !pista.isConnected) return; // ya se salió de la página del proyecto
       const i = Math.round(pista.scrollLeft / paso(pista));
       destino = real(i) + 1;
       if (destino !== i) saltar(destino);
