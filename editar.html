@@ -101,11 +101,17 @@ function archivo(o, k, titulo, ayuda, tipo) {
   };
   pintar(); return marco(titulo, ayuda, caja);
 }
-function varios(o, k, titulo, ayuda, agregar, nuevo, armar) {
+function varios(o, k, titulo, ayuda, agregar, nuevo, armar, imagenes) { // imagenes: se eligen varias de una vez y se pueden reordenar
   o[k] = o[k] || []; const caja = crear('div');
+  const inp = crear('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: async e => {
+    const elegidas = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+    for (const f of elegidas) try { const r = await guardar(f, 'plano'); if (r) o[k].push({ ...nuevo(), img: r }); } catch (_) { alert(`No pude leer ${f.name}.`); }
+    inp.value = ''; pintar(); } });
+  const mover = (i, d) => { o[k].splice(i + d, 0, o[k].splice(i, 1)[0]); cambio(); pintar(); };
   const pintar = () => caja.replaceChildren(...o[k].map((x, i) => crear('div', { className: 'item' }, ...armar(x, i),
-    crear('button', { type: 'button', textContent: 'Quitar', onclick: () => { o[k].splice(i, 1); cambio(); pintar(); } }))),
-    crear('button', { type: 'button', textContent: agregar, onclick: () => { o[k].push(nuevo()); cambio(); pintar(); } }));
+    ...(imagenes ? [crear('button', { type: 'button', textContent: 'Subir', disabled: !i, onclick: () => mover(i, -1) }), ' ', crear('button', { type: 'button', textContent: 'Bajar', disabled: i === o[k].length - 1, onclick: () => mover(i, 1) }), ' '] : []),
+    crear('button', { type: 'button', textContent: imagenes ? 'Quitar paso' : 'Quitar', onclick: () => { o[k].splice(i, 1); cambio(); pintar(); } }))),
+    crear('button', { type: 'button', textContent: agregar, onclick: () => { if (imagenes) return inp.click(); o[k].push(nuevo()); cambio(); pintar(); } }), ...(imagenes ? [inp] : []));
   pintar(); return marco(titulo, ayuda, caja);
 }
 function fotos(o) {
@@ -131,6 +137,23 @@ function listaProyectos() {
     crear('button', { textContent: 'Subir', disabled: !i, onclick: () => { proyectos.splice(i - 1, 0, proyectos.splice(i, 1)[0]); cambio(); pantalla(); } }),
     crear('button', { textContent: 'Eliminar', onclick: () => { if (confirm('¿Eliminar este proyecto de la web?')) { proyectos.splice(i, 1); cambio(); pantalla(); } } })))];
 }
+// La segunda página del proyecto, la de "Replicá mis proyectos"
+function fichaReplica(p) {
+  const r = p.replica = p.replica || { activo: false }, caja = crear('div', { className: 'item', hidden: !r.activo });
+  const llenar = () => { if (r.activo && !caja.childElementCount) caja.append(
+    bilingue(r, 'resumen', 'Resumen para esta página', 'Para qué es el proyecto, en dos frases.', true),
+    texto(p, 'makerworld', 'Enlace de MakerWorld', 'Mientras esté vacío, la página dice "Muy pronto en MakerWorld".'),
+    archivo(r, 'video', 'Video del armado', 'MP4 cuadrado de menos de 24 MB. Mientras no haya, se ve la foto de abajo.', 'video'),
+    archivo(r, 'videoPortada', 'Foto que se ve antes del video', '', 'foto'),
+    varios(r, 'usos', 'Para qué sirve', '', 'Agregar uso', () => ({ titulo: { es: '', en: '' }, texto: { es: '', en: '' } }), x => [bilingue(x, 'titulo', 'Título'), bilingue(x, 'texto', 'Explicación', '', true)]),
+    varios(r, 'instrucciones', 'Cómo usarla', '', 'Agregar instrucción', () => ({ titulo: { es: '', en: '' }, texto: { es: '', en: '' } }), x => [bilingue(x, 'titulo', 'Título'), bilingue(x, 'texto', 'Explicación', '', true)]),
+    varios(r, 'pasos', 'Armado paso a paso', 'Un render cuadrado por paso. Podés elegir todos juntos: se ordenan por el nombre del archivo (1, 2, 3...).', 'Agregar pasos', () => ({ titulo: { es: '', en: '' }, img: '' }), (x, i) => [bilingue(x, 'titulo', `Paso ${i + 1}: qué se hace`), archivo(x, 'img', 'Render', '', 'foto')], true),
+    varios(r, 'planos', 'Plano de ensamble', 'Imágenes de cada hoja.', 'Agregar plano', () => ({ titulo: { es: '', en: '' }, img: '' }), x => [bilingue(x, 'titulo', 'Título'), archivo(x, 'img', 'Imagen', '', 'plano')]),
+    bilingue(r, 'planosPronto', 'Aviso si falta el plano de ensamble', 'Se ve como "en preparación" hasta que cargues el plano. Vacío, no aparece.')); };
+  llenar();
+  return marco('Replicá mis proyectos', 'Una página aparte: para qué sirve, cómo se usa, el video y MakerWorld.',
+    crear('label', {}, crear('input', { type: 'checkbox', checked: !!r.activo, onchange: e => { r.activo = e.target.checked; llenar(); caja.hidden = !r.activo; cambio(); } }), ' Mostrar también en "Replicá mis proyectos"'), caja);
+}
 function fichaProyecto() {
   const p = actual, oc = crear('input', { type: 'checkbox', checked: !!p.oculto, onchange: e => { p.oculto = e.target.checked; cambio(); } });
   return [crear('button', { textContent: 'Volver a la lista', onclick: () => { actual = null; pantalla(); } }),
@@ -139,14 +162,15 @@ function fichaProyecto() {
     archivo(p, 'portada', 'Foto de portada', 'Mejor cuadrada (1:1). También es la primera de las fotos. Se achica sola para que la web cargue rápido.', 'foto'),
     bilingue(p, 'etiqueta', 'Tipo de trabajo', 'Por ejemplo: Impresión 3D'),
     bilingue(p, 'resumen', 'Resumen', 'Dos frases: qué es y qué resuelve.', true),
-    texto(p, 'makerworld', 'Enlace de MakerWorld', 'Si lo completás, el proyecto aparece también en "Replicá mis proyectos".'),
     fotos(p),
     archivo(p, 'video', 'Video', 'MP4 de menos de 24 MB. Arranca solo, sin sonido.', 'video'),
     archivo(p, 'modelo', 'Modelo 3D para girar', 'Archivo .glb, se exporta desde Blender.', 'modelo'),
-    varios(p, 'planos', 'Planos', 'Imágenes de cada hoja, por ejemplo el plano de ensamble.', 'Agregar plano', () => ({ titulo: { es: '', en: '' }, img: '' }), x => [bilingue(x, 'titulo', 'Título'), archivo(x, 'img', 'Imagen', '', 'plano')]),
+    varios(p, 'planos', 'Planos', 'Imágenes de cada hoja.', 'Agregar plano', () => ({ titulo: { es: '', en: '' }, img: '' }), x => [bilingue(x, 'titulo', 'Título'), archivo(x, 'img', 'Imagen', '', 'plano')]),
+    bilingue(p, 'planosPronto', 'Aviso si faltan los planos', 'Por ejemplo: Planos generales. Se ve como "en preparación" hasta que los cargues. Vacío, no aparece.'),
     varios(p, 'ficha', 'Datos', 'Por ejemplo: Material, PETG.', 'Agregar dato', () => ({ nombre: { es: '', en: '' }, valor: { es: '', en: '' } }), x => [bilingue(x, 'nombre', 'Dato'), bilingue(x, 'valor', 'Valor')]),
     varios(p, 'decisiones', 'Por qué está diseñado así', '', 'Agregar motivo', () => ({ titulo: { es: '', en: '' }, texto: { es: '', en: '' } }), x => [bilingue(x, 'titulo', 'Título'), bilingue(x, 'texto', 'Explicación', '', true)]),
     varios(p, 'descargas', 'Archivos para descargar', 'PDF, STEP, STL, DXF o ZIP.', 'Agregar archivo', () => ({ nombre: { es: '', en: '' }, formato: '', archivo: '' }), x => [bilingue(x, 'nombre', 'Nombre'), texto(x, 'formato', 'Formato', 'Por ejemplo: PDF'), archivo(x, 'archivo', 'Archivo', '', 'cualquiera')]),
+    fichaReplica(p),
     marco('En preparación', 'Se ve en la lista de trabajos, pero todavía no se puede abrir. No necesita foto.', crear('label', {}, crear('input', { type: 'checkbox', checked: !!p.proximamente, onchange: e => { p.proximamente = e.target.checked; cambio(); } }), ' Mostrar como próximo proyecto')),
     marco('Ocultar', '', crear('label', {}, oc, ' No mostrar este proyecto todavía'))];
 }
@@ -200,7 +224,7 @@ $('#publicar').onclick = async () => {
   const mw = proyectos.find(p => p.makerworld && !/^https:\/\//.test(p.makerworld));
   if (mw) { alert('El enlace de MakerWorld tiene que empezar con https://'); tab = 'proyectos'; actual = mw; return pantalla(); }
   const listos = clon(proyectos);
-  listos.forEach(p => { p.planos = (p.planos || []).filter(x => x.img); p.descargas = (p.descargas || []).filter(x => x.archivo); });
+  listos.forEach(p => { p.planos = (p.planos || []).filter(x => x.img); if (p.replica) for (const k of ['pasos', 'planos']) p.replica[k] = (p.replica[k] || []).filter(x => x.img); p.descargas = (p.descargas || []).filter(x => x.archivo); });
   const js = (n, v, c) => new Blob([`// ${c} La forma fácil de editarlo es abrir editar.html (ver README.md).\nwindow.${n} = ${JSON.stringify(v, null, 2)};\n`]);
   const todo = { 'proyectos.js': js('PROYECTOS', listos, 'Proyectos de la web.'), 'contenido.js': js('CONTENIDO', contenido, 'Textos y datos de contacto de la web.') };
   const enUso = JSON.stringify(listos);

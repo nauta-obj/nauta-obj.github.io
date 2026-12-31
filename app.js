@@ -18,7 +18,7 @@
   let idioma = /bot|crawl|spider/i.test(navigator.userAgent) ? 'es'
     : (navigator.languages || [navigator.language || 'es']).map(l => l.slice(0, 2).toLowerCase()).find(l => l === 'es' || l === 'en') || 'en';
   try { const elegido = localStorage.getItem('nauta_lang'); if (elegido === 'es' || elegido === 'en') idioma = elegido; } catch (_) {}
-  let abierto = null, desmontarVisor = null, opcion = -1;
+  let abierto = null, esReplica = false, desmontarVisor = null, opcion = -1;
 
   const L = v => v == null ? '' : typeof v === 'string' ? v : (v[idioma] || v.es || '');
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -31,11 +31,12 @@
   const whatsapp = msj => `https://wa.me/${C.contacto.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(msj)}`;
   const mail = msj => `mailto:${C.contacto.email}?subject=${encodeURIComponent('NAUTA')}&body=${encodeURIComponent(msj)}`;
 
-  const tarjeta = p => {
+  const enReplica = p => !!p.replica?.activo && !p.proximamente;
+  const tarjeta = (p, replica) => {
     const dentro = `<img src="${R(p.portada || 'assets/proximamente.svg')}" alt="" width="600" height="600" loading="lazy">
-      <p class="tipo">${T(p.etiqueta)}</p><h3>${T(p.titulo)}</h3><p class="resumen">${T(p.resumen)}</p>`;
+      <p class="tipo">${T(p.etiqueta)}</p><h3>${T(p.titulo)}</h3><p class="resumen">${T((replica && p.replica.resumen) || p.resumen)}</p>`;
     return p.proximamente ? `<div class="trabajo">${dentro}<span class="pronto">${esc(t('trabajos_pronto'))}</span></div>`
-      : `<a class="trabajo" href="#/proyecto/${esc(p.id)}">${dentro}<span class="enlace">${esc(t('trabajos_ver'))}</span></a>`;
+      : `<a class="trabajo" href="#/${replica ? 'replica' : 'proyecto'}/${esc(p.id)}">${dentro}<span class="enlace">${esc(t(replica ? 'replica_ver' : 'trabajos_ver'))}</span></a>`;
   };
 
   /* Imágenes de a una. Flechas a los costados (o deslizar con el dedo) y vuelta completa: después de la última
@@ -46,12 +47,17 @@
       `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"${n > 1 && (!i || i > n) ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${R(x.img)}" alt="" draggable="false"></button>`).join('')}</div>
       ${n > 1 ? '<button type="button" class="flecha izq" data-mover="-1" aria-label="←"><span>←</span></button><button type="button" class="flecha der" data-mover="1" aria-label="→"><span>→</span></button>' : ''}</div>`;
   };
-  // Planos: el carrusel con número de lámina, botón de ampliar y miniaturas
-  const galeria = imgs => `<div class="galeria">
-    <h2>${esc(t('proyecto_planos'))}</h2><p class="leyenda" aria-live="polite"></p>
+  // Planos y pasos de armado: el carrusel con número, botón de ampliar y miniaturas
+  let galerias = [];
+  const galeria = (imgs, titulo, clase = '') => `<div class="galeria ${clase}" data-galeria="${galerias.push(imgs) - 1}">
+    <h2>${esc(t(titulo))}</h2><p class="leyenda" aria-live="polite"></p>
     <div class="marco">${carrusel(imgs, 'hojas')}<span class="numero"></span>
       <button type="button" class="agrandar" aria-label="${esc(t('proyecto_ampliar'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
     ${imgs.length > 1 ? `<div class="minis">${imgs.map((x, i) => `<button type="button" data-mini="${i}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>`;
+
+  // El lugar de un plano que todavía no está cargado
+  const pendiente = nombre => `<div class="pendiente"><h2>${T(nombre)}</h2><span>${esc(t('proyecto_pronto'))}</span></div>`;
+  const planos = (de, titulo) => lista(de.planos).length ? galeria(de.planos, titulo) : L(de.planosPronto) ? pendiente(de.planosPronto) : '';
 
   const esNoche = () => document.documentElement.dataset.modo === 'noche';
   function pintarModo() { // el botón nombra el modo al que se pasa
@@ -70,12 +76,12 @@
 
     $('#listaServicios').innerHTML = C.servicios.map((s, i) => `<a class="servicio" href="#contacto" data-servicio="${i}">
       <h3>${T(s.tenes)}</h3><strong>${esc(t('servicios_recibis'))}: ${T(s.recibis)}</strong><p>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span></a>`).join('');
-    $('#listaTrabajos').innerHTML = PROYECTOS.map(tarjeta).join('');
+    $('#listaTrabajos').innerHTML = PROYECTOS.map(p => tarjeta(p)).join('');
     $('#listaPasos').innerHTML = C.pasos.map(p => `<li><h3>${T(p.titulo)}</h3><p>${T(p.texto)}</p></li>`).join('');
 
-    const replicas = PROYECTOS.filter(p => p.makerworld && !p.proximamente);
-    $('#replicaTexto').textContent = t(replicas.length ? 'replica_texto' : 'replica_vacio');
-    $('#listaReplica').innerHTML = replicas.map(tarjeta).join('');
+    const replicas = PROYECTOS.filter(enReplica);
+    $('#replicaTexto').textContent = t(replicas.some(p => p.makerworld) ? 'replica_texto' : 'replica_vacio');
+    $('#listaReplica').innerHTML = replicas.map(p => tarjeta(p, true)).join('');
     $('#listaReplica').hidden = !replicas.length;
     $('#replicaPerfil').href = C.contacto.makerworld;
 
@@ -92,40 +98,80 @@
 
   const seccion = (titulo, html) => html ? `<section>${titulo ? `<h2>${esc(t(titulo))}</h2>` : ''}${html}</section>` : '';
 
-  function pintarProyecto() {
-    const p = abierto;
-    if (desmontarVisor) { desmontarVisor(); desmontarVisor = null; }
-    const piezas = lista(p.piezas), msj = `${t('mensaje_saludo')} ${t('proyecto_cta')} (${L(p.titulo)})`;
-    $('#proyecto').innerHTML = `
+  const ficha = p => lista(p.ficha).length ? `<dl class="ficha">${p.ficha.map(f => `<div><dt>${T(f.nombre)}</dt><dd>${T(f.valor)}</dd></div>`).join('')}</dl>` : '';
+  const video = (src, portada) => `<video src="${R(src)}" poster="${R(portada)}" autoplay muted loop playsinline controls></video>`;
+  const cierre = p => {
+    const msj = `${t('mensaje_saludo')} ${t('proyecto_cta')} (${L(p.titulo)})`;
+    return `<section class="cierre"><div><h2>${esc(t('proyecto_cta'))}</h2><p>${esc(t('proyecto_cta_texto'))}</p></div>
+        <div class="acciones"><a class="boton" href="${esc(whatsapp(msj))}" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" href="${esc(mail(msj))}">Email</a></div></section>`;
+  };
+  const botonMakerworld = p => p.makerworld ? `<a class="boton" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '';
+
+  // Página de "Replicá mis proyectos": para qué sirve, cómo se usa, el video y el enlace a MakerWorld
+  function paginaReplica(p) {
+    const r = p.replica;
+    return `
+      <a class="enlace" href="#replica">${esc(t('proyecto_volver'))}</a>
+      <div class="duo presenta">
+        <div><h1>${T(p.titulo)}</h1>
+          <p class="intro">${T(r.resumen || p.resumen)}</p>
+          <div class="acciones">${botonMakerworld(p) || `<span class="boton pronto-mw">${esc(t('proyecto_makerworld_pronto'))}</span>`}
+            <a class="enlace" href="#/proyecto/${esc(p.id)}">${esc(t('proyecto_ir_trabajo'))}</a></div>
+          ${ficha(p)}</div>
+        ${r.video ? video(r.video, r.videoPortada || p.portada)
+          : `<figure class="sin-video"><img src="${R(r.videoPortada || p.portada)}" alt=""><figcaption>${esc(t('proyecto_video'))}: ${esc(t('proyecto_pronto').toLowerCase())}</figcaption></figure>`}
+      </div>
+      <div class="duo">
+        <div class="columna">${seccion('proyecto_usos', bloques(r.usos))}
+        ${seccion('proyecto_instrucciones', lista(r.instrucciones).length ? `<ol class="pasos">${r.instrucciones.map(x => `<li><h3>${T(x.titulo)}</h3><p>${T(x.texto)}</p></li>`).join('')}</ol>` : '')}</div>
+        ${seccion('', lista(r.pasos).length ? galeria(r.pasos, 'proyecto_pasos', 'cuadrada') : '')}
+      </div>
+      ${seccion('', planos(r, 'proyecto_plano_ensamble'))}
+      ${cierre(p)}`;
+  }
+
+  const bloques = a => lista(a).length ? `<div class="decisiones">${a.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '';
+
+  // Página de "Últimos trabajos": la documentación del proyecto
+  function paginaTrabajo(p) {
+    const piezas = lista(p.piezas), descargas = lista(p.descargas), replica = enReplica(p);
+    return `
       <a class="enlace" href="#trabajos">${esc(t('proyecto_volver'))}</a>
       <h1>${T(p.titulo)}</h1>
       <p class="intro">${T(p.resumen)}</p>
       <div class="arriba${p.video ? ' con-video' : ''}">
-        ${p.video ? `<video src="${R(p.video)}" poster="${R(p.videoPortada || p.portada)}" autoplay muted loop playsinline controls></video>` : ''}
-        ${lista(p.ficha).length ? `<dl class="ficha">${p.ficha.map(f => `<div><dt>${T(f.nombre)}</dt><dd>${T(f.valor)}</dd></div>`).join('')}</dl>` : ''}
+        ${p.video ? video(p.video, p.videoPortada || p.portada) : ''}
+        ${ficha(p)}
       </div>
       <div class="duo">
-        ${seccion('', `<div class="cab"><h2>${esc(t('proyecto_fotos'))}</h2></div>` + carrusel([p.portada, ...lista(p.fotos)].map(img => ({ img, titulo: p.titulo })), 'cuadrado'))}
+        ${seccion('', `<div class="cab"><h2>${esc(t('proyecto_fotos'))}</h2></div>` + carrusel((lista(p.fotos).includes(p.portada) ? p.fotos : [p.portada, ...lista(p.fotos)]).map(img => ({ img, titulo: p.titulo })), 'cuadrado'))}
         ${seccion('', p.modelo ? `<div class="cab"><h2>${esc(t('proyecto_modelo'))}</h2>${piezas.length ? `<div class="opciones" id="piezas">${[null, ...piezas].map((z, i) => `<label><input type="radio" name="pieza" value="${i - 1}"${i ? '' : ' checked'}><span>${z ? T(z.nombre) : esc(t('proyecto_todas'))}</span></label>`).join('')}</div>` : ''}</div>
           <div class="lienzo" id="lienzo"></div>
           <div class="barra" id="barra"><span>${esc(t('proyecto_armado'))}</span><input type="range" min="0" max="100" value="0" aria-label="${esc(t('proyecto_desarmado'))}"><span>${esc(t('proyecto_desarmado'))}</span></div>
           <p class="modelo-ayuda">${esc(t('proyecto_modelo_ayuda'))}</p>` : '')}
       </div>
-      ${seccion('', lista(p.planos).length ? galeria(p.planos) : '')}
-      ${seccion('proyecto_decisiones', lista(p.decisiones).length ? `<div class="decisiones">${p.decisiones.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '')}
-      ${seccion('proyecto_descargas', lista(p.descargas).length || p.makerworld ? lista(p.descargas).map(d => `<a class="descarga" href="${R(d.archivo)}" download><span>${T(d.nombre)}<small>${esc(d.formato || '')}</small></span><b>${esc(t('proyecto_descargar'))}</b></a>`).join('')
-        + (p.makerworld ? `<a class="boton mw" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '') : '')}
-      <section class="cierre"><div><h2>${esc(t('proyecto_cta'))}</h2><p>${esc(t('proyecto_cta_texto'))}</p></div>
-        <div class="acciones"><a class="boton" href="${esc(whatsapp(msj))}" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" href="${esc(mail(msj))}">Email</a></div></section>`;
+      ${seccion('', planos(p, 'proyecto_planos'))}
+      ${seccion('proyecto_decisiones', bloques(p.decisiones))}
+      ${seccion('proyecto_descargas', descargas.length || (p.makerworld && !replica) ? descargas.map(d => `<a class="descarga" href="${R(d.archivo)}" download><span>${T(d.nombre)}<small>${esc(d.formato || '')}</small></span><b>${esc(t('proyecto_descargar'))}</b></a>`).join('')
+        + (replica || !p.makerworld ? '' : `<div class="mw">${botonMakerworld(p)}</div>`) : '')}
+      ${replica ? `<p class="ir-replica"><a class="enlace" href="#/replica/${esc(p.id)}">${esc(t('proyecto_ir_replica'))}</a></p>` : ''}
+      ${cierre(p)}`;
+  }
+
+  function pintarProyecto() {
+    const p = abierto;
+    if (desmontarVisor) { desmontarVisor(); desmontarVisor = null; }
+    galerias = [];
+    $('#proyecto').innerHTML = esReplica ? paginaReplica(p) : paginaTrabajo(p);
     // El atributo muted puesto por innerHTML no siempre alcanza para que el navegador lo deje arrancar solo
     const v = $('#proyecto video');
     if (v) { v.muted = true; v.play().catch(() => {}); }
-    if (p.modelo) montarVisor(p);
+    if (p.modelo && !esReplica) montarVisor(p);
     document.querySelectorAll('#proyecto .pista').forEach(pista => seguirPista(pista, pista.closest('.hojas') ? i => {
-      const g = pista.closest('.galeria');
-      g.querySelector('.leyenda').textContent = L(p.planos[i].titulo);
-      g.querySelector('.numero').textContent = `${i + 1}/${p.planos.length}`;
-      g.querySelector('.agrandar').onclick = () => ampliar(ruta(p.planos[i].img), L(p.planos[i].titulo));
+      const g = pista.closest('.galeria'), imgs = galerias[g.dataset.galeria];
+      g.querySelector('.leyenda').textContent = L(imgs[i].titulo);
+      g.querySelector('.numero').textContent = `${i + 1}/${imgs.length}`;
+      g.querySelector('.agrandar').onclick = () => ampliar(ruta(imgs[i].img), L(imgs[i].titulo));
       g.querySelectorAll('[data-mini]').forEach((b, k) => { b.classList.toggle('activa', k === i); b.setAttribute('aria-current', k === i); });
     } : () => {}));
   }
@@ -145,8 +191,8 @@
       if (!e.some(x => x.isIntersecting)) return;
       ob.disconnect();
       try {
-        await cargar('vendor/three.min.js'); await cargar('vendor/GLTFLoader.js'); await cargar('visor.js');
-        if (!cancelado) quitar = window.crearVisor(el, { modelo: ruta(p.modelo), piezas: lista(p.piezas), barra: $('#barra'), selector: $('#piezas') });
+        await cargar('vendor/three.min.js'); await cargar('vendor/GLTFLoader.js'); await cargar('visor.js?v=12');
+        if (!cancelado) quitar = window.crearVisor(el, { modelo: ruta(p.modelo), piezas: lista(p.piezas), cerca: p.cerca, barra: $('#barra'), selector: $('#piezas') });
       } catch (_) { el.closest('section').hidden = true; }
     }, { rootMargin: '400px' });
     ob.observe(el);
@@ -155,9 +201,10 @@
 
   const titular = () => { document.title = abierto ? `${L(abierto.titulo)} | NAUTA` : t('menu_pestana'); };
   function navegar() {
-    const h = location.hash, id = h.startsWith('#/proyecto/') ? decodeURIComponent(h.slice(11)) : null;
+    const h = location.hash, [, seccionUrl, idUrl] = h.match(/^#\/(proyecto|replica)\/(.+)$/) || [], id = idUrl ? decodeURIComponent(idUrl) : null;
     const antes = abierto;
     abierto = id ? PROYECTOS.find(p => p.id === id && !p.proximamente) || null : null;
+    esReplica = seccionUrl === 'replica' && !!abierto && enReplica(abierto);
     $('#inicio').hidden = !!abierto; $('#proyecto').hidden = !abierto;
     if (abierto) {
       $('#heroVideo').pause();

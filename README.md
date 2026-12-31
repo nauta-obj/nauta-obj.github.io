@@ -11,7 +11,9 @@ https://nauta-obj.github.io
 5. Extraé el zip, entrá a la carpeta y arrastrá todo su contenido a [la página de subida de GitHub](https://github.com/nauta-obj/nauta-obj.github.io/upload/main).
 6. Tocá **Commit changes**. En unos minutos se ve en la web (si no, recargá con Ctrl + F5).
 
-Para un proyecto alcanza con el nombre y una foto cuadrada. Si todavía no está listo, marcá "En preparación" y aparece como próximo proyecto, sin foto. Lo que dejes vacío no aparece. Si pegás un enlace de MakerWorld, el proyecto sale también en "Replicá mis proyectos".
+Para un proyecto alcanza con el nombre y una foto cuadrada. Si todavía no está listo, marcá "En preparación" y aparece como próximo proyecto, sin foto. Lo que dejes vacío no aparece.
+
+Si marcás **Mostrar también en "Replicá mis proyectos"**, el proyecto tiene una segunda página: para qué sirve, cómo se usa, el armado paso a paso, el video y el enlace de MakerWorld. Mientras falten el video, el enlace o los planos, la web los muestra como "en preparación".
 
 **Si algo se rompe:** en GitHub, abrí `proyectos.js` o `contenido.js`, tocá **History** y copiá la versión anterior.
 

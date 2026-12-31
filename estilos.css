@@ -183,6 +183,29 @@ textarea::placeholder{color:var(--suave);opacity:.85}
 .mw{margin-top:24px}
 .cierre{background:var(--fondo-2);border-radius:3px;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .cierre p{margin-top:8px}
+/* Página de "Replicá mis proyectos" y lugares reservados para lo que falta cargar */
+.presenta{align-items:center;margin-top:8px}
+.presenta .acciones{margin-top:26px}
+.presenta .ficha{grid-template-columns:1fr 1fr;margin-top:32px}
+.presenta video,.sin-video img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;background:var(--fondo-2)}
+.sin-video{position:relative}
+.sin-video figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:20px;background:var(--velo);color:var(--sobre-velo);font-size:14px}
+.pronto-mw,.pronto-mw:hover{background:none;color:var(--suave);box-shadow:inset 0 0 0 1px var(--linea)}
+#proyecto .pasos{grid-template-columns:1fr;gap:20px}
+#proyecto .pasos li{display:grid;grid-template-columns:44px 1fr}
+#proyecto .pasos li::before{grid-row:1/3;font-size:30px;margin:0}
+#proyecto .pasos p{margin-top:4px}
+.columna{display:grid;gap:clamp(36px,4vw,52px);align-content:start}
+.columna h2{margin-bottom:20px}
+.columna .decisiones{grid-template-columns:1fr;gap:18px}
+.columna .decisiones p{margin-top:4px}
+.galeria.cuadrada{width:100%}
+.cuadrada .hojas .pista img{aspect-ratio:1;object-fit:cover}
+.cuadrada .minis button{flex:1 1 0;min-width:0}
+.cuadrada .minis img{aspect-ratio:1}
+.pendiente{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:28px clamp(20px,3vw,32px);border:1px dashed var(--linea);border-radius:3px;color:var(--suave)}
+#proyecto .pendiente h2{font-size:24px;color:var(--texto)}
+.ir-replica{margin-top:28px}
 
 #ampliada{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#0a0c0a;overflow:hidden;touch-action:none;cursor:zoom-out;user-select:none;-webkit-user-select:none}
 #ampliada[open]{display:grid;place-items:center}
@@ -224,6 +247,7 @@ textarea::placeholder{color:var(--suave);opacity:.85}
   body{font-size:16px}
   .duo{grid-template-columns:1fr}
   .galeria{width:100%}
+  .ficha{grid-template-columns:1fr 1fr}
   .hojas .pista img{aspect-ratio:420/297}
   .hojas .flecha{width:48px}
   .numero,.agrandar{top:8px}.numero{left:8px;padding:3px 9px;font-size:13px}
