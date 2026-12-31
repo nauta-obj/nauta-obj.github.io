@@ -13,8 +13,11 @@
   }
   const PROYECTOS = TODOS.filter(p => !p.oculto);
 
-  let idioma = 'es';
-  try { idioma = localStorage.getItem('nauta_lang') === 'en' ? 'en' : 'es'; } catch (_) {}
+  // Idioma: el que la persona eligió con el botón. Si no eligió, el primero de su navegador que sea español o inglés; si no tiene ninguno, inglés.
+  // Los buscadores leen la página con un navegador en inglés: a ellos se les muestra en español, que es el idioma principal.
+  let idioma = /bot|crawl|spider/i.test(navigator.userAgent) ? 'es'
+    : (navigator.languages || [navigator.language || 'es']).map(l => l.slice(0, 2).toLowerCase()).find(l => l === 'es' || l === 'en') || 'en';
+  try { const elegido = localStorage.getItem('nauta_lang'); if (elegido === 'es' || elegido === 'en') idioma = elegido; } catch (_) {}
   let abierto = null, desmontarVisor = null, opcion = -1;
 
   const L = v => v == null ? '' : typeof v === 'string' ? v : (v[idioma] || v.es || '');
@@ -50,11 +53,20 @@
       <button type="button" class="agrandar" aria-label="${esc(t('proyecto_ampliar'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
     ${imgs.length > 1 ? `<div class="minis">${imgs.map((x, i) => `<button type="button" data-mini="${i}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>`;
 
+  const esNoche = () => document.documentElement.dataset.modo === 'noche';
+  function pintarModo() { // el botón nombra el modo al que se pasa
+    const nombre = t(esNoche() ? 'menu_dia' : 'menu_noche');
+    $('#modo span').textContent = nombre; $('#modo').title = nombre; $('#modo').setAttribute('aria-label', nombre);
+    $('meta[name=theme-color]').content = esNoche() ? '#0D0F0D' : '#F7F8F4';
+  }
+
   function pintar() {
     document.documentElement.lang = idioma;
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     $('#idioma').textContent = idioma === 'es' ? 'EN' : 'ES';
     $('#idioma').setAttribute('aria-label', idioma === 'es' ? 'Switch to English' : 'Cambiar a español');
+
+    pintarModo();
 
     $('#listaServicios').innerHTML = C.servicios.map((s, i) => `<a class="servicio" href="#contacto" data-servicio="${i}">
       <h3>${T(s.tenes)}</h3><strong>${esc(t('servicios_recibis'))}: ${T(s.recibis)}</strong><p>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span></a>`).join('');
@@ -141,6 +153,7 @@
     desmontarVisor = () => { cancelado = true; ob.disconnect(); if (quitar) quitar(); };
   }
 
+  const titular = () => { document.title = abierto ? `${L(abierto.titulo)} | NAUTA` : t('menu_pestana'); };
   function navegar() {
     const h = location.hash, id = h.startsWith('#/proyecto/') ? decodeURIComponent(h.slice(11)) : null;
     const antes = abierto;
@@ -157,10 +170,9 @@
       if (el) el.scrollIntoView({ behavior: antes ? 'instant' : 'smooth' });
       else scrollTo({ top: 0, behavior: antes ? 'instant' : 'smooth' });
     }
-    document.title = abierto ? `${L(abierto.titulo)} | NAUTA` : tituloBase;
+    titular();
     marcarNav();
   }
-  const tituloBase = document.title;
 
   function iniciarHero() {
     const v = $('#heroVideo');
@@ -260,7 +272,12 @@
   $('#idioma').addEventListener('click', () => {
     idioma = idioma === 'es' ? 'en' : 'es';
     try { localStorage.setItem('nauta_lang', idioma); } catch (_) {}
-    pintar();
+    pintar(); titular();
+  });
+  $('#modo').addEventListener('click', () => {
+    document.documentElement.dataset.modo = esNoche() ? 'dia' : 'noche';
+    try { localStorage.setItem('nauta_modo', document.documentElement.dataset.modo); } catch (_) {}
+    pintarModo();
   });
   addEventListener('hashchange', navegar);
   addEventListener('scroll', marcarNav, { passive: true });
