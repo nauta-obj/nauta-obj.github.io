@@ -57,7 +57,7 @@
   function pintarModo() { // el botón nombra el modo al que se pasa
     const nombre = t(esNoche() ? 'menu_dia' : 'menu_noche');
     $('#modo span').textContent = nombre; $('#modo').title = nombre; $('#modo').setAttribute('aria-label', nombre);
-    $('meta[name=theme-color]').content = esNoche() ? '#0D0F0D' : '#FBF9F5';
+    marcarNav();
   }
 
   function pintar() {
@@ -178,7 +178,12 @@
     const v = $('#heroVideo');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } else v.play().catch(() => {});
   }
-  const marcarNav = () => $('.nav').classList.toggle('solida', !!abierto || scrollY > 20);
+  function marcarNav() { // el menú toma los colores del modo elegido recién cuando deja atrás la portada, que siempre es oscura
+    const clara = !!abierto || scrollY > $('.hero').offsetHeight - $('.nav').offsetHeight;
+    $('.nav').classList.toggle('solida', !!abierto || scrollY > 20);
+    $('.nav').classList.toggle('clara', clara);
+    $('meta[name=theme-color]').content = clara && !esNoche() ? '#FBF9F5' : '#0D0F0D';
+  }
 
   function mensaje() {
     const s = C.servicios[opcion], det = $('#detalle').value.trim();

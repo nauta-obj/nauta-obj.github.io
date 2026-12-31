@@ -8,8 +8,8 @@
   --titulos:'Bricolage Grotesque',system-ui,sans-serif; --cuerpo:'DM Sans',system-ui,sans-serif;
   --alto-nav:68px;
 }
-/* Modo noche */
-[data-modo=noche]{
+/* Modo noche. La portada, y el menú mientras está encima de ella, son oscuros en los dos modos */
+[data-modo=noche],.hero,.nav:not(.clara){
   color-scheme:dark;
   --fondo:#0D0F0D; --fondo-2:#151815; --linea:rgba(220,240,215,.14); --nav:rgba(13,15,13,.94);
   --texto:#F3F5EF; --suave:#A9B0A4; --acento:#B7D89A; --acento-2:#CBE8B1; --sobre-acento:#0B100C;
@@ -31,6 +31,7 @@ h3{font-size:21px;letter-spacing:-.01em;line-height:1.25}
 p{color:var(--suave);text-wrap:pretty}
 .ancho{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
 
+.nav,.hero{color:var(--texto)}
 .nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .25s}
 .nav.solida{background:var(--nav)}
 .nav-in{height:var(--alto-nav);display:flex;align-items:center;justify-content:space-between}
@@ -56,9 +57,6 @@ p{color:var(--suave);text-wrap:pretty}
 .hero-media{position:absolute;inset:0;left:37%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
 .hero-media video{width:100%;height:100%;object-fit:cover}
 .hero .ancho{position:relative}
-/* De día es el mismo video, con el degradado desde el blanco. Los pasos intermedios lo suavizan, porque sobre claro se nota más el corte.
-   Empieza debajo del menú: las letras oscuras del menú no se leen encima del video */
-:root:not([data-modo=noche]) .hero-media{top:var(--alto-nav);-webkit-mask-image:linear-gradient(90deg,transparent 5%,#0003 17%,#0009 28%,#000 44%),linear-gradient(transparent,#0008 7%,#000 15%,#000 66%,#0008 86%,transparent);mask-image:linear-gradient(90deg,transparent 5%,#0003 17%,#0009 28%,#000 44%),linear-gradient(transparent,#0008 7%,#000 15%,#000 66%,#0008 86%,transparent)}
 .hero-texto{max-width:min(500px,44vw);padding-block:calc(var(--alto-nav) + 24px) 48px}
 .hero-texto p{font-size:19px;margin:26px 0 36px;max-width:33em}
 
@@ -196,7 +194,6 @@ textarea::placeholder{color:var(--suave);opacity:.85}
   .hero-texto{max-width:none;padding-block:calc(var(--alto-nav) + 28px) 20px}
   .hero-texto p{font-size:18px;margin:20px 0 28px}
   .hero-media{position:relative;left:0;aspect-ratio:4/3;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-over;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
-  :root:not([data-modo=noche]) .hero-media{top:0;-webkit-mask-image:linear-gradient(transparent,#0003 8%,#0009 17%,#000 28%,#000 72%,#0009 83%,#0003 92%,transparent);mask-image:linear-gradient(transparent,#0003 8%,#0009 17%,#000 28%,#000 72%,#0009 83%,#0003 92%,transparent)}
   .hero{display:flex;flex-direction:column-reverse}
   .con-video{grid-template-columns:1fr}
   .con-video .ficha{grid-template-columns:1fr 1fr}
