@@ -389,8 +389,8 @@ window.PROYECTOS = [
         "es": "Una carcasa para proteger tu Arduino Uno y seguir usándolo. Son tres piezas, se imprimen por separado y se arman sin tornillos.",
         "en": "An enclosure to protect your Arduino Uno while you keep using it. Three parts, printed separately and assembled without screws."
       },
-      "video": "",
-      "videoPortada": "assets/carcasa-arduino-uno/foto-3.webp",
+      "video": "assets/carcasa-arduino-uno/armado.mp4",
+      "videoPortada": "assets/carcasa-arduino-uno/armado.webp",
       "usos": [
         {
           "titulo": {
