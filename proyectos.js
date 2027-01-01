@@ -494,8 +494,8 @@ window.PROYECTOS = [
       ],
       "planos": [],
       "planosPronto": {
-        "es": "Plano de ensamble",
-        "en": "Assembly drawing"
+        "es": "",
+        "en": ""
       }
     }
   }
