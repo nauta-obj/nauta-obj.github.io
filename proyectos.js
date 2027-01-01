@@ -465,8 +465,8 @@ window.PROYECTOS = [
             "en": "Add the clip"
           },
           "texto": {
-            "es": "Traba la tapa. Para abrir la carcasa, lo sacás.",
-            "en": "It locks the lid. Take it off to open the enclosure."
+            "es": "Se engancha en la tapa y traba contra la base. Para abrir la carcasa, lo soltás.",
+            "en": "It hooks onto the lid and locks against the base. Release it to open the enclosure."
           }
         }
       ],
@@ -505,6 +505,20 @@ window.PROYECTOS = [
             "en": "With the clip on"
           },
           "img": "assets/carcasa-arduino-uno/foto-3.webp"
+        },
+        {
+          "titulo": {
+            "es": "Impresa en PLA",
+            "en": "Printed in PLA"
+          },
+          "img": "assets/carcasa-arduino-uno/impresa-1.webp"
+        },
+        {
+          "titulo": {
+            "es": "Impresa, abierta",
+            "en": "Printed, open"
+          },
+          "img": "assets/carcasa-arduino-uno/impresa-2.webp"
         }
       ],
       "archivos": [
