@@ -184,7 +184,10 @@ function textos() {
     const [s, ...r] = k.split('_');
     if (s !== g) {
       g = s; out.push(crear('h2', { textContent: NOMBRES[s] || s, style: 'margin-top:40px' }));
-      if (s === 'servicios') contenido.servicios.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'tenes', `Servicio ${i + 1}: qué tiene el cliente`), bilingue(x, 'recibis', 'Qué recibe'), bilingue(x, 'detalle', 'Detalle', '', true))));
+      if (s === 'servicios') {
+        contenido.traer.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'nombre', `Lo que te pueden pasar ${i + 1}`))));
+        contenido.entregas.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'nombre', `Lo que podés entregar ${i + 1}`), bilingue(x, 'detalle', 'Detalle', '', true))));
+      }
       if (s === 'pasos') contenido.pasos.forEach((x, i) => out.push(crear('div', { className: 'item' }, bilingue(x, 'titulo', `Paso ${i + 1}`), bilingue(x, 'texto', 'Explicación', '', true))));
     }
     const n = r.join(' ').replace('boton', 'botón').replace('titulo', 'título').replace('dia', 'modo día').replace('noche', 'modo noche').replace('pestana', 'título de la pestaña');
