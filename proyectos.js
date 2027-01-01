@@ -246,7 +246,7 @@ window.PROYECTOS = [
     "video": "",
     "modelo": "assets/carcasa-arduino-uno/carcasa-arduino-uno.glb",
     "cerca": 0.86,
-    "makerworld": "",
+    "makerworld": "https://makerworld.com/en/models/3995208-arduino-uno-r3-case-snap-fit-hinged-lid",
     "ficha": [
       {
         "nombre": {
