@@ -13,9 +13,11 @@ https://nauta-obj.github.io
 
 Para un proyecto alcanza con el nombre y una foto cuadrada. Si todavía no está listo, marcá "En preparación" y aparece como próximo proyecto, sin foto. Lo que dejes vacío no aparece.
 
-Si marcás **Mostrar también en "Replicá mis proyectos"**, el proyecto tiene una segunda página con otro estilo: portada con un render y datos de impresión, video con los pasos de armado, fotos en una fila, archivos y ajustes recomendados. Mientras falte el enlace del modelo en MakerWorld, la página avisa que se está preparando y lleva a tu perfil.
+Si marcás **Mostrar también en "Proyectos para replicar"**, el proyecto tiene una segunda página con otro estilo: portada con un render y datos de impresión, video con los pasos de armado, fotos en una fila, archivos y ajustes recomendados. Mientras falte el enlace del modelo en MakerWorld, la página avisa que se está preparando y lleva a tu perfil.
 
 **Si algo se rompe:** en GitHub, abrí `proyectos.js` o `contenido.js`, tocá **History** y copiá la versión anterior.
+
+**Enlaces para mandar:** en español, `nauta-obj.github.io`. En inglés, `nauta-obj.github.io/en`: se abre siempre en inglés y la vista previa del chat también. Para llevar directo a un servicio: `nauta-obj.github.io/#chapa-metalica`, `/#impresion-3d` o `/#planos-viejos`. Desde Instagram, `nauta-obj.github.io/#replica` lleva directo a los proyectos para replicar.
 
 ## Qué es cada archivo
 
@@ -23,6 +25,7 @@ Si marcás **Mostrar también en "Replicá mis proyectos"**, el proyecto tiene u
 | --- | --- |
 | `proyectos.js` | Los proyectos |
 | `contenido.js` | Los textos y los datos de contacto |
+| `en/` | El enlace en inglés, no hace falta tocarlo |
 | `assets/` | Fotos, videos, planos y modelos, una carpeta por proyecto |
 | `editar.html` | El editor |
 | `index.html`, `estilos.css`, `app.js`, `visor.js`, `vendor/` | El funcionamiento de la web, no hace falta tocarlos |

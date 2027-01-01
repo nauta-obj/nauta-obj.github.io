@@ -4,96 +4,104 @@ window.CONTENIDO = {
   "contacto": {
     "email": "nauta.obj@gmail.com",
     "whatsapp": "5491138852115",
+    "instagram": "",
     "linkedin": "https://www.linkedin.com/in/tomas-ruiz-/",
     "makerworld": "https://makerworld.com/en/@nauta.obj"
   },
   "servicios": [
     {
-      "tenes": {
-        "es": "Una idea o un croquis",
-        "en": "An idea or a sketch"
+      "id": "chapa-metalica",
+      "imagen": "assets/gab-001/foto-1.webp",
+      "ejemplo": "gab-001",
+      "titulo": {
+        "es": "Diseño en chapa metálica",
+        "en": "Sheet metal design"
       },
-      "recibis": {
-        "es": "Diseño 3D",
-        "en": "3D design"
+      "pedido": {
+        "es": "Diseño en chapa metálica",
+        "en": "Sheet metal design"
       },
       "detalle": {
-        "es": "Modelo la pieza o el ensamble pensando en cómo se va a cortar, plegar o imprimir.",
-        "en": "I model the part or assembly around how it will be cut, bent or printed."
+        "es": "Gabinetes, soportes y piezas plegadas, diseñados según cómo se van a cortar y plegar.",
+        "en": "Enclosures, brackets and bent parts, designed around how they will be cut and bent."
+      },
+      "entrega": {
+        "es": "modelo 3D, planos y desplegados en DXF para corte láser.",
+        "en": "3D model, drawings and DXF flat patterns for laser cutting."
       }
     },
     {
-      "tenes": {
-        "es": "Planos viejos o en papel",
-        "en": "Old or paper drawings"
+      "id": "impresion-3d",
+      "imagen": "assets/carcasa-arduino-uno/impresa-2.webp",
+      "ejemplo": "carcasa-arduino-uno",
+      "titulo": {
+        "es": "Diseño para impresión 3D",
+        "en": "Design for 3D printing"
       },
-      "recibis": {
-        "es": "Planos actualizados",
-        "en": "Updated drawings"
+      "pedido": {
+        "es": "Diseño para impresión 3D",
+        "en": "Design for 3D printing"
       },
       "detalle": {
-        "es": "Los paso a CAD y ordeno las cotas, para que los puedas volver a editar y mandar a fabricar.",
-        "en": "I move them to CAD and clean up the dimensions, so you can edit them again and send them out."
+        "es": "Carcasas, soportes y piezas a medida, pensadas para imprimirse bien y armarse fácil.",
+        "en": "Enclosures, mounts and custom parts, designed to print well and go together easily."
+      },
+      "entrega": {
+        "es": "archivos STL y STEP, con los ajustes de impresión recomendados.",
+        "en": "STL and STEP files, with recommended print settings."
       }
     },
     {
-      "tenes": {
-        "es": "Un modelo 3D",
-        "en": "A 3D model"
+      "id": "planos-viejos",
+      "imagen": "assets/gab-001/plano-03.webp",
+      "ejemplo": "gab-001",
+      "titulo": {
+        "es": "Actualización de planos viejos",
+        "en": "Old drawings, updated"
       },
-      "recibis": {
-        "es": "Planos de fabricación",
-        "en": "Manufacturing drawings"
-      },
-      "detalle": {
-        "es": "Vistas, cotas, desplegados y lista de materiales, para que el taller no tenga que adivinar.",
-        "en": "Views, dimensions, flat patterns and parts list, so the shop does not have to guess."
-      }
-    },
-    {
-      "tenes": {
-        "es": "Un plano en 2D",
-        "en": "A 2D drawing"
-      },
-      "recibis": {
-        "es": "Modelo 3D",
-        "en": "3D model"
+      "pedido": {
+        "es": "Actualizar planos viejos",
+        "en": "Old drawings updated"
       },
       "detalle": {
-        "es": "Levanto la pieza desde el plano para que la puedas revisar, modificar o fabricar.",
-        "en": "I build the part from the drawing so you can check it, change it or make it."
+        "es": "Paso a CAD planos en papel, escaneados o desactualizados. También hago planos a partir de un modelo 3D.",
+        "en": "I move paper, scanned or outdated drawings to CAD. I also make drawings from a 3D model."
+      },
+      "entrega": {
+        "es": "plano en PDF con cotas claras y modelo 3D en STEP.",
+        "en": "PDF drawing with clear dimensions and a 3D model in STEP."
       }
     }
   ],
   "pasos": [
     {
       "titulo": {
-        "es": "Me mostrás lo que tenés",
+        "es": "Empezamos con lo que haya",
         "en": "Show me what you have"
       },
       "texto": {
-        "es": "Una foto, un croquis, un plano o un modelo. No hace falta que esté prolijo.",
-        "en": "A photo, a sketch, a drawing or a model. It does not need to be tidy."
+        "es": "Una foto, un croquis, un plano viejo o un modelo. Si falta una medida, te pregunto antes de dibujar.",
+        "en": "A photo, a sketch, an old drawing or a model. If a dimension is missing, I ask before I draw."
       }
     },
     {
       "titulo": {
-        "es": "Te paso una propuesta",
-        "en": "I send you a proposal"
+        "es": "Te paso precio y plazo",
+        "en": "I send a price and timeline"
       },
       "texto": {
-        "es": "Qué voy a entregar, en cuánto tiempo y a qué precio. Si no es lo mío, te lo digo.",
-        "en": "What I will deliver, how long it takes and what it costs. If it is not for me, I will say so."
+        "es": "Qué voy a entregar, cuánto cuesta y cuándo está. Si no es lo mío, te lo digo.",
+        "en": "What I will deliver, what it costs and when you will have it. If it is not for me, I will say so."
       }
     },
     {
       "titulo": {
-        "es": "Recibís los archivos",
+        "es": "Te entrego los archivos",
         "en": "You get the files"
       },
       "texto": {
-        "es": "Listos para mandar al taller o a la impresora.",
-        "en": "Ready to send to the shop or the printer."
+        "es": "En milímetros o en pulgadas, listos para mandar al taller o a la impresora.",
+        "en": "In inches or millimeters, ready to send to the shop or the printer."
       }
     }
   ],
@@ -103,16 +111,16 @@ window.CONTENIDO = {
       "en": "Services"
     },
     "menu_trabajos": {
-      "es": "Trabajos",
-      "en": "Work"
+      "es": "Proyectos",
+      "en": "Projects"
     },
     "menu_sobre": {
       "es": "Sobre mí",
       "en": "About"
     },
     "menu_boton": {
-      "es": "Pedir propuesta",
-      "en": "Get a proposal"
+      "es": "Pedir precio",
+      "en": "Get a quote"
     },
     "menu_dia": {
       "es": "Modo día",
@@ -123,44 +131,48 @@ window.CONTENIDO = {
       "en": "Night mode"
     },
     "menu_pestana": {
-      "es": "NAUTA | Diseño 3D y planos para chapa metálica e impresión 3D",
-      "en": "NAUTA | 3D design and drawings for sheet metal and 3D printing"
+      "es": "NAUTA | Diseño en chapa metálica, impresión 3D y planos",
+      "en": "NAUTA | Sheet metal design, 3D printing and drawings"
     },
     "hero_titulo": {
       "es": "Tu pieza, lista para fabricar.",
-      "en": "Your part, ready to make."
+      "en": "Your part, ready for the shop."
     },
     "hero_texto": {
-      "es": "Diseño en 3D y hago planos para chapa metálica e impresión 3D. Mandame un croquis, un plano viejo o un modelo y te devuelvo archivos claros, listos para cortar, plegar o imprimir.",
-      "en": "I do 3D design and drawings for sheet metal and 3D printing. Send me a sketch, an old drawing or a model and get back clear files, ready to cut, bend or print."
+      "es": "Diseño piezas en chapa metálica y para impresión 3D, y actualizo planos viejos. Te entrego archivos claros, listos para cortar, plegar o imprimir.",
+      "en": "I design parts in sheet metal and for 3D printing, and I update old drawings. You get clear files, ready to cut, bend or print."
     },
     "hero_boton": {
-      "es": "Contame qué necesitás",
-      "en": "Tell me what you need"
+      "es": "Pedir precio",
+      "en": "Get a quote"
     },
     "hero_boton2": {
-      "es": "Ver trabajos",
-      "en": "See my work"
+      "es": "Ver proyectos",
+      "en": "See projects"
     },
     "servicios_titulo": {
-      "es": "¿Qué tenés hoy?",
-      "en": "What do you have today?"
+      "es": "Qué hago",
+      "en": "What I do"
     },
     "servicios_texto": {
-      "es": "Elegí tu caso y escribime. Con eso alcanza para empezar.",
-      "en": "Pick your case and write to me. That is enough to get started."
+      "es": "Tres servicios, por separado o juntos. Si es otro trabajo de diseño mecánico, también se puede consultar.",
+      "en": "Three services, separate or combined. For other mechanical design work, just ask."
     },
     "servicios_recibis": {
       "es": "Te entrego",
       "en": "You get"
     },
     "servicios_boton": {
-      "es": "Consultar",
-      "en": "Ask me"
+      "es": "Pedir precio",
+      "en": "Get a quote"
+    },
+    "servicios_ejemplo": {
+      "es": "Ver un ejemplo",
+      "en": "See an example"
     },
     "trabajos_titulo": {
-      "es": "Últimos trabajos",
-      "en": "Latest work"
+      "es": "Proyectos",
+      "en": "Projects"
     },
     "trabajos_ver": {
       "es": "Ver proyecto",
@@ -170,28 +182,32 @@ window.CONTENIDO = {
       "es": "En preparación",
       "en": "Coming soon"
     },
+    "trabajos_texto": {
+      "es": "Diseños propios, con los archivos abiertos para revisar cómo trabajo.",
+      "en": "My own designs, with open files so you can check how I work."
+    },
     "pasos_titulo": {
       "es": "Cómo trabajamos",
       "en": "How it works"
     },
     "sobre_titulo": {
-      "es": "Hablás directo con quien diseña.",
+      "es": "Trato directo con quien diseña.",
       "en": "You talk directly to the designer."
     },
     "sobre_1": {
-      "es": "Soy Tomás Ruiz. Estudio Ingeniería Aeroespacial en la UNLP y tengo la certificación CSWA de SOLIDWORKS. Trabajo desde La Plata con talleres y pymes de cualquier lugar.",
-      "en": "I am Tomás Ruiz. I study Aerospace Engineering at UNLP and hold the SOLIDWORKS CSWA certification. I work from La Plata, Argentina, with shops and small manufacturers anywhere."
+      "es": "Soy Tomás Ruiz. Estudio Ingeniería Aeroespacial en la UNLP y tengo la certificación CSWA de SOLIDWORKS. Trabajo a distancia desde La Plata, Argentina, para talleres y pymes de cualquier país.",
+      "en": "I am Tomás Ruiz. I study Aerospace Engineering at UNLP and hold the SOLIDWORKS CSWA certification. I work remotely from La Plata, Argentina, for shops and small manufacturers anywhere."
     },
     "sobre_2": {
       "es": "Tengo mis propias impresoras 3D y fabriqué lotes cortos de 60 carcasas funcionales en PETG. Por eso diseño pensando en lo que viene después: cómo sale la pieza de la máquina y cómo lee el plano quien la fabrica.",
       "en": "I run my own 3D printers and have produced short runs of 60 functional PETG enclosures. So I design for what comes next: how the part leaves the machine and how the person making it reads the drawing."
     },
     "replica_titulo": {
-      "es": "Replicá mis proyectos",
+      "es": "Proyectos para replicar",
       "en": "Make my projects"
     },
     "replica_texto": {
-      "es": "Archivos abiertos para que los descargues, los imprimas y los modifiques.",
+      "es": "Archivos abiertos para descargar, imprimir y modificar.",
       "en": "Open files for you to download, print and modify."
     },
     "replica_vacio": {
@@ -207,7 +223,7 @@ window.CONTENIDO = {
       "en": "See my MakerWorld"
     },
     "replica_antetitulo": {
-      "es": "Replicá el proyecto",
+      "es": "Proyecto para replicar",
       "en": "Make this project"
     },
     "replica_armado": {
@@ -227,7 +243,7 @@ window.CONTENIDO = {
       "en": "All the files are available on my MakerWorld."
     },
     "replica_archivos_pronto": {
-      "es": "Estoy preparando la publicación. Vas a encontrar todos los archivos en mi MakerWorld.",
+      "es": "Estoy preparando la publicación. Todos los archivos van a estar en mi MakerWorld.",
       "en": "I am preparing the release. You will find all the files on my MakerWorld."
     },
     "replica_ajustes": {
@@ -235,28 +251,28 @@ window.CONTENIDO = {
       "en": "Recommended settings"
     },
     "contacto_titulo": {
-      "es": "Contame qué necesitás",
-      "en": "Tell me what you need"
+      "es": "Pedir precio",
+      "en": "Get a quote"
     },
     "contacto_texto": {
-      "es": "Elegí una opción, escribí dos líneas y mandalo por donde te quede cómodo. Las fotos y los archivos los adjuntás en el chat o en el mail.",
-      "en": "Pick an option, write a couple of lines and send it whichever way suits you. Attach photos and files in the chat or email."
+      "es": "Con una foto o dos líneas alcanza para empezar. Los archivos se adjuntan en el chat o en el mail que se abre. Lo que me mandes no lo publico ni lo comparto.",
+      "en": "A photo or a couple of lines is enough to start. Attach files in the chat or email that opens. I never publish or share what you send me."
     },
     "contacto_pregunta": {
-      "es": "Tengo",
-      "en": "I have"
+      "es": "Necesito",
+      "en": "I need"
     },
     "contacto_otro": {
-      "es": "Otra cosa",
-      "en": "Something else"
+      "es": "Otro diseño mecánico",
+      "en": "Other mechanical design"
     },
     "contacto_detalle": {
-      "es": "¿Qué pieza es y para qué la necesitás?",
+      "es": "¿Qué pieza es y para qué se usa?",
       "en": "What is the part and what is it for?"
     },
     "contacto_ejemplo": {
       "es": "Ej.: una caja de chapa para un tablero, 30 × 20 × 15 cm",
-      "en": "E.g. a sheet metal box for a control panel, 30 × 20 × 15 cm"
+      "en": "E.g. a sheet metal box for a control panel, 12 × 8 × 6 in"
     },
     "contacto_whatsapp": {
       "es": "Enviar por WhatsApp",
@@ -267,12 +283,16 @@ window.CONTENIDO = {
       "en": "Send by email"
     },
     "contacto_directo": {
-      "es": "O escribime a",
+      "es": "También por mail a",
       "en": "Or write to me at"
     },
     "mensaje_saludo": {
       "es": "Hola Tomás, te escribo desde la web.",
       "en": "Hi Tomás, I am writing from your website."
+    },
+    "mensaje_parecido": {
+      "es": "Necesito algo parecido a este proyecto:",
+      "en": "I need something similar to this project:"
     },
     "proyecto_volver": {
       "es": "Volver",
@@ -287,7 +307,7 @@ window.CONTENIDO = {
       "en": "3D model"
     },
     "proyecto_modelo_ayuda": {
-      "es": "Arrastrá para girar y mové la barra para desarmarlo.",
+      "es": "Se gira arrastrando y se desarma con la barra.",
       "en": "Drag to turn it and move the slider to take it apart."
     },
     "proyecto_armado": {
@@ -311,7 +331,7 @@ window.CONTENIDO = {
       "en": "Enlarge"
     },
     "proyecto_zoom": {
-      "es": "Tocá para cerrar",
+      "es": "Tocar para cerrar",
       "en": "Tap to close"
     },
     "proyecto_decisiones": {
@@ -331,7 +351,7 @@ window.CONTENIDO = {
       "en": "Coming soon"
     },
     "proyecto_ir_replica": {
-      "es": "¿Querés imprimirla? Mirá cómo hacerla",
+      "es": "Cómo imprimirla y armarla",
       "en": "Want to print it? See how to make it"
     },
     "proyecto_ir_trabajo": {
@@ -343,12 +363,12 @@ window.CONTENIDO = {
       "en": "Print it from MakerWorld"
     },
     "proyecto_cta": {
-      "es": "¿Necesitás algo parecido?",
+      "es": "¿Un proyecto parecido?",
       "en": "Need something similar?"
     },
     "proyecto_cta_texto": {
-      "es": "Contame qué pieza es y te paso una propuesta.",
-      "en": "Tell me about your part and I will send you a proposal."
+      "es": "Con una foto o dos líneas te paso precio y plazo.",
+      "en": "Send a photo or a couple of lines and I will reply with price and timing."
     }
   }
 };

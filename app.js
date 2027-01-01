@@ -13,11 +13,13 @@
   }
   const PROYECTOS = TODOS.filter(p => !p.oculto);
 
-  // Idioma: el que la persona eligió con el botón. Si no eligió, el primero de su navegador que sea español o inglés; si no tiene ninguno, inglés.
+  // Idioma: el que la persona eligió con el botón. Un enlace con ?en o ?es (o nauta-obj.github.io/en) manda sobre todo.
+  // Si no eligió, el primero de su navegador que sea español o inglés; si no tiene ninguno, inglés.
   // Los buscadores leen la página con un navegador en inglés: a ellos se les muestra en español, que es el idioma principal.
   let idioma = /bot|crawl|spider/i.test(navigator.userAgent) ? 'es'
     : (navigator.languages || [navigator.language || 'es']).map(l => l.slice(0, 2).toLowerCase()).find(l => l === 'es' || l === 'en') || 'en';
   try { const elegido = localStorage.getItem('nauta_lang'); if (elegido === 'es' || elegido === 'en') idioma = elegido; } catch (_) {}
+  const pedido = location.search.match(/[?&](es|en)(?=&|$)/); if (pedido) idioma = pedido[1];
   let abierto = null, esReplica = false, desmontarVisor = null, opcion = -1;
 
   const L = v => v == null ? '' : typeof v === 'string' ? v : (v[idioma] || v.es || '');
@@ -33,7 +35,7 @@
 
   const enReplica = p => !!p.replica?.activo && !p.proximamente;
   const tarjeta = (p, replica) => {
-    const dentro = `<img src="${R(p.portada || 'assets/proximamente.svg')}" alt="" width="600" height="600" loading="lazy">
+    const dentro = `<img src="${R((replica && p.replica.tarjeta) || p.portada || 'assets/proximamente.svg')}" alt="" width="600" height="600" loading="lazy">
       <p class="tipo">${T(p.etiqueta)}</p><h3>${T(p.titulo)}</h3><p class="resumen">${T((replica && p.replica.resumen) || p.resumen)}</p>`;
     return p.proximamente ? `<div class="trabajo">${dentro}<span class="pronto">${esc(t('trabajos_pronto'))}</span></div>`
       : `<a class="trabajo" href="#/${replica ? 'replica' : 'proyecto'}/${esc(p.id)}">${dentro}<span class="enlace">${esc(t(replica ? 'replica_ver' : 'trabajos_ver'))}</span></a>`;
@@ -74,8 +76,9 @@
 
     pintarModo();
 
-    $('#listaServicios').innerHTML = C.servicios.map((s, i) => `<a class="servicio" href="#contacto" data-servicio="${i}">
-      <h3>${T(s.tenes)}</h3><strong>${esc(t('servicios_recibis'))}: ${T(s.recibis)}</strong><p>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span></a>`).join('');
+    $('#listaServicios').innerHTML = C.servicios.map((s, i) => `<article class="servicio" id="${esc(s.id)}"><img src="${R(s.imagen)}" alt="" loading="lazy">
+      <h3>${T(s.titulo)}</h3><p>${T(s.detalle)}</p><p class="entrega"><b>${esc(t('servicios_recibis'))}:</b> ${T(s.entrega)}</p>
+      <div class="acciones"><a class="enlace" href="#contacto" data-servicio="${i}">${esc(t('servicios_boton'))}</a>${PROYECTOS.some(p => p.id === s.ejemplo) ? `<a class="enlace" href="#/proyecto/${esc(s.ejemplo)}">${esc(t('servicios_ejemplo'))}</a>` : ''}</div></article>`).join('');
     $('#listaTrabajos').innerHTML = PROYECTOS.map(p => tarjeta(p)).join('');
     $('#listaPasos').innerHTML = C.pasos.map(p => `<li><h3>${T(p.titulo)}</h3><p>${T(p.texto)}</p></li>`).join('');
 
@@ -85,7 +88,7 @@
     $('#listaReplica').hidden = !replicas.length;
     $('#replicaPerfil').href = C.contacto.makerworld;
 
-    $('#opciones').innerHTML = [...C.servicios.map(s => s.tenes), C.textos.contacto_otro].map((o, i) =>
+    $('#opciones').innerHTML = [...C.servicios.map(s => s.pedido), C.textos.contacto_otro].map((o, i) =>
       `<label><input type="radio" name="tengo" value="${i}"${i === opcion ? ' checked' : ''}><span>${T(o)}</span></label>`).join('');
     $('#detalle').placeholder = t('contacto_ejemplo');
     $('#mailDirecto').textContent = C.contacto.email;
@@ -93,6 +96,8 @@
     $('[data-red=whatsapp]').href = whatsapp(t('mensaje_saludo'));
     $('[data-red=email]').href = `mailto:${C.contacto.email}`;
     $('[data-red=linkedin]').href = C.contacto.linkedin;
+    $('[data-red=instagram]').hidden = !C.contacto.instagram; // sin cuenta cargada, no aparece
+    $('[data-red=instagram]').href = C.contacto.instagram || '';
     if (abierto) pintarProyecto();
   }
 
@@ -101,13 +106,13 @@
   const ficha = p => lista(p.ficha).length ? `<dl class="ficha">${p.ficha.map(f => `<div><dt>${T(f.nombre)}</dt><dd>${T(f.valor)}</dd></div>`).join('')}</dl>` : '';
   const video = (src, portada) => `<video src="${R(src)}" poster="${R(portada)}" autoplay muted loop playsinline controls></video>`;
   const cierre = p => {
-    const msj = `${t('mensaje_saludo')} ${t('proyecto_cta')} (${L(p.titulo)})`;
+    const msj = `${t('mensaje_saludo')}\n${t('mensaje_parecido')} ${L(p.titulo)}.`;
     return `<section class="cierre"><div><h2>${esc(t('proyecto_cta'))}</h2><p>${esc(t('proyecto_cta_texto'))}</p></div>
         <div class="acciones"><a class="boton" href="${esc(whatsapp(msj))}" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" href="${esc(mail(msj))}">Email</a></div></section>`;
   };
   const botonMakerworld = p => p.makerworld ? `<a class="boton" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '';
 
-  /* Página de "Replicá mis proyectos". Todas tienen el mismo estilo, distinto al de "Últimos trabajos":
+  /* Página de "Proyectos para replicar". Todas tienen el mismo estilo, distinto al de "Proyectos":
      portada con un render, video con los pasos, fotos en una fila, archivos y ajustes de impresión. */
   function paginaReplica(p) {
     const r = p.replica, fotos = lista(r.fotos), archivos = lista(r.archivos);
@@ -157,7 +162,7 @@
 
   const bloques = a => lista(a).length ? `<div class="decisiones">${a.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '';
 
-  // Página de "Últimos trabajos": la documentación del proyecto
+  // Página de "Proyectos": la documentación del proyecto
   function paginaTrabajo(p) {
     const piezas = lista(p.piezas), descargas = lista(p.descargas), replica = enReplica(p);
     return `
@@ -260,8 +265,8 @@
   }
 
   function mensaje() {
-    const s = C.servicios[opcion], det = $('#detalle').value.trim();
-    return [t('mensaje_saludo'), s ? `${t('contacto_pregunta')}: ${L(s.tenes).toLowerCase()} (${L(s.recibis).toLowerCase()}).` : '', det].filter(Boolean).join('\n');
+    const s = C.servicios[opcion]?.pedido || (opcion >= 0 && C.textos.contacto_otro), det = $('#detalle').value.trim();
+    return [t('mensaje_saludo'), s ? `${t('contacto_pregunta')}: ${L(s).replace(/^./, c => c.toLowerCase())}.` : '', det].filter(Boolean).join('\n');
   }
 
   const paso = pista => pista.children.length > 1 ? pista.children[1].offsetLeft - pista.children[0].offsetLeft : pista.clientWidth || 1;
