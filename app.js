@@ -106,7 +106,7 @@
   const ficha = p => lista(p.ficha).length ? `<dl class="ficha">${p.ficha.map(f => `<div><dt>${T(f.nombre)}</dt><dd>${T(f.valor)}</dd></div>`).join('')}</dl>` : '';
   const video = (src, portada) => `<video src="${R(src)}" poster="${R(portada)}" autoplay muted loop playsinline controls></video>`;
   const cierre = p => {
-    const msj = `${t('mensaje_saludo')} ${t('proyecto_cta')} (${L(p.titulo)})`;
+    const msj = `${t('mensaje_saludo')}\n${t('mensaje_parecido')} ${L(p.titulo)}.`;
     return `<section class="cierre"><div><h2>${esc(t('proyecto_cta'))}</h2><p>${esc(t('proyecto_cta_texto'))}</p></div>
         <div class="acciones"><a class="boton" href="${esc(whatsapp(msj))}" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" href="${esc(mail(msj))}">Email</a></div></section>`;
   };

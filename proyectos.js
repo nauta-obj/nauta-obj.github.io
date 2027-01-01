@@ -441,7 +441,7 @@ window.PROYECTOS = [
       "pasos": [
         {
           "titulo": {
-            "es": "Apoyá la placa",
+            "es": "Apoyar la placa",
             "en": "Set the board in"
           },
           "texto": {
@@ -451,7 +451,7 @@ window.PROYECTOS = [
         },
         {
           "titulo": {
-            "es": "Enganchá y cerrá la tapa",
+            "es": "Enganchar y cerrar la tapa",
             "en": "Hook and close the lid"
           },
           "texto": {
@@ -461,11 +461,11 @@ window.PROYECTOS = [
         },
         {
           "titulo": {
-            "es": "Poné el clip",
+            "es": "Poner el clip",
             "en": "Add the clip"
           },
           "texto": {
-            "es": "Se engancha en la tapa y traba contra la base. Para abrir la carcasa, lo soltás.",
+            "es": "Se engancha en la tapa y traba contra la base. Para abrir la carcasa, se suelta.",
             "en": "It hooks onto the lid and locks against the base. Release it to open the enclosure."
           }
         }
@@ -545,7 +545,7 @@ window.PROYECTOS = [
         }
       ],
       "licencia": {
-        "es": "Podés imprimirla para vos y también venderla.",
+        "es": "Se puede imprimir para uso propio y también para vender.",
         "en": "You can print it for yourself and sell it too."
       },
       "ajustes": [
