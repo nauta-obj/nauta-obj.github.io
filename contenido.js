@@ -7,13 +7,35 @@ window.CONTENIDO = {
     "linkedin": "https://www.linkedin.com/in/tomas-ruiz-/",
     "makerworld": "https://makerworld.com/en/@nauta.obj"
   },
-  "servicios": [
+  "traer": [
     {
-      "tenes": {
+      "nombre": {
         "es": "Una idea o un croquis",
         "en": "An idea or a sketch"
-      },
-      "recibis": {
+      }
+    },
+    {
+      "nombre": {
+        "es": "Planos viejos o en papel",
+        "en": "Old or paper drawings"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Un modelo 3D",
+        "en": "A 3D model"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Un plano en 2D",
+        "en": "A 2D drawing"
+      }
+    }
+  ],
+  "entregas": [
+    {
+      "nombre": {
         "es": "Diseño 3D",
         "en": "3D design"
       },
@@ -23,25 +45,17 @@ window.CONTENIDO = {
       }
     },
     {
-      "tenes": {
-        "es": "Planos viejos o en papel",
-        "en": "Old or paper drawings"
-      },
-      "recibis": {
+      "nombre": {
         "es": "Planos actualizados",
         "en": "Updated drawings"
       },
       "detalle": {
-        "es": "Los paso a CAD y ordeno las cotas, para que los puedas volver a editar y mandar a fabricar.",
-        "en": "I move them to CAD and clean up the dimensions, so you can edit them again and send them out."
+        "es": "Paso tus planos a CAD y ordeno las cotas, para que los puedas volver a editar y mandar a fabricar.",
+        "en": "I move your drawings to CAD and clean up the dimensions, so you can edit them again and send them out."
       }
     },
     {
-      "tenes": {
-        "es": "Un modelo 3D",
-        "en": "A 3D model"
-      },
-      "recibis": {
+      "nombre": {
         "es": "Planos de fabricación",
         "en": "Manufacturing drawings"
       },
@@ -51,17 +65,13 @@ window.CONTENIDO = {
       }
     },
     {
-      "tenes": {
-        "es": "Un plano en 2D",
-        "en": "A 2D drawing"
-      },
-      "recibis": {
+      "nombre": {
         "es": "Modelo 3D",
         "en": "3D model"
       },
       "detalle": {
-        "es": "Levanto la pieza desde el plano para que la puedas revisar, modificar o fabricar.",
-        "en": "I build the part from the drawing so you can check it, change it or make it."
+        "es": "Levanto la pieza en 3D para que la puedas revisar, modificar o fabricar.",
+        "en": "I build the part in 3D so you can check it, change it or make it."
       }
     }
   ],
@@ -147,12 +157,16 @@ window.CONTENIDO = {
       "en": "What do you have today?"
     },
     "servicios_texto": {
-      "es": "Elegí tu caso y escribime. Con eso alcanza para empezar.",
-      "en": "Pick your case and write to me. That is enough to get started."
+      "es": "Pasame lo que tengas y pedime lo que necesites. Puede ser una cosa o varias, combinadas como te sirva.",
+      "en": "Send me whatever you have and ask for whatever you need. One thing or several, in any combination."
     },
-    "servicios_recibis": {
-      "es": "Te entrego",
-      "en": "You get"
+    "servicios_traer": {
+      "es": "Me podés pasar",
+      "en": "You can send me"
+    },
+    "servicios_entregas": {
+      "es": "Te puedo entregar",
+      "en": "I can deliver"
     },
     "servicios_boton": {
       "es": "Consultar",
@@ -239,12 +253,16 @@ window.CONTENIDO = {
       "en": "Tell me what you need"
     },
     "contacto_texto": {
-      "es": "Elegí una opción, escribí dos líneas y mandalo por donde te quede cómodo. Las fotos y los archivos los adjuntás en el chat o en el mail.",
-      "en": "Pick an option, write a couple of lines and send it whichever way suits you. Attach photos and files in the chat or email."
+      "es": "Marcá lo que tenés y lo que necesitás, escribí dos líneas y mandalo por donde te quede cómodo. Las fotos y los archivos los adjuntás en el chat o en el mail.",
+      "en": "Mark what you have and what you need, write a couple of lines and send it whichever way suits you. Attach photos and files in the chat or email."
     },
     "contacto_pregunta": {
       "es": "Tengo",
       "en": "I have"
+    },
+    "contacto_necesito": {
+      "es": "Necesito",
+      "en": "I need"
     },
     "contacto_otro": {
       "es": "Otra cosa",

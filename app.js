@@ -18,7 +18,8 @@
   let idioma = /bot|crawl|spider/i.test(navigator.userAgent) ? 'es'
     : (navigator.languages || [navigator.language || 'es']).map(l => l.slice(0, 2).toLowerCase()).find(l => l === 'es' || l === 'en') || 'en';
   try { const elegido = localStorage.getItem('nauta_lang'); if (elegido === 'es' || elegido === 'en') idioma = elegido; } catch (_) {}
-  let abierto = null, esReplica = false, desmontarVisor = null, opcion = -1;
+  let abierto = null, esReplica = false, desmontarVisor = null;
+  const elegidas = { tengo: new Set(), necesito: new Set() }; // lo marcado en el formulario
 
   const L = v => v == null ? '' : typeof v === 'string' ? v : (v[idioma] || v.es || '');
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -74,8 +75,10 @@
 
     pintarModo();
 
-    $('#listaServicios').innerHTML = C.servicios.map((s, i) => `<a class="servicio" href="#contacto" data-servicio="${i}">
-      <h3>${T(s.tenes)}</h3><strong>${esc(t('servicios_recibis'))}: ${T(s.recibis)}</strong><p>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span></a>`).join('');
+    const servicio = (grupo, s, i) => `<a class="servicio" href="#contacto" data-grupo="${grupo}" data-servicio="${i}">
+      <h4>${T(s.nombre)}</h4>${s.detalle ? `<p>${T(s.detalle)}</p><span class="enlace">${esc(t('servicios_boton'))}</span>` : ''}</a>`;
+    $('#listaTraer').innerHTML = C.traer.map((s, i) => servicio('tengo', s, i)).join('');
+    $('#listaEntregas').innerHTML = C.entregas.map((s, i) => servicio('necesito', s, i)).join('');
     $('#listaTrabajos').innerHTML = PROYECTOS.map(p => tarjeta(p)).join('');
     $('#listaPasos').innerHTML = C.pasos.map(p => `<li><h3>${T(p.titulo)}</h3><p>${T(p.texto)}</p></li>`).join('');
 
@@ -85,8 +88,10 @@
     $('#listaReplica').hidden = !replicas.length;
     $('#replicaPerfil').href = C.contacto.makerworld;
 
-    $('#opciones').innerHTML = [...C.servicios.map(s => s.tenes), C.textos.contacto_otro].map((o, i) =>
-      `<label><input type="radio" name="tengo" value="${i}"${i === opcion ? ' checked' : ''}><span>${T(o)}</span></label>`).join('');
+    const casillas = (grupo, nombres) => nombres.map((o, i) =>
+      `<label><input type="checkbox" name="${grupo}" value="${i}"${elegidas[grupo].has(i) ? ' checked' : ''}><span>${T(o)}</span></label>`).join('');
+    $('#opcionesTengo').innerHTML = casillas('tengo', [...C.traer.map(s => s.nombre), C.textos.contacto_otro]);
+    $('#opcionesNecesito').innerHTML = casillas('necesito', C.entregas.map(s => s.nombre));
     $('#detalle').placeholder = t('contacto_ejemplo');
     $('#mailDirecto').textContent = C.contacto.email;
     $('#mailDirecto').href = `mailto:${C.contacto.email}`;
@@ -260,8 +265,12 @@
   }
 
   function mensaje() {
-    const s = C.servicios[opcion], det = $('#detalle').value.trim();
-    return [t('mensaje_saludo'), s ? `${t('contacto_pregunta')}: ${L(s.tenes).toLowerCase()} (${L(s.recibis).toLowerCase()}).` : '', det].filter(Boolean).join('\n');
+    const det = $('#detalle').value.trim(), minuscula = s => s[0].toLowerCase() + s.slice(1);
+    const lista = (grupo, titulo, cosas) => { // "Otra cosa" no se nombra: se cuenta en el detalle
+      const n = cosas.filter((c, i) => elegidas[grupo].has(i)).map(c => minuscula(L(c.nombre)));
+      return n.length ? `${t(titulo)}: ${n.join(', ')}.` : '';
+    };
+    return [t('mensaje_saludo'), lista('tengo', 'contacto_pregunta', C.traer), lista('necesito', 'contacto_necesito', C.entregas), det].filter(Boolean).join('\n');
   }
 
   const paso = pista => pista.children.length > 1 ? pista.children[1].offsetLeft - pista.children[0].offsetLeft : pista.clientWidth || 1;
@@ -336,7 +345,7 @@
 
   document.addEventListener('click', e => {
     const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]'), mini = e.target.closest('[data-mini]');
-    if (serv) { opcion = +serv.dataset.servicio; $(`#opciones input[value="${opcion}"]`).checked = true; }
+    if (serv) { const { grupo, servicio } = serv.dataset; elegidas[grupo].add(+servicio); $(`#formulario input[name="${grupo}"][value="${servicio}"]`).checked = true; }
     if (amp) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label'));
     const fila = e.target.closest('[data-fila]');
     if (fila) { const f = fila.closest('.fila').querySelector('.fila-fotos'); f.scrollBy({ left: fila.dataset.fila * f.clientWidth * .8, behavior: 'smooth' }); }
@@ -346,7 +355,7 @@
     const a = e.target.closest('a[href^="#"]');
     if (a && a.getAttribute('href') === location.hash) navegar();
   });
-  $('#opciones').addEventListener('change', e => { opcion = +e.target.value; });
+  $('#formulario').addEventListener('change', e => { const g = elegidas[e.target.name]; if (g) g[e.target.checked ? 'add' : 'delete'](+e.target.value); });
   $('#formulario').addEventListener('submit', e => e.preventDefault());
   $('#porWhatsapp').addEventListener('click', () => open(whatsapp(mensaje()), '_blank', 'noopener'));
   $('#porMail').addEventListener('click', () => { location.href = mail(mensaje()); });
