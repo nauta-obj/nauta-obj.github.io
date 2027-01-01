@@ -291,8 +291,8 @@ window.PROYECTOS = [
     ],
     "planos": [],
     "planosPronto": {
-      "es": "Planos generales",
-      "en": "General drawings"
+      "es": "",
+      "en": ""
     },
     "decisiones": [
       {
