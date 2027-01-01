@@ -5,7 +5,7 @@ window.CONTENIDO = {
     "email": "nauta.obj@gmail.com",
     "whatsapp": "5491138852115",
     "linkedin": "https://www.linkedin.com/in/tomas-ruiz-/",
-    "makerworld": "https://makerworld.com/es/@user_924848603"
+    "makerworld": "https://makerworld.com/en/@nauta.obj"
   },
   "servicios": [
     {
@@ -206,6 +206,34 @@ window.CONTENIDO = {
       "es": "Ver mi MakerWorld",
       "en": "See my MakerWorld"
     },
+    "replica_antetitulo": {
+      "es": "Replicá el proyecto",
+      "en": "Make this project"
+    },
+    "replica_armado": {
+      "es": "Cómo se arma",
+      "en": "How it goes together"
+    },
+    "replica_fotos": {
+      "es": "Fotos",
+      "en": "Photos"
+    },
+    "replica_archivos": {
+      "es": "Archivos",
+      "en": "Files"
+    },
+    "replica_archivos_texto": {
+      "es": "Todos los archivos están disponibles en mi MakerWorld.",
+      "en": "All the files are available on my MakerWorld."
+    },
+    "replica_archivos_pronto": {
+      "es": "Estoy preparando la publicación. Vas a encontrar todos los archivos en mi MakerWorld.",
+      "en": "I am preparing the release. You will find all the files on my MakerWorld."
+    },
+    "replica_ajustes": {
+      "es": "Ajustes recomendados",
+      "en": "Recommended settings"
+    },
     "contacto_titulo": {
       "es": "Contame qué necesitás",
       "en": "Tell me what you need"
@@ -302,26 +330,6 @@ window.CONTENIDO = {
       "es": "En preparación",
       "en": "Coming soon"
     },
-    "proyecto_video": {
-      "es": "Video del armado",
-      "en": "Assembly video"
-    },
-    "proyecto_usos": {
-      "es": "Para qué sirve",
-      "en": "What it is for"
-    },
-    "proyecto_instrucciones": {
-      "es": "Cómo usarla",
-      "en": "How to use it"
-    },
-    "proyecto_pasos": {
-      "es": "Armado paso a paso",
-      "en": "Step-by-step assembly"
-    },
-    "proyecto_plano_ensamble": {
-      "es": "Plano de ensamble",
-      "en": "Assembly drawing"
-    },
     "proyecto_ir_replica": {
       "es": "¿Querés imprimirla? Mirá cómo hacerla",
       "en": "Want to print it? See how to make it"
@@ -329,10 +337,6 @@ window.CONTENIDO = {
     "proyecto_ir_trabajo": {
       "es": "Ver el diseño y el modelo 3D",
       "en": "See the design and the 3D model"
-    },
-    "proyecto_makerworld_pronto": {
-      "es": "Muy pronto en MakerWorld",
-      "en": "Coming soon to MakerWorld"
     },
     "proyecto_makerworld": {
       "es": "Imprimir desde MakerWorld",
