@@ -385,118 +385,221 @@ window.PROYECTOS = [
     ],
     "replica": {
       "activo": true,
-      "resumen": {
-        "es": "Una carcasa para proteger tu Arduino Uno y seguir usándolo. Son tres piezas, se imprimen por separado y se arman sin tornillos.",
-        "en": "An enclosure to protect your Arduino Uno while you keep using it. Three parts, printed separately and assembled without screws."
+      "titulo": {
+        "es": "Carcasa para Arduino Uno R3",
+        "en": "Arduino Uno R3 enclosure"
       },
+      "resumen": {
+        "es": "Protege la placa y deja los conectores y los pines a mano. Se arma sin tornillos y se abre sin herramientas.",
+        "en": "It protects the board and keeps connectors and pins within reach. No screws to assemble it, no tools to open it."
+      },
+      "portada": "assets/carcasa-arduino-uno/foto-3.webp",
+      "datos": [
+        {
+          "valor": {
+            "es": "≈ 1 h",
+            "en": "≈ 1 h"
+          },
+          "nombre": {
+            "es": "Impresión",
+            "en": "Print time"
+          }
+        },
+        {
+          "valor": {
+            "es": "< 20 g",
+            "en": "< 20 g"
+          },
+          "nombre": {
+            "es": "Filamento",
+            "en": "Filament"
+          }
+        },
+        {
+          "valor": {
+            "es": "3",
+            "en": "3"
+          },
+          "nombre": {
+            "es": "Piezas",
+            "en": "Parts"
+          }
+        },
+        {
+          "valor": {
+            "es": "3",
+            "en": "3"
+          },
+          "nombre": {
+            "es": "Pasos de armado",
+            "en": "Assembly steps"
+          }
+        }
+      ],
       "video": "assets/carcasa-arduino-uno/armado.mp4",
       "videoPortada": "assets/carcasa-arduino-uno/armado.webp",
-      "usos": [
-        {
-          "titulo": {
-            "es": "Proteger la placa",
-            "en": "Protect the board"
-          },
-          "texto": {
-            "es": "Cubre los componentes y las soldaduras de golpes y de contactos con otras cosas de la mesa.",
-            "en": "It covers the components and solder joints from knocks and from touching other things on the bench."
-          }
-        },
-        {
-          "titulo": {
-            "es": "Seguir probando",
-            "en": "Keep prototyping"
-          },
-          "texto": {
-            "es": "Conectás los cables a los pines con la tapa cerrada, por las ranuras de arriba.",
-            "en": "Plug wires into the pins with the lid closed, through the slots on top."
-          }
-        },
-        {
-          "titulo": {
-            "es": "Dejarlo instalado",
-            "en": "Leave it in place"
-          },
-          "texto": {
-            "es": "El USB y la alimentación quedan al frente, listos para enchufar.",
-            "en": "USB and power stay at the front, ready to plug in."
-          }
-        }
-      ],
-      "instrucciones": [
-        {
-          "titulo": {
-            "es": "Imprimí las tres piezas",
-            "en": "Print the three parts"
-          },
-          "texto": {
-            "es": "Base, tapa y clip, cada una por separado.",
-            "en": "Base, lid and clip, each one on its own."
-          }
-        },
-        {
-          "titulo": {
-            "es": "Armala con tu placa",
-            "en": "Assemble it with your board"
-          },
-          "texto": {
-            "es": "Apoyá la placa, enganchá la tapa, cerrala y poné el clip. Las fotos muestran el orden.",
-            "en": "Set the board in, hook the lid, close it and add the clip. The photos show the order."
-          }
-        },
-        {
-          "titulo": {
-            "es": "Conectala y usala",
-            "en": "Plug it in and use it"
-          },
-          "texto": {
-            "es": "USB y alimentación por el frente, cables por las ranuras. Para abrirla, sacá el clip.",
-            "en": "USB and power at the front, wires through the slots. To open it, take the clip off."
-          }
-        }
-      ],
       "pasos": [
         {
           "titulo": {
-            "es": "Base, placa, tapa y clip",
-            "en": "Base, board, lid and clip"
+            "es": "Apoyá la placa",
+            "en": "Set the board in"
+          },
+          "texto": {
+            "es": "Va dentro de la base, con el USB y la alimentación hacia las aberturas.",
+            "en": "It sits inside the base, with USB and power facing the openings."
+          }
+        },
+        {
+          "titulo": {
+            "es": "Enganchá y cerrá la tapa",
+            "en": "Hook and close the lid"
+          },
+          "texto": {
+            "es": "Entra por la bisagra y baja hasta apoyar en la base.",
+            "en": "It goes in at the hinge and folds down onto the base."
+          }
+        },
+        {
+          "titulo": {
+            "es": "Poné el clip",
+            "en": "Add the clip"
+          },
+          "texto": {
+            "es": "Se engancha en la tapa y traba contra la base. Para abrir la carcasa, lo soltás.",
+            "en": "It hooks onto the lid and locks against the base. Release it to open the enclosure."
+          }
+        }
+      ],
+      "fotos": [
+        {
+          "titulo": {
+            "es": "Las piezas",
+            "en": "The parts"
           },
           "img": "assets/carcasa-arduino-uno/foto-5.webp"
         },
         {
           "titulo": {
-            "es": "Apoyá la placa en la base",
-            "en": "Set the board in the base"
+            "es": "Placa en la base",
+            "en": "Board in the base"
           },
           "img": "assets/carcasa-arduino-uno/foto-1.webp"
         },
         {
           "titulo": {
-            "es": "Enganchá la tapa en la bisagra",
-            "en": "Hook the lid onto the hinge"
+            "es": "Tapa en la bisagra",
+            "en": "Lid on the hinge"
           },
           "img": "assets/carcasa-arduino-uno/foto-2.webp"
         },
         {
           "titulo": {
-            "es": "Cerrá la tapa",
-            "en": "Close the lid"
+            "es": "Tapa cerrada",
+            "en": "Lid closed"
           },
           "img": "assets/carcasa-arduino-uno/foto-4.webp"
         },
         {
           "titulo": {
-            "es": "Poné el clip para trabarla",
-            "en": "Add the clip to lock it"
+            "es": "Con el clip puesto",
+            "en": "With the clip on"
           },
           "img": "assets/carcasa-arduino-uno/foto-3.webp"
+        },
+        {
+          "titulo": {
+            "es": "Impresa en PLA",
+            "en": "Printed in PLA"
+          },
+          "img": "assets/carcasa-arduino-uno/impresa-1.webp"
+        },
+        {
+          "titulo": {
+            "es": "Impresa, abierta",
+            "en": "Printed, open"
+          },
+          "img": "assets/carcasa-arduino-uno/impresa-2.webp"
         }
       ],
-      "planos": [],
-      "planosPronto": {
-        "es": "",
-        "en": ""
-      }
+      "archivos": [
+        {
+          "nombre": {
+            "es": "Base",
+            "en": "Base"
+          },
+          "formato": "STL"
+        },
+        {
+          "nombre": {
+            "es": "Tapa",
+            "en": "Lid"
+          },
+          "formato": "STL"
+        },
+        {
+          "nombre": {
+            "es": "Clip",
+            "en": "Clip"
+          },
+          "formato": "STL"
+        }
+      ],
+      "licencia": {
+        "es": "Podés imprimirla para vos y también venderla.",
+        "en": "You can print it for yourself and sell it too."
+      },
+      "ajustes": [
+        {
+          "nombre": {
+            "es": "Material",
+            "en": "Material"
+          },
+          "valor": {
+            "es": "PLA",
+            "en": "PLA"
+          }
+        },
+        {
+          "nombre": {
+            "es": "Altura de capa",
+            "en": "Layer height"
+          },
+          "valor": {
+            "es": "0,2 mm",
+            "en": "0.2 mm"
+          }
+        },
+        {
+          "nombre": {
+            "es": "Relleno",
+            "en": "Infill"
+          },
+          "valor": {
+            "es": "20 %",
+            "en": "20%"
+          }
+        },
+        {
+          "nombre": {
+            "es": "Soportes",
+            "en": "Supports"
+          },
+          "valor": {
+            "es": "No hacen falta",
+            "en": "Not needed"
+          }
+        },
+        {
+          "nombre": {
+            "es": "Impresa en",
+            "en": "Printed on"
+          },
+          "valor": {
+            "es": "Artillery X4 Pro",
+            "en": "Artillery X4 Pro"
+          }
+        }
+      ]
     }
   }
 ];

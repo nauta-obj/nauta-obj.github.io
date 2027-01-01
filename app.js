@@ -47,9 +47,9 @@
       `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"${n > 1 && (!i || i > n) ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${R(x.img)}" alt="" draggable="false"></button>`).join('')}</div>
       ${n > 1 ? '<button type="button" class="flecha izq" data-mover="-1" aria-label="←"><span>←</span></button><button type="button" class="flecha der" data-mover="1" aria-label="→"><span>→</span></button>' : ''}</div>`;
   };
-  // Planos y pasos de armado: el carrusel con número, botón de ampliar y miniaturas
+  // Planos: el carrusel con número, botón de ampliar y miniaturas
   let galerias = [];
-  const galeria = (imgs, titulo, clase = '') => `<div class="galeria ${clase}" data-galeria="${galerias.push(imgs) - 1}">
+  const galeria = (imgs, titulo) => `<div class="galeria" data-galeria="${galerias.push(imgs) - 1}">
     <h2>${esc(t(titulo))}</h2><p class="leyenda" aria-live="polite"></p>
     <div class="marco">${carrusel(imgs, 'hojas')}<span class="numero"></span>
       <button type="button" class="agrandar" aria-label="${esc(t('proyecto_ampliar'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
@@ -107,27 +107,52 @@
   };
   const botonMakerworld = p => p.makerworld ? `<a class="boton" href="${esc(p.makerworld)}" target="_blank" rel="noopener">${esc(t('proyecto_makerworld'))}</a>` : '';
 
-  // Página de "Replicá mis proyectos": para qué sirve, cómo se usa, el video y el enlace a MakerWorld
+  /* Página de "Replicá mis proyectos". Todas tienen el mismo estilo, distinto al de "Últimos trabajos":
+     portada con un render, video con los pasos, fotos en una fila, archivos y ajustes de impresión. */
   function paginaReplica(p) {
-    const r = p.replica;
+    const r = p.replica, fotos = lista(r.fotos), archivos = lista(r.archivos);
+    const pasos = lista(r.pasos).length ? `<ol class="pasos">${r.pasos.map(x => `<li><h3>${T(x.titulo)}</h3><p>${T(x.texto)}</p></li>`).join('')}</ol>` : '';
     return `
-      <a class="enlace" href="#replica">${esc(t('proyecto_volver'))}</a>
-      <div class="duo presenta">
-        <div><h1>${T(p.titulo)}</h1>
-          <p class="intro">${T(r.resumen || p.resumen)}</p>
-          <div class="acciones">${botonMakerworld(p) || `<span class="boton pronto-mw">${esc(t('proyecto_makerworld_pronto'))}</span>`}
-            <a class="enlace" href="#/proyecto/${esc(p.id)}">${esc(t('proyecto_ir_trabajo'))}</a></div>
-          ${ficha(p)}</div>
-        ${r.video ? video(r.video, r.videoPortada || p.portada)
-          : `<figure class="sin-video"><img src="${R(r.videoPortada || p.portada)}" alt=""><figcaption>${esc(t('proyecto_video'))}: ${esc(t('proyecto_pronto').toLowerCase())}</figcaption></figure>`}
-      </div>
-      <div class="duo">
-        <div class="columna">${seccion('proyecto_usos', bloques(r.usos))}
-        ${seccion('proyecto_instrucciones', lista(r.instrucciones).length ? `<ol class="pasos">${r.instrucciones.map(x => `<li><h3>${T(x.titulo)}</h3><p>${T(x.texto)}</p></li>`).join('')}</ol>` : '')}</div>
-        ${seccion('', lista(r.pasos).length ? galeria(r.pasos, 'proyecto_pasos', 'cuadrada') : '')}
-      </div>
-      ${seccion('', planos(r, 'proyecto_plano_ensamble'))}
-      ${cierre(p)}`;
+      <section class="tapa">
+        <div class="tapa-foto"><img src="${R(r.portada || p.portada)}" alt=""></div>
+        <div class="ancho">
+          <a class="enlace" href="#replica">${esc(t('proyecto_volver'))}</a>
+          <div class="tapa-texto">
+            <p class="antetitulo">${esc(t('replica_antetitulo'))}</p>
+            <h1>${T(r.titulo) || T(p.titulo)}</h1>
+            ${lista(r.datos).length ? `<dl class="datos">${r.datos.map(d => `<div><dt>${T(d.nombre)}</dt><dd>${T(d.valor)}</dd></div>`).join('')}</dl>` : ''}
+            <p class="intro">${T(r.resumen || p.resumen)}</p>
+            ${botonMakerworld(p)}
+          </div>
+        </div>
+      </section>
+      <div class="ancho">
+        ${r.video || pasos ? `<section class="armado${r.video && pasos ? ' doble' : ''}">${r.video ? video(r.video, r.videoPortada || p.portada) : ''}
+          <div><h2>${esc(t('replica_armado'))}</h2>${pasos}</div></section>` : ''}
+        ${fotos.length ? `<section class="fila"><div class="fila-cab"><h2>${esc(t('replica_fotos'))}</h2>
+          <div class="fila-flechas"><button type="button" data-fila="-1" aria-label="←">←</button><button type="button" data-fila="1" aria-label="→">→</button></div></div>
+          <div class="fila-fotos">${fotos.map(x => `<button type="button" data-ampliar="${R(x.img)}" aria-label="${T(x.titulo)}"><img src="${R(x.img)}" alt="" draggable="false"><span>${T(x.titulo)}</span></button>`).join('')}</div></section>` : ''}
+        <div class="duo">
+          <section><h2>${esc(t('replica_archivos'))}</h2>
+            ${archivos.length ? `<ul class="renglones">${archivos.map(a => `<li><span>${T(a.nombre)}</span><b>${esc(a.formato || '')}</b></li>`).join('')}</ul>` : ''}
+            <p>${esc(t(p.makerworld ? 'replica_archivos_texto' : 'replica_archivos_pronto'))} ${T(r.licencia)}</p>
+            ${botonMakerworld(p) || `<a class="boton claro" href="${esc(C.contacto.makerworld)}" target="_blank" rel="noopener">${esc(t('replica_boton'))}</a>`}</section>
+          ${seccion('replica_ajustes', lista(r.ajustes).length ? `<ul class="renglones">${r.ajustes.map(a => `<li><span>${T(a.nombre)}</span><b>${T(a.valor)}</b></li>`).join('')}</ul>` : '')}
+        </div>
+        <p class="ir-replica"><a class="enlace" href="#/proyecto/${esc(p.id)}">${esc(t('proyecto_ir_trabajo'))}</a></p>
+        ${cierre(p)}
+      </div>`;
+  }
+
+  // Fila de fotos: las flechas se ven solo si no entran todas
+  function seguirFila(fila) {
+    const pista = fila.querySelector('.fila-fotos'), [izq, der] = fila.querySelectorAll('[data-fila]');
+    const ver = () => {
+      const resto = pista.scrollWidth - pista.clientWidth;
+      izq.parentElement.hidden = resto < 2; izq.disabled = pista.scrollLeft < 2; der.disabled = pista.scrollLeft > resto - 2;
+    };
+    pista.addEventListener('scroll', ver, { passive: true });
+    new ResizeObserver(ver).observe(pista); ver();
   }
 
   const bloques = a => lista(a).length ? `<div class="decisiones">${a.map(d => `<div><h3>${T(d.titulo)}</h3><p>${T(d.texto)}</p></div>`).join('')}</div>` : '';
@@ -162,8 +187,10 @@
     const p = abierto;
     if (desmontarVisor) { desmontarVisor(); desmontarVisor = null; }
     galerias = [];
+    $('#proyecto').className = esReplica ? 'replica' : 'ancho';
     $('#proyecto').innerHTML = esReplica ? paginaReplica(p) : paginaTrabajo(p);
     // El atributo muted puesto por innerHTML no siempre alcanza para que el navegador lo deje arrancar solo
+    document.querySelectorAll('#proyecto .fila').forEach(seguirFila);
     const v = $('#proyecto video');
     if (v) { v.muted = true; v.play().catch(() => {}); }
     if (p.modelo && !esReplica) montarVisor(p);
@@ -226,8 +253,8 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } else v.play().catch(() => {});
   }
   function marcarNav() { // el menú toma los colores del modo elegido recién cuando deja atrás la portada, que siempre es oscura
-    const clara = !!abierto || scrollY > $('.hero').offsetHeight - $('.nav').offsetHeight;
-    $('.nav').classList.toggle('solida', !!abierto || scrollY > 20);
+    const portada = $(abierto ? '#proyecto .tapa' : '.hero'), clara = !portada || scrollY > portada.offsetHeight - $('.nav').offsetHeight;
+    $('.nav').classList.toggle('solida', !portada || scrollY > 20);
     $('.nav').classList.toggle('clara', clara);
     $('meta[name=theme-color]').content = clara && !esNoche() ? '#FBF9F5' : '#0D0F0D';
   }
@@ -311,6 +338,8 @@
     const serv = e.target.closest('[data-servicio]'), amp = e.target.closest('[data-ampliar]'), mover = e.target.closest('[data-mover]'), mini = e.target.closest('[data-mini]');
     if (serv) { opcion = +serv.dataset.servicio; $(`#opciones input[value="${opcion}"]`).checked = true; }
     if (amp) ampliar(amp.dataset.ampliar, amp.getAttribute('aria-label'));
+    const fila = e.target.closest('[data-fila]');
+    if (fila) { const f = fila.closest('.fila').querySelector('.fila-fotos'); f.scrollBy({ left: fila.dataset.fila * f.clientWidth * .8, behavior: 'smooth' }); }
     if (mover) mover.closest('.carrusel').querySelector('.pista').mover(+mover.dataset.mover);
     if (mini) mini.closest('.galeria').querySelector('.pista').irA(+mini.dataset.mini);
     // Volver a tocar un enlace a la sección en la que ya estás también tiene que llevarte
