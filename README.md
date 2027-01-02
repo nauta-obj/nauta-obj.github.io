@@ -13,7 +13,7 @@ https://nauta-obj.github.io
 
 Para un proyecto alcanza con el nombre y una foto cuadrada. Si todavía no está listo, marcá "En preparación" y aparece como próximo proyecto, sin foto. Lo que dejes vacío no aparece.
 
-Si marcás **Mostrar también en "Replicá mis proyectos"**, el proyecto tiene una segunda página con otro estilo: portada con un render y datos de impresión, video con los pasos de armado, fotos en una fila, archivos y ajustes recomendados. Mientras falte el enlace del modelo en MakerWorld, la página avisa que se está preparando y lleva a tu perfil.
+Si marcás **Mostrar también en "Taller Nauta"**, el proyecto tiene una segunda página con otro estilo: portada con un render y datos de impresión, video con los pasos de armado, fotos en una fila, archivos y ajustes recomendados. Mientras falte el enlace del modelo en MakerWorld, la página avisa que se está preparando y lleva a tu perfil.
 
 **Si algo se rompe:** en GitHub, abrí `proyectos.js` o `contenido.js`, tocá **History** y copiá la versión anterior.
 

@@ -120,6 +120,10 @@ window.CONTENIDO = {
       "es": "Sobre mí",
       "en": "About"
     },
+    "menu_replica": {
+      "es": "Taller Nauta",
+      "en": "Nauta Workshop"
+    },
     "menu_boton": {
       "es": "Pedir propuesta",
       "en": "Get a proposal"
@@ -201,12 +205,12 @@ window.CONTENIDO = {
       "en": "I run my own 3D printers and have produced short runs of 60 functional PETG enclosures. So I design for what comes next: how the part leaves the machine and how the person making it reads the drawing."
     },
     "replica_titulo": {
-      "es": "Replicá mis proyectos",
-      "en": "Make my projects"
+      "es": "Taller Nauta",
+      "en": "Nauta Workshop"
     },
     "replica_texto": {
-      "es": "Archivos abiertos para que los descargues, los imprimas y los modifiques.",
-      "en": "Open files for you to download, print and modify."
+      "es": "Replicá mis proyectos",
+      "en": "Make my projects"
     },
     "replica_vacio": {
       "es": "Estoy preparando las primeras carcasas para imprimir en 3D. Las voy a publicar acá y en MakerWorld.",

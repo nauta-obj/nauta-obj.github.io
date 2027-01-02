@@ -137,7 +137,7 @@ function listaProyectos() {
     crear('button', { textContent: 'Subir', disabled: !i, onclick: () => { proyectos.splice(i - 1, 0, proyectos.splice(i, 1)[0]); cambio(); pantalla(); } }),
     crear('button', { textContent: 'Eliminar', onclick: () => { if (confirm('¿Eliminar este proyecto de la web?')) { proyectos.splice(i, 1); cambio(); pantalla(); } } })))];
 }
-// La segunda página del proyecto, la de "Replicá mis proyectos"
+// La segunda página del proyecto, la de "Taller Nauta"
 function fichaReplica(p) {
   const r = p.replica = p.replica || { activo: false }, caja = crear('div', { className: 'item', hidden: !r.activo });
   const llenar = () => { if (r.activo && !caja.childElementCount) caja.append(
@@ -154,8 +154,8 @@ function fichaReplica(p) {
     bilingue(r, 'licencia', 'Qué se puede hacer con el modelo', 'Por ejemplo: Podés imprimirla y también venderla.'),
     varios(r, 'ajustes', 'Ajustes de impresión', 'Por ejemplo: Material, PLA.', 'Agregar ajuste', () => ({ nombre: { es: '', en: '' }, valor: { es: '', en: '' } }), x => [bilingue(x, 'nombre', 'Dato'), bilingue(x, 'valor', 'Valor')])); };
   llenar();
-  return marco('Replicá mis proyectos', 'Una página aparte, con otro estilo: portada, video, fotos, archivos y ajustes de impresión.',
-    crear('label', {}, crear('input', { type: 'checkbox', checked: !!r.activo, onchange: e => { r.activo = e.target.checked; llenar(); caja.hidden = !r.activo; cambio(); } }), ' Mostrar también en "Replicá mis proyectos"'), caja);
+  return marco('Taller Nauta', 'Una página aparte, con otro estilo: portada, video, fotos, archivos y ajustes de impresión.',
+    crear('label', {}, crear('input', { type: 'checkbox', checked: !!r.activo, onchange: e => { r.activo = e.target.checked; llenar(); caja.hidden = !r.activo; cambio(); } }), ' Mostrar también en "Taller Nauta"'), caja);
 }
 function fichaProyecto() {
   const p = actual, oc = crear('input', { type: 'checkbox', checked: !!p.oculto, onchange: e => { p.oculto = e.target.checked; cambio(); } });
@@ -177,7 +177,7 @@ function fichaProyecto() {
     marco('En preparación', 'Se ve en la lista de trabajos, pero todavía no se puede abrir. No necesita foto.', crear('label', {}, crear('input', { type: 'checkbox', checked: !!p.proximamente, onchange: e => { p.proximamente = e.target.checked; cambio(); } }), ' Mostrar como próximo proyecto')),
     marco('Ocultar', '', crear('label', {}, oc, ' No mostrar este proyecto todavía'))];
 }
-const NOMBRES = { menu: 'Menú', hero: 'Portada', servicios: 'Servicios', trabajos: 'Últimos trabajos', pasos: 'Cómo trabajamos', sobre: 'Sobre mí', replica: 'Replicá mis proyectos', contacto: 'Contacto', mensaje: 'Mensaje que te llega', proyecto: 'Página de cada proyecto' };
+const NOMBRES = { menu: 'Menú', hero: 'Portada', servicios: 'Servicios', trabajos: 'Últimos trabajos', pasos: 'Cómo trabajamos', sobre: 'Sobre mí', replica: 'Taller Nauta', contacto: 'Contacto', mensaje: 'Mensaje que te llega', proyecto: 'Página de cada proyecto' };
 function textos() {
   const out = []; let g = '';
   for (const k of Object.keys(contenido.textos)) {

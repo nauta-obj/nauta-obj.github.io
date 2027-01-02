@@ -252,6 +252,7 @@ textarea::placeholder{color:var(--suave);opacity:.85}
   #replica .trabajos{justify-self:stretch;margin-top:20px}
   #trabajos h2,#proceso h2,#replica h2{font-size:40px}
 }
+@media (max-width:1000px){.nav nav{gap:18px}} /* para que el menú entre en ventanas angostas */
 @media (max-width:860px){
   .solo-pc{display:none!important}
   .nav nav{gap:16px}
