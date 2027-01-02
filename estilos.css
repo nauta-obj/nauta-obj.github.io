@@ -35,7 +35,7 @@ p{color:var(--suave);text-wrap:pretty}
 .nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .25s}
 .nav.solida{background:var(--nav)}
 .nav-in{height:var(--alto-nav);display:flex;align-items:center;justify-content:space-between}
-.marca{display:flex;align-items:center;gap:10px;font:700 18px var(--titulos);letter-spacing:.06em}
+.marca{display:flex;align-items:center;min-height:44px;flex:none}
 .nav nav{display:flex;align-items:center;gap:28px;font-size:15px}
 .nav nav a:not(.boton),.idioma,.modo{color:var(--texto);min-height:44px;display:flex;align-items:center}
 .nav nav a:not(.boton):hover,.idioma:hover,.modo:hover{color:var(--acento)}
@@ -314,5 +314,5 @@ textarea::placeholder{color:var(--suave);opacity:.85}
   .opciones:not(#piezas) span{height:100%;padding:8px 14px;font-size:15px;line-height:1.3}
   #formulario .boton{width:100%}
 }
-@media (max-width:380px){.nav nav{gap:9px}.boton.chico{padding:0 13px;font-size:14px}.marca{font-size:16px}}
+@media (max-width:380px){.nav nav{gap:9px}.boton.chico{padding:0 13px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -16,16 +16,16 @@
   <script>// Modo día o noche: se aplica antes de dibujar la página para que no parpadee
     try { if (localStorage.getItem('nauta_modo') === 'noche') document.documentElement.dataset.modo = 'noche'; } catch (_) {}
   </script>
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=21">
+  <link rel="stylesheet" href="estilos.css?v=22">
 </head>
 <body>
   <header class="nav">
     <div class="ancho nav-in">
-      <a class="marca" href="#/"><img src="assets/logo.svg" alt="" width="24" height="24">NAUTA</a>
+      <a class="marca" href="#/" aria-label="NAUTA"><svg viewBox="0 0 451 100" width="90" height="20" fill="currentColor" aria-hidden="true"><path d="M12 100L12 17A5 5 0 0 1 21.803 15.61L42.67 87.725A17 17 0 0 0 76 83L76 0L64 0L64 83A5 5 0 0 1 54.197 84.39L33.33 12.275A17 17 0 0 0 0 17L0 100ZM94 100L130.3 0L141.7 0L178 100L165.234 100L136 19.466L106.766 100ZM199 0L199 70A30 30 0 0 0 229 100L241 100A30 30 0 0 0 271 70L271 0L259 0L259 70A18 18 0 0 1 241 88L229 88A18 18 0 0 1 211 70L211 0ZM291 0L363 0L363 12L333 12L333 100L321 100L321 12L291 12ZM367 100L403.3 0L414.7 0L451 100L438.234 100L409 19.466L379.766 100Z"/></svg></a>
       <nav>
         <a class="solo-pc" href="#servicios" data-t="menu_servicios"></a>
         <a class="solo-pc" href="#trabajos" data-t="menu_trabajos"></a>
