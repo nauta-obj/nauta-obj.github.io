@@ -242,15 +242,11 @@ textarea::placeholder{color:var(--suave);opacity:.85}
 .aviso{padding:120px 24px;text-align:center}
 .aviso a{color:var(--acento)}
 
-/* En pantallas anchas el título va a la izquierda y el contenido al lado, alineado con la foto de Sobre mí */
+/* En pantallas anchas, "Cómo trabajamos" lleva el título a la izquierda y los pasos al lado, alineados con la foto de Sobre mí */
 @media (min-width:1000px){
-  #trabajos,#proceso,#replica{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:clamp(28px,5vw,64px);align-items:start}
-  #trabajos .cabeza,#proceso .cabeza{margin:0}
-  #replica .cabeza{display:contents}
-  #replica .cabeza p{margin-top:6px}
-  #replica>:not(.cabeza){grid-column:2;justify-self:start}
-  #replica .trabajos{justify-self:stretch;margin-top:20px}
-  #trabajos h2,#proceso h2,#replica h2{font-size:40px}
+  #proceso{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:clamp(28px,5vw,64px);align-items:start}
+  #proceso .cabeza{margin:0}
+  #proceso h2{font-size:40px}
 }
 @media (max-width:1000px){.nav nav{gap:18px}} /* para que el menú entre en ventanas angostas */
 @media (max-width:860px){
